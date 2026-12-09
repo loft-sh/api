@@ -14,7 +14,7 @@ type ProjectTemplates struct {
 	// DefaultVirtualClusterTemplate is the default template for the project
 	DefaultVirtualClusterTemplate string `json:"defaultVirtualClusterTemplate,omitempty"`
 
-	// VirtualClusterTemplates holds all the allowed virtual cluster templates
+	// VirtualClusterTemplates holds all the allowed tenant cluster templates
 	VirtualClusterTemplates []VirtualClusterTemplate `json:"virtualClusterTemplates,omitempty"`
 
 	// DefaultSpaceTemplate
@@ -23,18 +23,9 @@ type ProjectTemplates struct {
 	// SpaceTemplates holds all the allowed space templates
 	SpaceTemplates []SpaceTemplate `json:"spaceTemplates,omitempty"`
 
-	// DefaultDevPodWorkspaceTemplate
-	DefaultDevPodWorkspaceTemplate string `json:"defaultDevPodWorkspaceTemplate,omitempty"`
+	// DefaultSlurmTemplate is the default Slurm template for the project
+	DefaultSlurmTemplate string `json:"defaultSlurmTemplate,omitempty"`
 
-	// DevPodWorkspaceTemplates holds all the allowed space templates
-	DevPodWorkspaceTemplates []DevPodWorkspaceTemplate `json:"devPodWorkspaceTemplates,omitempty"`
-
-	// DevPodEnvironmentTemplates holds all the allowed environment templates
-	DevPodEnvironmentTemplates []DevPodEnvironmentTemplate `json:"devPodEnvironmentTemplates,omitempty"`
-
-	// DevPodWorkspacePresets holds all the allowed workspace presets
-	DevPodWorkspacePresets []DevPodWorkspacePreset `json:"devPodWorkspacePresets,omitempty"`
-
-	// DefaultDevPodEnvironmentTemplate
-	DefaultDevPodEnvironmentTemplate string `json:"defaultDevPodEnvironmentTemplate,omitempty"`
+	// SlurmTemplates holds all the allowed Slurm templates
+	SlurmTemplates []SlurmTemplate `json:"slurmTemplates,omitempty"`
 }
