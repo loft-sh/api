@@ -10,6 +10,26 @@ type AccessKeyListerExpansion interface{}
 // AppLister.
 type AppListerExpansion interface{}
 
+// AppInstanceListerExpansion allows custom methods to be added to
+// AppInstanceLister.
+type AppInstanceListerExpansion interface{}
+
+// AppInstanceNamespaceListerExpansion allows custom methods to be added to
+// AppInstanceNamespaceLister.
+type AppInstanceNamespaceListerExpansion interface{}
+
+// ArgoCDApplicationListerExpansion allows custom methods to be added to
+// ArgoCDApplicationLister.
+type ArgoCDApplicationListerExpansion interface{}
+
+// ArgoCDApplicationNamespaceListerExpansion allows custom methods to be added to
+// ArgoCDApplicationNamespaceLister.
+type ArgoCDApplicationNamespaceListerExpansion interface{}
+
+// ArgoCDApplicationTemplateListerExpansion allows custom methods to be added to
+// ArgoCDApplicationTemplateLister.
+type ArgoCDApplicationTemplateListerExpansion interface{}
+
 // ClusterListerExpansion allows custom methods to be added to
 // ClusterLister.
 type ClusterListerExpansion interface{}
@@ -22,45 +42,97 @@ type ClusterAccessListerExpansion interface{}
 // ClusterRoleTemplateLister.
 type ClusterRoleTemplateListerExpansion interface{}
 
-// DevPodEnvironmentTemplateListerExpansion allows custom methods to be added to
-// DevPodEnvironmentTemplateLister.
-type DevPodEnvironmentTemplateListerExpansion interface{}
+// MachineListerExpansion allows custom methods to be added to
+// MachineLister.
+type MachineListerExpansion interface{}
 
-// DevPodWorkspaceInstanceListerExpansion allows custom methods to be added to
-// DevPodWorkspaceInstanceLister.
-type DevPodWorkspaceInstanceListerExpansion interface{}
+// MachineConfigTemplateListerExpansion allows custom methods to be added to
+// MachineConfigTemplateLister.
+type MachineConfigTemplateListerExpansion interface{}
 
-// DevPodWorkspaceInstanceNamespaceListerExpansion allows custom methods to be added to
-// DevPodWorkspaceInstanceNamespaceLister.
-type DevPodWorkspaceInstanceNamespaceListerExpansion interface{}
+// MachineConfigTemplateNamespaceListerExpansion allows custom methods to be added to
+// MachineConfigTemplateNamespaceLister.
+type MachineConfigTemplateNamespaceListerExpansion interface{}
 
-// DevPodWorkspacePresetListerExpansion allows custom methods to be added to
-// DevPodWorkspacePresetLister.
-type DevPodWorkspacePresetListerExpansion interface{}
+// MachineValidationProfileListerExpansion allows custom methods to be added to
+// MachineValidationProfileLister.
+type MachineValidationProfileListerExpansion interface{}
 
-// DevPodWorkspaceTemplateListerExpansion allows custom methods to be added to
-// DevPodWorkspaceTemplateLister.
-type DevPodWorkspaceTemplateListerExpansion interface{}
+// NetworkEnvironmentListerExpansion allows custom methods to be added to
+// NetworkEnvironmentLister.
+type NetworkEnvironmentListerExpansion interface{}
 
 // NetworkPeerListerExpansion allows custom methods to be added to
 // NetworkPeerLister.
 type NetworkPeerListerExpansion interface{}
 
+// NodeClaimListerExpansion allows custom methods to be added to
+// NodeClaimLister.
+type NodeClaimListerExpansion interface{}
+
+// NodeClaimNamespaceListerExpansion allows custom methods to be added to
+// NodeClaimNamespaceLister.
+type NodeClaimNamespaceListerExpansion interface{}
+
+// NodePoolListerExpansion allows custom methods to be added to
+// NodePoolLister.
+type NodePoolListerExpansion interface{}
+
+// NodePoolNamespaceListerExpansion allows custom methods to be added to
+// NodePoolNamespaceLister.
+type NodePoolNamespaceListerExpansion interface{}
+
+// NodeProfileListerExpansion allows custom methods to be added to
+// NodeProfileLister.
+type NodeProfileListerExpansion interface{}
+
+// NodeProviderListerExpansion allows custom methods to be added to
+// NodeProviderLister.
+type NodeProviderListerExpansion interface{}
+
+// NodeTypeListerExpansion allows custom methods to be added to
+// NodeTypeLister.
+type NodeTypeListerExpansion interface{}
+
+// OSImageListerExpansion allows custom methods to be added to
+// OSImageLister.
+type OSImageListerExpansion interface{}
+
 // ProjectListerExpansion allows custom methods to be added to
 // ProjectLister.
 type ProjectListerExpansion interface{}
 
-// RunnerListerExpansion allows custom methods to be added to
-// RunnerLister.
-type RunnerListerExpansion interface{}
+// SSHKeyListerExpansion allows custom methods to be added to
+// SSHKeyLister.
+type SSHKeyListerExpansion interface{}
 
-// SharedSecretListerExpansion allows custom methods to be added to
-// SharedSecretLister.
-type SharedSecretListerExpansion interface{}
+// SlurmClusterListerExpansion allows custom methods to be added to
+// SlurmClusterLister.
+type SlurmClusterListerExpansion interface{}
 
-// SharedSecretNamespaceListerExpansion allows custom methods to be added to
-// SharedSecretNamespaceLister.
-type SharedSecretNamespaceListerExpansion interface{}
+// SlurmClusterNamespaceListerExpansion allows custom methods to be added to
+// SlurmClusterNamespaceLister.
+type SlurmClusterNamespaceListerExpansion interface{}
+
+// SlurmNodeSetListerExpansion allows custom methods to be added to
+// SlurmNodeSetLister.
+type SlurmNodeSetListerExpansion interface{}
+
+// SlurmNodeSetNamespaceListerExpansion allows custom methods to be added to
+// SlurmNodeSetNamespaceLister.
+type SlurmNodeSetNamespaceListerExpansion interface{}
+
+// SlurmPartitionListerExpansion allows custom methods to be added to
+// SlurmPartitionLister.
+type SlurmPartitionListerExpansion interface{}
+
+// SlurmPartitionNamespaceListerExpansion allows custom methods to be added to
+// SlurmPartitionNamespaceLister.
+type SlurmPartitionNamespaceListerExpansion interface{}
+
+// SlurmTemplateListerExpansion allows custom methods to be added to
+// SlurmTemplateLister.
+type SlurmTemplateListerExpansion interface{}
 
 // SpaceInstanceListerExpansion allows custom methods to be added to
 // SpaceInstanceLister.
@@ -74,13 +146,37 @@ type SpaceInstanceNamespaceListerExpansion interface{}
 // SpaceTemplateLister.
 type SpaceTemplateListerExpansion interface{}
 
-// TaskListerExpansion allows custom methods to be added to
-// TaskLister.
-type TaskListerExpansion interface{}
+// StackInstanceListerExpansion allows custom methods to be added to
+// StackInstanceLister.
+type StackInstanceListerExpansion interface{}
+
+// StackInstanceNamespaceListerExpansion allows custom methods to be added to
+// StackInstanceNamespaceLister.
+type StackInstanceNamespaceListerExpansion interface{}
+
+// StackTemplateListerExpansion allows custom methods to be added to
+// StackTemplateLister.
+type StackTemplateListerExpansion interface{}
+
+// StorageAccountListerExpansion allows custom methods to be added to
+// StorageAccountLister.
+type StorageAccountListerExpansion interface{}
+
+// StorageProfileListerExpansion allows custom methods to be added to
+// StorageProfileLister.
+type StorageProfileListerExpansion interface{}
+
+// StorageVolumeListerExpansion allows custom methods to be added to
+// StorageVolumeLister.
+type StorageVolumeListerExpansion interface{}
 
 // TeamListerExpansion allows custom methods to be added to
 // TeamLister.
 type TeamListerExpansion interface{}
+
+// TenantListerExpansion allows custom methods to be added to
+// TenantLister.
+type TenantListerExpansion interface{}
 
 // UserListerExpansion allows custom methods to be added to
 // UserLister.

@@ -1,7 +1,7 @@
 package v1
 
 import (
-	storagev1 "github.com/loft-sh/api/v4/pkg/apis/storage/v1"
+	storagev1 "github.com/loft-sh/api/v5/pkg/apis/storage/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -30,6 +30,11 @@ type SelfStatus struct {
 	// The name of the currently logged in user
 	// +optional
 	User *UserInfo `json:"user,omitempty"`
+
+	// LinuxUser is the Linux account of the user on the Slurm instances of its tenant. Unset for
+	// team sessions and when the Linux name or ID of the user is unusable.
+	// +optional
+	LinuxUser *SelfLinuxUser `json:"linuxUser,omitempty"`
 
 	// The name of the currently logged in team
 	// +optional
@@ -67,9 +72,28 @@ type SelfStatus struct {
 	// +optional
 	InstanceID string `json:"instanceID,omitempty"`
 
+	// LoftHost is the host of the loft instance
+	// +optional
+	LoftHost string `json:"loftHost,omitempty"`
+
 	// ProjectNamespacePrefix is the prefix used to name project namespaces after defaulting has been applied
 	// +optional
 	ProjectNamespacePrefix *string `json:"projectNamespacePrefix,omitempty"`
+
+	// ExternalClustersAllowed reports whether the described subject's tenant allows
+	// importing externally deployed clusters: its tenant's setting, or true outside any
+	// tenant. It does not account for RBAC: registering a cluster still needs create on
+	// registervirtualclusters. Unset if it could not be determined.
+	// +optional
+	ExternalClustersAllowed *bool `json:"externalClustersAllowed,omitempty"`
+}
+
+type SelfLinuxUser struct {
+	// Name is the Linux user name, the same on every Slurm instance of the tenant.
+	Name string `json:"name"`
+
+	// UID is the Linux user ID, also the GID of the user's private group.
+	UID int64 `json:"uid"`
 }
 
 type UserInfo struct {
