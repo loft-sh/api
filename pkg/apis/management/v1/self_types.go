@@ -31,6 +31,11 @@ type SelfStatus struct {
 	// +optional
 	User *UserInfo `json:"user,omitempty"`
 
+	// LinuxUser is the Linux account of the user on the Slurm instances of its tenant. Unset for
+	// team sessions and when the Linux name or ID of the user is unusable.
+	// +optional
+	LinuxUser *SelfLinuxUser `json:"linuxUser,omitempty"`
+
 	// The name of the currently logged in team
 	// +optional
 	Team *storagev1.EntityInfo `json:"team,omitempty"`
@@ -81,6 +86,14 @@ type SelfStatus struct {
 	// registervirtualclusters. Unset if it could not be determined.
 	// +optional
 	ExternalClustersAllowed *bool `json:"externalClustersAllowed,omitempty"`
+}
+
+type SelfLinuxUser struct {
+	// Name is the Linux user name, the same on every Slurm instance of the tenant.
+	Name string `json:"name"`
+
+	// UID is the Linux user ID, also the GID of the user's private group.
+	UID int64 `json:"uid"`
 }
 
 type UserInfo struct {

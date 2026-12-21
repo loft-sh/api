@@ -466,8 +466,23 @@ func (in ConnectorStorageSpec) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in ConnectorStorageVastSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.ConnectorStorageVastSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in ConnectorStorageWekaClientSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.ConnectorStorageWekaClientSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in ConnectorStorageWekaSpec) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.ConnectorStorageWekaSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in ConsoleOptions) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.ConsoleOptions"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -583,26 +598,6 @@ func (in GPUTypeUsage) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in GroupResources) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.GroupResources"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in HostValidationProfile) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.HostValidationProfile"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in HostValidationProfileList) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.HostValidationProfileList"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in HostValidationProfileSpec) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.HostValidationProfileSpec"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in HostValidationProfileStatus) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.HostValidationProfileStatus"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -736,8 +731,68 @@ func (in MachineConfigTemplateStatus) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineConsole) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineConsole"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineConsoleList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineConsoleList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineHealth) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineHealth"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineHealthEvent) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineHealthEvent"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineHealthList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineHealthList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineHealthStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineHealthStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in MachineList) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineNetworkMetrics) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkMetrics"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineNetworkMetricsList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkMetricsList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineNetworkMetricsOptions) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkMetricsOptions"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineNetworkMetricsStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkMetricsStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineNetworkSample) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkSample"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineNetworkSeries) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkSeries"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -748,6 +803,26 @@ func (in MachineSpec) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in MachineStatus) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineValidationProfile) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineValidationProfile"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineValidationProfileList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineValidationProfileList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineValidationProfileSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineValidationProfileSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineValidationProfileStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineValidationProfileStatus"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -828,6 +903,16 @@ func (in NetworkPeerStatus) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in NodeClaim) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeClaim"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeClaimConsole) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeClaimConsole"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeClaimConsoleList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeClaimConsoleList"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -1361,6 +1446,11 @@ func (in Self) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SelfLinuxUser) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SelfLinuxUser"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in SelfList) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SelfList"
 }
@@ -1393,6 +1483,106 @@ func (in SelfSubjectAccessReviewSpec) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in SelfSubjectAccessReviewStatus) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SelfSubjectAccessReviewStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmCluster) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmCluster"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmClusterList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmClusterList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmClusterMemberTeam) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmClusterMemberTeam"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmClusterMemberUser) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmClusterMemberUser"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmClusterMembers) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmClusterMembers"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmClusterMembersList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmClusterMembersList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmClusterSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmClusterSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmClusterStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmClusterStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmNodeSet) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmNodeSet"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmNodeSetList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmNodeSetList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmNodeSetSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmNodeSetSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmNodeSetStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmNodeSetStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmPartition) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmPartition"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmPartitionList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmPartitionList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmPartitionSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmPartitionSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmPartitionStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmPartitionStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmTemplate) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmTemplate"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmTemplateList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmTemplateList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmTemplateSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmTemplateSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in SlurmTemplateStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.SlurmTemplateStatus"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -1496,26 +1686,6 @@ func (in StackInstanceStatus) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackInstanceView) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackInstanceView"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackInstanceViewList) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackInstanceViewList"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackInstanceViewSpec) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackInstanceViewSpec"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackInstanceViewStatus) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackInstanceViewStatus"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in StackTemplate) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackTemplate"
 }
@@ -1533,61 +1703,6 @@ func (in StackTemplateSpec) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in StackTemplateStatus) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackTemplateStatus"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewAction) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewAction"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewApp) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewApp"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewCard) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewCard"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewCondition) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewCondition"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewEvent) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewEvent"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewForm) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewForm"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewItem) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewItem"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewLogs) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewLogs"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewParameter) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewParameter"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewResource) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewResource"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in StackViewRow) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StackViewRow"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.

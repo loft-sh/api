@@ -16,6 +16,7 @@ import (
 // NodeClaim holds the node claim for vCluster.
 // +k8s:openapi-gen=true
 // +resource:path=nodeclaims,rest=NodeClaimREST,statusRest=NodeClaimStatusREST
+// +subresource:request=NodeClaimConsole,path=console,kind=NodeClaimConsole,rest=NodeClaimConsoleREST
 type NodeClaim struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`

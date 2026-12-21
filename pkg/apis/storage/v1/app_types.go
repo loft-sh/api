@@ -536,4 +536,3 @@ type Metadata struct {
 	// +optional
 	Urls []string `json:"urls,omitempty"`
 }
-

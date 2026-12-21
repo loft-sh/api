@@ -42,10 +42,6 @@ type ClusterAccessListerExpansion interface{}
 // ClusterRoleTemplateLister.
 type ClusterRoleTemplateListerExpansion interface{}
 
-// HostValidationProfileListerExpansion allows custom methods to be added to
-// HostValidationProfileLister.
-type HostValidationProfileListerExpansion interface{}
-
 // MachineListerExpansion allows custom methods to be added to
 // MachineLister.
 type MachineListerExpansion interface{}
@@ -57,6 +53,10 @@ type MachineConfigTemplateListerExpansion interface{}
 // MachineConfigTemplateNamespaceListerExpansion allows custom methods to be added to
 // MachineConfigTemplateNamespaceLister.
 type MachineConfigTemplateNamespaceListerExpansion interface{}
+
+// MachineValidationProfileListerExpansion allows custom methods to be added to
+// MachineValidationProfileLister.
+type MachineValidationProfileListerExpansion interface{}
 
 // NetworkEnvironmentListerExpansion allows custom methods to be added to
 // NetworkEnvironmentLister.
@@ -105,6 +105,34 @@ type ProjectListerExpansion interface{}
 // SSHKeyListerExpansion allows custom methods to be added to
 // SSHKeyLister.
 type SSHKeyListerExpansion interface{}
+
+// SlurmClusterListerExpansion allows custom methods to be added to
+// SlurmClusterLister.
+type SlurmClusterListerExpansion interface{}
+
+// SlurmClusterNamespaceListerExpansion allows custom methods to be added to
+// SlurmClusterNamespaceLister.
+type SlurmClusterNamespaceListerExpansion interface{}
+
+// SlurmNodeSetListerExpansion allows custom methods to be added to
+// SlurmNodeSetLister.
+type SlurmNodeSetListerExpansion interface{}
+
+// SlurmNodeSetNamespaceListerExpansion allows custom methods to be added to
+// SlurmNodeSetNamespaceLister.
+type SlurmNodeSetNamespaceListerExpansion interface{}
+
+// SlurmPartitionListerExpansion allows custom methods to be added to
+// SlurmPartitionLister.
+type SlurmPartitionListerExpansion interface{}
+
+// SlurmPartitionNamespaceListerExpansion allows custom methods to be added to
+// SlurmPartitionNamespaceLister.
+type SlurmPartitionNamespaceListerExpansion interface{}
+
+// SlurmTemplateListerExpansion allows custom methods to be added to
+// SlurmTemplateLister.
+type SlurmTemplateListerExpansion interface{}
 
 // SpaceInstanceListerExpansion allows custom methods to be added to
 // SpaceInstanceLister.

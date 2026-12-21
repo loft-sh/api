@@ -136,7 +136,7 @@ type NodeProviderSpec struct {
 }
 
 // ValidationTierPreIngestion names the pre-ingestion tier on the NodeClaims it joins machines with
-// (NodeClaimHostValidationTierLabel) and on the attempts it records (MachineInBandValidationStatus.Tier).
+// (NodeClaimValidationTierLabel) and on the attempts it records (MachineInBandValidationStatus.Tier).
 const ValidationTierPreIngestion = "pre-ingestion"
 
 // NodeProviderValidation configures the validation tiers of a NodeProvider. A tier is a point in a
@@ -164,15 +164,12 @@ type NodeProviderValidationTier struct {
 	// +optional
 	NetworkEnvironmentRef string `json:"networkEnvironmentRef,omitempty"`
 
-	// CertificationConfigMapName is the ConfigMap in the validation cluster that configures the
-	// Certification a machine runs there. Defaults to "pre-ingestion-host-validation".
+	// Namespace is the namespace of the validation cluster the tier's in-band checks run in: the
+	// platform reads there the ConfigMaps the machine validation profiles name, and creates the
+	// Certifications there. An attempt keeps the namespace it started its checks in: a change
+	// applies to the attempts that come after. Defaults to "vcluster-platform".
 	// +optional
-	CertificationConfigMapName string `json:"certificationConfigMapName,omitempty"`
-
-	// CertificationConfigMapNamespace is the namespace of the Certification's ConfigMap in the
-	// validation cluster. The Certification runs in it too. Defaults to "vcluster-platform".
-	// +optional
-	CertificationConfigMapNamespace string `json:"certificationConfigMapNamespace,omitempty"`
+	Namespace string `json:"namespace,omitempty"`
 
 	// JoinTimeout is how long a machine has to join the validation cluster once the platform starts
 	// joining it. Defaults to 1h.
@@ -181,8 +178,8 @@ type NodeProviderValidationTier struct {
 
 	// SetupTimeout is how long the platform keeps trying to set up the Certification, from the join,
 	// or from the start of an attempt that did not join, before it fails the attempt as SetupFailed.
-	// A running Certification gets it on top of its own timeouts, set in its ConfigMap, for its
-	// workloads to schedule. Defaults to 45m.
+	// A running Certification gets it on top of its own timeouts, set in the profiles' ConfigMaps,
+	// for its workloads to schedule. Defaults to 45m.
 	// +optional
 	SetupTimeout *metav1.Duration `json:"setupTimeout,omitempty"`
 
@@ -260,6 +257,10 @@ type NodeProviderNICo struct {
 	// +optional
 	// +kubebuilder:validation:Enum=fnn;flat
 	NetworkMode NICoNetworkMode `json:"networkMode,omitempty"`
+
+	// ClusterRef holds the NICoExpectedMachine objects.
+	// +optional
+	ClusterRef *NodeProviderClusterRef `json:"clusterRef,omitempty"`
 }
 
 // NICoEndpoints are the NICo services a provider talks to, each with its own TLS settings.
@@ -271,11 +272,36 @@ type NICoEndpoints struct {
 
 	// BMCProxy is the nico-bmc-proxy this provider's machines are read through. It authenticates
 	// the platform by client certificate and forwards Redfish reads to a machine's BMC, so the
-	// platform never holds a BMC credential itself. Without it, a machine of this provider whose
-	// node type selects a host validation profile fails that profile as Unsupported rather than
-	// silently passing it.
+	// platform never holds a BMC credential itself. Without it, a machine of this provider that a
+	// machine validation profile selects reports Unsupported.
 	// +optional
 	BMCProxy *ServiceEndpoint `json:"bmcProxy,omitempty"`
+
+	// SSHConsole is NICo's SSH console service, nico-ssh-console-rs, which the platform opens the
+	// serial console of this provider's machines and nodes through. It authenticates the platform by
+	// an OpenSSH user certificate that status.nico.sshConsole names the CA of. Without it, this
+	// provider offers no serial consoles.
+	// +optional
+	SSHConsole *NICoSSHConsoleEndpoint `json:"sshConsole,omitempty"`
+}
+
+// NICoSSHConsoleEndpoint is how the platform reaches a site's nico-ssh-console-rs. Which host it
+// dials comes from the provider's NICo Site, as for NICo's own console users: port 22 of the Site's
+// serialConsoleHostname. A Site whose serial console NICo has turned off has no console here either.
+type NICoSSHConsoleEndpoint struct {
+	// Address overrides the host and port the platform dials, such as console.site-a.example.com:22,
+	// for a platform that reaches the site's console under another name than the Site names.
+	// +optional
+	Address string `json:"address,omitempty"`
+
+	// HostKey is the service's SSH host public key in authorized_keys format, such as the
+	// ssh_host_ed25519_key_pub of the site's ssh-host-key Secret. The platform accepts no other key.
+	HostKey string `json:"hostKey"`
+
+	// Role is the site's admin_certificate_role, which the platform names in every certificate it
+	// signs. A certificate with it opens the console of every machine of the site, so the platform
+	// decides who may open which.
+	Role string `json:"role"`
 }
 
 // ServiceEndpoint is how the platform reaches one HTTP service: where it lives, and how its
@@ -784,13 +810,9 @@ type MachineNodeTypeSpec struct {
 	NamedNodeTypeSpec `json:",inline"`
 
 	// Machines selects the provider's Machines this NodeType draws from.
+	// Unset or empty selects every Machine of the provider.
 	// +optional
-	Machines NodeTypeMachines `json:"machines,omitempty"`
-
-	// HostValidationProfiles selects the HostValidationProfiles a Machine has to match before this
-	// NodeType picks it.
-	// +optional
-	HostValidationProfiles *NodeTypeHostValidationProfiles `json:"hostValidationProfiles,omitempty"`
+	Machines MachineSelection `json:"machines,omitempty"`
 }
 
 type Metal3NodeTypeSpec struct {
@@ -801,20 +823,10 @@ type Metal3NodeTypeSpec struct {
 	BareMetalHosts Metal3BareMetalHosts `json:"bareMetalHosts,omitempty"`
 }
 
-// NodeTypeMachines selects the machines a node type draws from.
-type NodeTypeMachines struct {
-	// Selector is matched against the labels of this provider's Machines. A Machine carries its provider record's
-	// labels (BareMetalHost, NICo machine) except platform keys, plus labels set on the Machine itself. Unset or
-	// empty selects every Machine of the provider.
-	// +optional
-	Selector *metav1.LabelSelector `json:"selector,omitempty"`
-}
-
-// NodeTypeHostValidationProfiles selects the host validation profiles a node type requires.
-type NodeTypeHostValidationProfiles struct {
-	// Selector is matched against the labels of the platform's HostValidationProfiles. Unset selects
-	// none, so the node type picks machines as it did before host validation existed; an empty
-	// selector selects every profile.
+// MachineSelection selects Machines by their labels.
+type MachineSelection struct {
+	// Selector is matched against Machine labels. A Machine carries its provider record's
+	// labels (BareMetalHost, NICo machine) except platform keys, plus labels set on the Machine itself.
 	// +optional
 	Selector *metav1.LabelSelector `json:"selector,omitempty"`
 }
@@ -855,6 +867,45 @@ type NodeProviderNICoStatus struct {
 	// and cleared when it is removed.
 	// +optional
 	BMCProxy *NodeProviderNICoBMCProxyStatus `json:"bmcProxy,omitempty"`
+
+	// NVLinkDomains is the NVLink domain inventory of the provider's site, one entry per domain
+	// key. It is only published when the site reports NVLink partitioning and Flow.
+	// +optional
+	NVLinkDomains []NodeProviderNICoNVLinkDomain `json:"nvLinkDomains,omitempty"`
+
+	// SSHConsole is what the site has to trust before the platform can open serial consoles through
+	// nico-ssh-console-rs. It is published while spec.nico.endpoints.sshConsole is set and cleared
+	// when it is removed.
+	// +optional
+	SSHConsole *NodeProviderNICoSSHConsoleStatus `json:"sshConsole,omitempty"`
+}
+
+// NodeProviderNICoNVLinkDomain counts the machines of one NVLink domain.
+type NodeProviderNICoNVLinkDomain struct {
+	// Key is the opaque domain key that machines of this domain carry in the
+	// nico.vcluster.com/nvlink-domain label.
+	Key string `json:"key"`
+
+	// Machines is the number of machines in the domain.
+	Machines int `json:"machines"`
+
+	// Free is the number of machines in the domain that no NodeClaim holds.
+	Free int `json:"free"`
+}
+
+// NodeProviderNICoSSHConsoleStatus is the SSH console configuration the site team copies from the
+// platform.
+type NodeProviderNICoSSHConsoleStatus struct {
+	// UserCA is the public key of the CA the platform signs its SSH user certificates with, in
+	// authorized_keys format. The platform derives it from its license key and keeps it nowhere else,
+	// so a restart republishes the same key and a regenerated license key publishes a different one.
+	// +optional
+	UserCA string `json:"userCA,omitempty"`
+
+	// UserCAFingerprint is the SHA256 fingerprint of UserCA, as ssh-keygen -l prints it. The site lists
+	// it in nico-ssh-console-rs's openssh_certificate_ca_fingerprints.
+	// +optional
+	UserCAFingerprint string `json:"userCAFingerprint,omitempty"`
 }
 
 // NodeProviderNICoBMCProxyStatus is the proxy configuration the site team copies from the platform.

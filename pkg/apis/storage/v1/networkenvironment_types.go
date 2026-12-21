@@ -9,6 +9,8 @@ const (
 	// NetworkEnvironment conditions
 	NetworkEnvironmentConditionTypeInfrastructureProvisioned = "Provisioned"
 	NetworkEnvironmentConditionTypeInfrastructureSynced      = "Synced"
+	// NetworkEnvironmentConditionTypeNVLinkPartitionReady reports the NVLink logical partition of the environment.
+	NetworkEnvironmentConditionTypeNVLinkPartitionReady = "NVLinkPartitionReady"
 )
 
 var (

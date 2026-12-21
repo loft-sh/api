@@ -29,12 +29,12 @@ type ManagementV1Interface interface {
 	DirectClusterEndpointTokensGetter
 	EventsGetter
 	FeaturesGetter
-	HostValidationProfilesGetter
 	IngressAuthTokensGetter
 	LicensesGetter
 	LoftUpgradesGetter
 	MachinesGetter
 	MachineConfigTemplatesGetter
+	MachineValidationProfilesGetter
 	NetworkEnvironmentsGetter
 	NetworkPeersGetter
 	NodeClaimsGetter
@@ -54,6 +54,10 @@ type ManagementV1Interface interface {
 	SSHKeysGetter
 	SelvesGetter
 	SelfSubjectAccessReviewsGetter
+	SlurmClustersGetter
+	SlurmNodeSetsGetter
+	SlurmPartitionsGetter
+	SlurmTemplatesGetter
 	SpaceInstancesGetter
 	SpaceTemplatesGetter
 	StackInstancesGetter
@@ -145,10 +149,6 @@ func (c *ManagementV1Client) Features() FeatureInterface {
 	return newFeatures(c)
 }
 
-func (c *ManagementV1Client) HostValidationProfiles() HostValidationProfileInterface {
-	return newHostValidationProfiles(c)
-}
-
 func (c *ManagementV1Client) IngressAuthTokens() IngressAuthTokenInterface {
 	return newIngressAuthTokens(c)
 }
@@ -167,6 +167,10 @@ func (c *ManagementV1Client) Machines() MachineInterface {
 
 func (c *ManagementV1Client) MachineConfigTemplates(namespace string) MachineConfigTemplateInterface {
 	return newMachineConfigTemplates(c, namespace)
+}
+
+func (c *ManagementV1Client) MachineValidationProfiles() MachineValidationProfileInterface {
+	return newMachineValidationProfiles(c)
 }
 
 func (c *ManagementV1Client) NetworkEnvironments() NetworkEnvironmentInterface {
@@ -243,6 +247,22 @@ func (c *ManagementV1Client) Selves() SelfInterface {
 
 func (c *ManagementV1Client) SelfSubjectAccessReviews() SelfSubjectAccessReviewInterface {
 	return newSelfSubjectAccessReviews(c)
+}
+
+func (c *ManagementV1Client) SlurmClusters(namespace string) SlurmClusterInterface {
+	return newSlurmClusters(c, namespace)
+}
+
+func (c *ManagementV1Client) SlurmNodeSets(namespace string) SlurmNodeSetInterface {
+	return newSlurmNodeSets(c, namespace)
+}
+
+func (c *ManagementV1Client) SlurmPartitions(namespace string) SlurmPartitionInterface {
+	return newSlurmPartitions(c, namespace)
+}
+
+func (c *ManagementV1Client) SlurmTemplates() SlurmTemplateInterface {
+	return newSlurmTemplates(c)
 }
 
 func (c *ManagementV1Client) SpaceInstances(namespace string) SpaceInstanceInterface {

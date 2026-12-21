@@ -20,9 +20,9 @@ type StorageV1Interface interface {
 	ClustersGetter
 	ClusterAccessesGetter
 	ClusterRoleTemplatesGetter
-	HostValidationProfilesGetter
 	MachinesGetter
 	MachineConfigTemplatesGetter
+	MachineValidationProfilesGetter
 	NetworkEnvironmentsGetter
 	NetworkPeersGetter
 	NodeClaimsGetter
@@ -33,6 +33,10 @@ type StorageV1Interface interface {
 	OSImagesGetter
 	ProjectsGetter
 	SSHKeysGetter
+	SlurmClustersGetter
+	SlurmNodeSetsGetter
+	SlurmPartitionsGetter
+	SlurmTemplatesGetter
 	SpaceInstancesGetter
 	SpaceTemplatesGetter
 	StackInstancesGetter
@@ -84,16 +88,16 @@ func (c *StorageV1Client) ClusterRoleTemplates() ClusterRoleTemplateInterface {
 	return newClusterRoleTemplates(c)
 }
 
-func (c *StorageV1Client) HostValidationProfiles() HostValidationProfileInterface {
-	return newHostValidationProfiles(c)
-}
-
 func (c *StorageV1Client) Machines() MachineInterface {
 	return newMachines(c)
 }
 
 func (c *StorageV1Client) MachineConfigTemplates(namespace string) MachineConfigTemplateInterface {
 	return newMachineConfigTemplates(c, namespace)
+}
+
+func (c *StorageV1Client) MachineValidationProfiles() MachineValidationProfileInterface {
+	return newMachineValidationProfiles(c)
 }
 
 func (c *StorageV1Client) NetworkEnvironments() NetworkEnvironmentInterface {
@@ -134,6 +138,22 @@ func (c *StorageV1Client) Projects() ProjectInterface {
 
 func (c *StorageV1Client) SSHKeys() SSHKeyInterface {
 	return newSSHKeys(c)
+}
+
+func (c *StorageV1Client) SlurmClusters(namespace string) SlurmClusterInterface {
+	return newSlurmClusters(c, namespace)
+}
+
+func (c *StorageV1Client) SlurmNodeSets(namespace string) SlurmNodeSetInterface {
+	return newSlurmNodeSets(c, namespace)
+}
+
+func (c *StorageV1Client) SlurmPartitions(namespace string) SlurmPartitionInterface {
+	return newSlurmPartitions(c, namespace)
+}
+
+func (c *StorageV1Client) SlurmTemplates() SlurmTemplateInterface {
+	return newSlurmTemplates(c)
 }
 
 func (c *StorageV1Client) SpaceInstances(namespace string) SpaceInstanceInterface {

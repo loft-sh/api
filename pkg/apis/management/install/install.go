@@ -29,6 +29,8 @@ func addKnownOptionsTypes(scheme *runtime.Scheme) error {
 		&management.UserQuotasOptions{},
 		&management.PodExecOptions{},
 		&management.NetworkPeerDebugOptions{},
+		&management.ConsoleOptions{},
+		&management.MachineNetworkMetricsOptions{},
 	)
 	return nil
 }

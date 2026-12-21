@@ -942,6 +942,26 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}); err != nil {
 		return err
 	}
+	if err := s.AddGeneratedConversionFunc((*ConnectorStorageVastSpec)(nil), (*management.ConnectorStorageVastSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_ConnectorStorageVastSpec_To_management_ConnectorStorageVastSpec(a.(*ConnectorStorageVastSpec), b.(*management.ConnectorStorageVastSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.ConnectorStorageVastSpec)(nil), (*ConnectorStorageVastSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_ConnectorStorageVastSpec_To_v1_ConnectorStorageVastSpec(a.(*management.ConnectorStorageVastSpec), b.(*ConnectorStorageVastSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*ConnectorStorageWekaClientSpec)(nil), (*management.ConnectorStorageWekaClientSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_ConnectorStorageWekaClientSpec_To_management_ConnectorStorageWekaClientSpec(a.(*ConnectorStorageWekaClientSpec), b.(*management.ConnectorStorageWekaClientSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.ConnectorStorageWekaClientSpec)(nil), (*ConnectorStorageWekaClientSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_ConnectorStorageWekaClientSpec_To_v1_ConnectorStorageWekaClientSpec(a.(*management.ConnectorStorageWekaClientSpec), b.(*ConnectorStorageWekaClientSpec), scope)
+	}); err != nil {
+		return err
+	}
 	if err := s.AddGeneratedConversionFunc((*ConnectorStorageWekaSpec)(nil), (*management.ConnectorStorageWekaSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_v1_ConnectorStorageWekaSpec_To_management_ConnectorStorageWekaSpec(a.(*ConnectorStorageWekaSpec), b.(*management.ConnectorStorageWekaSpec), scope)
 	}); err != nil {
@@ -949,6 +969,16 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.ConnectorStorageWekaSpec)(nil), (*ConnectorStorageWekaSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_ConnectorStorageWekaSpec_To_v1_ConnectorStorageWekaSpec(a.(*management.ConnectorStorageWekaSpec), b.(*ConnectorStorageWekaSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*ConsoleOptions)(nil), (*management.ConsoleOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_ConsoleOptions_To_management_ConsoleOptions(a.(*ConsoleOptions), b.(*management.ConsoleOptions), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.ConsoleOptions)(nil), (*ConsoleOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_ConsoleOptions_To_v1_ConsoleOptions(a.(*management.ConsoleOptions), b.(*ConsoleOptions), scope)
 	}); err != nil {
 		return err
 	}
@@ -1179,46 +1209,6 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.GroupResources)(nil), (*GroupResources)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_GroupResources_To_v1_GroupResources(a.(*management.GroupResources), b.(*GroupResources), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*HostValidationProfile)(nil), (*management.HostValidationProfile)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_HostValidationProfile_To_management_HostValidationProfile(a.(*HostValidationProfile), b.(*management.HostValidationProfile), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.HostValidationProfile)(nil), (*HostValidationProfile)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_HostValidationProfile_To_v1_HostValidationProfile(a.(*management.HostValidationProfile), b.(*HostValidationProfile), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*HostValidationProfileList)(nil), (*management.HostValidationProfileList)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_HostValidationProfileList_To_management_HostValidationProfileList(a.(*HostValidationProfileList), b.(*management.HostValidationProfileList), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.HostValidationProfileList)(nil), (*HostValidationProfileList)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_HostValidationProfileList_To_v1_HostValidationProfileList(a.(*management.HostValidationProfileList), b.(*HostValidationProfileList), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*HostValidationProfileSpec)(nil), (*management.HostValidationProfileSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_HostValidationProfileSpec_To_management_HostValidationProfileSpec(a.(*HostValidationProfileSpec), b.(*management.HostValidationProfileSpec), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.HostValidationProfileSpec)(nil), (*HostValidationProfileSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_HostValidationProfileSpec_To_v1_HostValidationProfileSpec(a.(*management.HostValidationProfileSpec), b.(*HostValidationProfileSpec), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*HostValidationProfileStatus)(nil), (*management.HostValidationProfileStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_HostValidationProfileStatus_To_management_HostValidationProfileStatus(a.(*HostValidationProfileStatus), b.(*management.HostValidationProfileStatus), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.HostValidationProfileStatus)(nil), (*HostValidationProfileStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_HostValidationProfileStatus_To_v1_HostValidationProfileStatus(a.(*management.HostValidationProfileStatus), b.(*HostValidationProfileStatus), scope)
 	}); err != nil {
 		return err
 	}
@@ -1482,6 +1472,66 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}); err != nil {
 		return err
 	}
+	if err := s.AddGeneratedConversionFunc((*MachineConsole)(nil), (*management.MachineConsole)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineConsole_To_management_MachineConsole(a.(*MachineConsole), b.(*management.MachineConsole), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineConsole)(nil), (*MachineConsole)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineConsole_To_v1_MachineConsole(a.(*management.MachineConsole), b.(*MachineConsole), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineConsoleList)(nil), (*management.MachineConsoleList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineConsoleList_To_management_MachineConsoleList(a.(*MachineConsoleList), b.(*management.MachineConsoleList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineConsoleList)(nil), (*MachineConsoleList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineConsoleList_To_v1_MachineConsoleList(a.(*management.MachineConsoleList), b.(*MachineConsoleList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineHealth)(nil), (*management.MachineHealth)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineHealth_To_management_MachineHealth(a.(*MachineHealth), b.(*management.MachineHealth), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineHealth)(nil), (*MachineHealth)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineHealth_To_v1_MachineHealth(a.(*management.MachineHealth), b.(*MachineHealth), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineHealthEvent)(nil), (*management.MachineHealthEvent)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineHealthEvent_To_management_MachineHealthEvent(a.(*MachineHealthEvent), b.(*management.MachineHealthEvent), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineHealthEvent)(nil), (*MachineHealthEvent)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineHealthEvent_To_v1_MachineHealthEvent(a.(*management.MachineHealthEvent), b.(*MachineHealthEvent), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineHealthList)(nil), (*management.MachineHealthList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineHealthList_To_management_MachineHealthList(a.(*MachineHealthList), b.(*management.MachineHealthList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineHealthList)(nil), (*MachineHealthList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineHealthList_To_v1_MachineHealthList(a.(*management.MachineHealthList), b.(*MachineHealthList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineHealthStatus)(nil), (*management.MachineHealthStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineHealthStatus_To_management_MachineHealthStatus(a.(*MachineHealthStatus), b.(*management.MachineHealthStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineHealthStatus)(nil), (*MachineHealthStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineHealthStatus_To_v1_MachineHealthStatus(a.(*management.MachineHealthStatus), b.(*MachineHealthStatus), scope)
+	}); err != nil {
+		return err
+	}
 	if err := s.AddGeneratedConversionFunc((*MachineList)(nil), (*management.MachineList)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_v1_MachineList_To_management_MachineList(a.(*MachineList), b.(*management.MachineList), scope)
 	}); err != nil {
@@ -1489,6 +1539,66 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.MachineList)(nil), (*MachineList)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_MachineList_To_v1_MachineList(a.(*management.MachineList), b.(*MachineList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineNetworkMetrics)(nil), (*management.MachineNetworkMetrics)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics(a.(*MachineNetworkMetrics), b.(*management.MachineNetworkMetrics), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkMetrics)(nil), (*MachineNetworkMetrics)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics(a.(*management.MachineNetworkMetrics), b.(*MachineNetworkMetrics), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineNetworkMetricsList)(nil), (*management.MachineNetworkMetricsList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList(a.(*MachineNetworkMetricsList), b.(*management.MachineNetworkMetricsList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkMetricsList)(nil), (*MachineNetworkMetricsList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList(a.(*management.MachineNetworkMetricsList), b.(*MachineNetworkMetricsList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineNetworkMetricsOptions)(nil), (*management.MachineNetworkMetricsOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions(a.(*MachineNetworkMetricsOptions), b.(*management.MachineNetworkMetricsOptions), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkMetricsOptions)(nil), (*MachineNetworkMetricsOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions(a.(*management.MachineNetworkMetricsOptions), b.(*MachineNetworkMetricsOptions), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineNetworkMetricsStatus)(nil), (*management.MachineNetworkMetricsStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(a.(*MachineNetworkMetricsStatus), b.(*management.MachineNetworkMetricsStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkMetricsStatus)(nil), (*MachineNetworkMetricsStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(a.(*management.MachineNetworkMetricsStatus), b.(*MachineNetworkMetricsStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineNetworkSample)(nil), (*management.MachineNetworkSample)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineNetworkSample_To_management_MachineNetworkSample(a.(*MachineNetworkSample), b.(*management.MachineNetworkSample), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkSample)(nil), (*MachineNetworkSample)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineNetworkSample_To_v1_MachineNetworkSample(a.(*management.MachineNetworkSample), b.(*MachineNetworkSample), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineNetworkSeries)(nil), (*management.MachineNetworkSeries)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries(a.(*MachineNetworkSeries), b.(*management.MachineNetworkSeries), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkSeries)(nil), (*MachineNetworkSeries)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries(a.(*management.MachineNetworkSeries), b.(*MachineNetworkSeries), scope)
 	}); err != nil {
 		return err
 	}
@@ -1509,6 +1619,46 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.MachineStatus)(nil), (*MachineStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_MachineStatus_To_v1_MachineStatus(a.(*management.MachineStatus), b.(*MachineStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineValidationProfile)(nil), (*management.MachineValidationProfile)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineValidationProfile_To_management_MachineValidationProfile(a.(*MachineValidationProfile), b.(*management.MachineValidationProfile), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineValidationProfile)(nil), (*MachineValidationProfile)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineValidationProfile_To_v1_MachineValidationProfile(a.(*management.MachineValidationProfile), b.(*MachineValidationProfile), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineValidationProfileList)(nil), (*management.MachineValidationProfileList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineValidationProfileList_To_management_MachineValidationProfileList(a.(*MachineValidationProfileList), b.(*management.MachineValidationProfileList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineValidationProfileList)(nil), (*MachineValidationProfileList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineValidationProfileList_To_v1_MachineValidationProfileList(a.(*management.MachineValidationProfileList), b.(*MachineValidationProfileList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineValidationProfileSpec)(nil), (*management.MachineValidationProfileSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineValidationProfileSpec_To_management_MachineValidationProfileSpec(a.(*MachineValidationProfileSpec), b.(*management.MachineValidationProfileSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineValidationProfileSpec)(nil), (*MachineValidationProfileSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineValidationProfileSpec_To_v1_MachineValidationProfileSpec(a.(*management.MachineValidationProfileSpec), b.(*MachineValidationProfileSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*MachineValidationProfileStatus)(nil), (*management.MachineValidationProfileStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineValidationProfileStatus_To_management_MachineValidationProfileStatus(a.(*MachineValidationProfileStatus), b.(*management.MachineValidationProfileStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.MachineValidationProfileStatus)(nil), (*MachineValidationProfileStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineValidationProfileStatus_To_v1_MachineValidationProfileStatus(a.(*management.MachineValidationProfileStatus), b.(*MachineValidationProfileStatus), scope)
 	}); err != nil {
 		return err
 	}
@@ -1659,6 +1809,26 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.NodeClaim)(nil), (*NodeClaim)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_NodeClaim_To_v1_NodeClaim(a.(*management.NodeClaim), b.(*NodeClaim), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeClaimConsole)(nil), (*management.NodeClaimConsole)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeClaimConsole_To_management_NodeClaimConsole(a.(*NodeClaimConsole), b.(*management.NodeClaimConsole), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeClaimConsole)(nil), (*NodeClaimConsole)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeClaimConsole_To_v1_NodeClaimConsole(a.(*management.NodeClaimConsole), b.(*NodeClaimConsole), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeClaimConsoleList)(nil), (*management.NodeClaimConsoleList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeClaimConsoleList_To_management_NodeClaimConsoleList(a.(*NodeClaimConsoleList), b.(*management.NodeClaimConsoleList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeClaimConsoleList)(nil), (*NodeClaimConsoleList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeClaimConsoleList_To_v1_NodeClaimConsoleList(a.(*management.NodeClaimConsoleList), b.(*NodeClaimConsoleList), scope)
 	}); err != nil {
 		return err
 	}
@@ -2712,6 +2882,16 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}); err != nil {
 		return err
 	}
+	if err := s.AddGeneratedConversionFunc((*SelfLinuxUser)(nil), (*management.SelfLinuxUser)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SelfLinuxUser_To_management_SelfLinuxUser(a.(*SelfLinuxUser), b.(*management.SelfLinuxUser), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SelfLinuxUser)(nil), (*SelfLinuxUser)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SelfLinuxUser_To_v1_SelfLinuxUser(a.(*management.SelfLinuxUser), b.(*SelfLinuxUser), scope)
+	}); err != nil {
+		return err
+	}
 	if err := s.AddGeneratedConversionFunc((*SelfList)(nil), (*management.SelfList)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_v1_SelfList_To_management_SelfList(a.(*SelfList), b.(*management.SelfList), scope)
 	}); err != nil {
@@ -2779,6 +2959,206 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.SelfSubjectAccessReviewStatus)(nil), (*SelfSubjectAccessReviewStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_SelfSubjectAccessReviewStatus_To_v1_SelfSubjectAccessReviewStatus(a.(*management.SelfSubjectAccessReviewStatus), b.(*SelfSubjectAccessReviewStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmCluster)(nil), (*management.SlurmCluster)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmCluster_To_management_SlurmCluster(a.(*SlurmCluster), b.(*management.SlurmCluster), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmCluster)(nil), (*SlurmCluster)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmCluster_To_v1_SlurmCluster(a.(*management.SlurmCluster), b.(*SlurmCluster), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmClusterList)(nil), (*management.SlurmClusterList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmClusterList_To_management_SlurmClusterList(a.(*SlurmClusterList), b.(*management.SlurmClusterList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmClusterList)(nil), (*SlurmClusterList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmClusterList_To_v1_SlurmClusterList(a.(*management.SlurmClusterList), b.(*SlurmClusterList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmClusterMemberTeam)(nil), (*management.SlurmClusterMemberTeam)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmClusterMemberTeam_To_management_SlurmClusterMemberTeam(a.(*SlurmClusterMemberTeam), b.(*management.SlurmClusterMemberTeam), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmClusterMemberTeam)(nil), (*SlurmClusterMemberTeam)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmClusterMemberTeam_To_v1_SlurmClusterMemberTeam(a.(*management.SlurmClusterMemberTeam), b.(*SlurmClusterMemberTeam), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmClusterMemberUser)(nil), (*management.SlurmClusterMemberUser)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmClusterMemberUser_To_management_SlurmClusterMemberUser(a.(*SlurmClusterMemberUser), b.(*management.SlurmClusterMemberUser), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmClusterMemberUser)(nil), (*SlurmClusterMemberUser)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmClusterMemberUser_To_v1_SlurmClusterMemberUser(a.(*management.SlurmClusterMemberUser), b.(*SlurmClusterMemberUser), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmClusterMembers)(nil), (*management.SlurmClusterMembers)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmClusterMembers_To_management_SlurmClusterMembers(a.(*SlurmClusterMembers), b.(*management.SlurmClusterMembers), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmClusterMembers)(nil), (*SlurmClusterMembers)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmClusterMembers_To_v1_SlurmClusterMembers(a.(*management.SlurmClusterMembers), b.(*SlurmClusterMembers), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmClusterMembersList)(nil), (*management.SlurmClusterMembersList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmClusterMembersList_To_management_SlurmClusterMembersList(a.(*SlurmClusterMembersList), b.(*management.SlurmClusterMembersList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmClusterMembersList)(nil), (*SlurmClusterMembersList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmClusterMembersList_To_v1_SlurmClusterMembersList(a.(*management.SlurmClusterMembersList), b.(*SlurmClusterMembersList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmClusterSpec)(nil), (*management.SlurmClusterSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmClusterSpec_To_management_SlurmClusterSpec(a.(*SlurmClusterSpec), b.(*management.SlurmClusterSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmClusterSpec)(nil), (*SlurmClusterSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmClusterSpec_To_v1_SlurmClusterSpec(a.(*management.SlurmClusterSpec), b.(*SlurmClusterSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmClusterStatus)(nil), (*management.SlurmClusterStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmClusterStatus_To_management_SlurmClusterStatus(a.(*SlurmClusterStatus), b.(*management.SlurmClusterStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmClusterStatus)(nil), (*SlurmClusterStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmClusterStatus_To_v1_SlurmClusterStatus(a.(*management.SlurmClusterStatus), b.(*SlurmClusterStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmNodeSet)(nil), (*management.SlurmNodeSet)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmNodeSet_To_management_SlurmNodeSet(a.(*SlurmNodeSet), b.(*management.SlurmNodeSet), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmNodeSet)(nil), (*SlurmNodeSet)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmNodeSet_To_v1_SlurmNodeSet(a.(*management.SlurmNodeSet), b.(*SlurmNodeSet), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmNodeSetList)(nil), (*management.SlurmNodeSetList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmNodeSetList_To_management_SlurmNodeSetList(a.(*SlurmNodeSetList), b.(*management.SlurmNodeSetList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmNodeSetList)(nil), (*SlurmNodeSetList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmNodeSetList_To_v1_SlurmNodeSetList(a.(*management.SlurmNodeSetList), b.(*SlurmNodeSetList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmNodeSetSpec)(nil), (*management.SlurmNodeSetSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmNodeSetSpec_To_management_SlurmNodeSetSpec(a.(*SlurmNodeSetSpec), b.(*management.SlurmNodeSetSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmNodeSetSpec)(nil), (*SlurmNodeSetSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmNodeSetSpec_To_v1_SlurmNodeSetSpec(a.(*management.SlurmNodeSetSpec), b.(*SlurmNodeSetSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmNodeSetStatus)(nil), (*management.SlurmNodeSetStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmNodeSetStatus_To_management_SlurmNodeSetStatus(a.(*SlurmNodeSetStatus), b.(*management.SlurmNodeSetStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmNodeSetStatus)(nil), (*SlurmNodeSetStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmNodeSetStatus_To_v1_SlurmNodeSetStatus(a.(*management.SlurmNodeSetStatus), b.(*SlurmNodeSetStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmPartition)(nil), (*management.SlurmPartition)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmPartition_To_management_SlurmPartition(a.(*SlurmPartition), b.(*management.SlurmPartition), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmPartition)(nil), (*SlurmPartition)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmPartition_To_v1_SlurmPartition(a.(*management.SlurmPartition), b.(*SlurmPartition), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmPartitionList)(nil), (*management.SlurmPartitionList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmPartitionList_To_management_SlurmPartitionList(a.(*SlurmPartitionList), b.(*management.SlurmPartitionList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmPartitionList)(nil), (*SlurmPartitionList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmPartitionList_To_v1_SlurmPartitionList(a.(*management.SlurmPartitionList), b.(*SlurmPartitionList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmPartitionSpec)(nil), (*management.SlurmPartitionSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmPartitionSpec_To_management_SlurmPartitionSpec(a.(*SlurmPartitionSpec), b.(*management.SlurmPartitionSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmPartitionSpec)(nil), (*SlurmPartitionSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmPartitionSpec_To_v1_SlurmPartitionSpec(a.(*management.SlurmPartitionSpec), b.(*SlurmPartitionSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmPartitionStatus)(nil), (*management.SlurmPartitionStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmPartitionStatus_To_management_SlurmPartitionStatus(a.(*SlurmPartitionStatus), b.(*management.SlurmPartitionStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmPartitionStatus)(nil), (*SlurmPartitionStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmPartitionStatus_To_v1_SlurmPartitionStatus(a.(*management.SlurmPartitionStatus), b.(*SlurmPartitionStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmTemplate)(nil), (*management.SlurmTemplate)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmTemplate_To_management_SlurmTemplate(a.(*SlurmTemplate), b.(*management.SlurmTemplate), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmTemplate)(nil), (*SlurmTemplate)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmTemplate_To_v1_SlurmTemplate(a.(*management.SlurmTemplate), b.(*SlurmTemplate), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmTemplateList)(nil), (*management.SlurmTemplateList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmTemplateList_To_management_SlurmTemplateList(a.(*SlurmTemplateList), b.(*management.SlurmTemplateList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmTemplateList)(nil), (*SlurmTemplateList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmTemplateList_To_v1_SlurmTemplateList(a.(*management.SlurmTemplateList), b.(*SlurmTemplateList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmTemplateSpec)(nil), (*management.SlurmTemplateSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmTemplateSpec_To_management_SlurmTemplateSpec(a.(*SlurmTemplateSpec), b.(*management.SlurmTemplateSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmTemplateSpec)(nil), (*SlurmTemplateSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmTemplateSpec_To_v1_SlurmTemplateSpec(a.(*management.SlurmTemplateSpec), b.(*SlurmTemplateSpec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*SlurmTemplateStatus)(nil), (*management.SlurmTemplateStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_SlurmTemplateStatus_To_management_SlurmTemplateStatus(a.(*SlurmTemplateStatus), b.(*management.SlurmTemplateStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.SlurmTemplateStatus)(nil), (*SlurmTemplateStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_SlurmTemplateStatus_To_v1_SlurmTemplateStatus(a.(*management.SlurmTemplateStatus), b.(*SlurmTemplateStatus), scope)
 	}); err != nil {
 		return err
 	}
@@ -2982,46 +3362,6 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*StackInstanceView)(nil), (*management.StackInstanceView)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackInstanceView_To_management_StackInstanceView(a.(*StackInstanceView), b.(*management.StackInstanceView), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackInstanceView)(nil), (*StackInstanceView)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackInstanceView_To_v1_StackInstanceView(a.(*management.StackInstanceView), b.(*StackInstanceView), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackInstanceViewList)(nil), (*management.StackInstanceViewList)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackInstanceViewList_To_management_StackInstanceViewList(a.(*StackInstanceViewList), b.(*management.StackInstanceViewList), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackInstanceViewList)(nil), (*StackInstanceViewList)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackInstanceViewList_To_v1_StackInstanceViewList(a.(*management.StackInstanceViewList), b.(*StackInstanceViewList), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackInstanceViewSpec)(nil), (*management.StackInstanceViewSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackInstanceViewSpec_To_management_StackInstanceViewSpec(a.(*StackInstanceViewSpec), b.(*management.StackInstanceViewSpec), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackInstanceViewSpec)(nil), (*StackInstanceViewSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackInstanceViewSpec_To_v1_StackInstanceViewSpec(a.(*management.StackInstanceViewSpec), b.(*StackInstanceViewSpec), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackInstanceViewStatus)(nil), (*management.StackInstanceViewStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackInstanceViewStatus_To_management_StackInstanceViewStatus(a.(*StackInstanceViewStatus), b.(*management.StackInstanceViewStatus), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackInstanceViewStatus)(nil), (*StackInstanceViewStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackInstanceViewStatus_To_v1_StackInstanceViewStatus(a.(*management.StackInstanceViewStatus), b.(*StackInstanceViewStatus), scope)
-	}); err != nil {
-		return err
-	}
 	if err := s.AddGeneratedConversionFunc((*StackTemplate)(nil), (*management.StackTemplate)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_v1_StackTemplate_To_management_StackTemplate(a.(*StackTemplate), b.(*management.StackTemplate), scope)
 	}); err != nil {
@@ -3059,116 +3399,6 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.StackTemplateStatus)(nil), (*StackTemplateStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_StackTemplateStatus_To_v1_StackTemplateStatus(a.(*management.StackTemplateStatus), b.(*StackTemplateStatus), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewAction)(nil), (*management.StackViewAction)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewAction_To_management_StackViewAction(a.(*StackViewAction), b.(*management.StackViewAction), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewAction)(nil), (*StackViewAction)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewAction_To_v1_StackViewAction(a.(*management.StackViewAction), b.(*StackViewAction), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewApp)(nil), (*management.StackViewApp)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewApp_To_management_StackViewApp(a.(*StackViewApp), b.(*management.StackViewApp), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewApp)(nil), (*StackViewApp)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewApp_To_v1_StackViewApp(a.(*management.StackViewApp), b.(*StackViewApp), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewCard)(nil), (*management.StackViewCard)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewCard_To_management_StackViewCard(a.(*StackViewCard), b.(*management.StackViewCard), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewCard)(nil), (*StackViewCard)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewCard_To_v1_StackViewCard(a.(*management.StackViewCard), b.(*StackViewCard), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewCondition)(nil), (*management.StackViewCondition)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewCondition_To_management_StackViewCondition(a.(*StackViewCondition), b.(*management.StackViewCondition), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewCondition)(nil), (*StackViewCondition)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewCondition_To_v1_StackViewCondition(a.(*management.StackViewCondition), b.(*StackViewCondition), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewEvent)(nil), (*management.StackViewEvent)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewEvent_To_management_StackViewEvent(a.(*StackViewEvent), b.(*management.StackViewEvent), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewEvent)(nil), (*StackViewEvent)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewEvent_To_v1_StackViewEvent(a.(*management.StackViewEvent), b.(*StackViewEvent), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewForm)(nil), (*management.StackViewForm)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewForm_To_management_StackViewForm(a.(*StackViewForm), b.(*management.StackViewForm), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewForm)(nil), (*StackViewForm)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewForm_To_v1_StackViewForm(a.(*management.StackViewForm), b.(*StackViewForm), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewItem)(nil), (*management.StackViewItem)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewItem_To_management_StackViewItem(a.(*StackViewItem), b.(*management.StackViewItem), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewItem)(nil), (*StackViewItem)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewItem_To_v1_StackViewItem(a.(*management.StackViewItem), b.(*StackViewItem), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewLogs)(nil), (*management.StackViewLogs)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewLogs_To_management_StackViewLogs(a.(*StackViewLogs), b.(*management.StackViewLogs), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewLogs)(nil), (*StackViewLogs)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewLogs_To_v1_StackViewLogs(a.(*management.StackViewLogs), b.(*StackViewLogs), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewParameter)(nil), (*management.StackViewParameter)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewParameter_To_management_StackViewParameter(a.(*StackViewParameter), b.(*management.StackViewParameter), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewParameter)(nil), (*StackViewParameter)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewParameter_To_v1_StackViewParameter(a.(*management.StackViewParameter), b.(*StackViewParameter), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewResource)(nil), (*management.StackViewResource)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewResource_To_management_StackViewResource(a.(*StackViewResource), b.(*management.StackViewResource), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewResource)(nil), (*StackViewResource)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewResource_To_v1_StackViewResource(a.(*management.StackViewResource), b.(*StackViewResource), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*StackViewRow)(nil), (*management.StackViewRow)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_StackViewRow_To_management_StackViewRow(a.(*StackViewRow), b.(*management.StackViewRow), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.StackViewRow)(nil), (*StackViewRow)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_StackViewRow_To_v1_StackViewRow(a.(*management.StackViewRow), b.(*StackViewRow), scope)
 	}); err != nil {
 		return err
 	}
@@ -4549,6 +4779,16 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*url.Values)(nil), (*BackupApplyOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_url_Values_To_v1_BackupApplyOptions(a.(*url.Values), b.(*BackupApplyOptions), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*url.Values)(nil), (*ConsoleOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_url_Values_To_v1_ConsoleOptions(a.(*url.Values), b.(*ConsoleOptions), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*url.Values)(nil), (*MachineNetworkMetricsOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_url_Values_To_v1_MachineNetworkMetricsOptions(a.(*url.Values), b.(*MachineNetworkMetricsOptions), scope)
 	}); err != nil {
 		return err
 	}
@@ -6627,6 +6867,7 @@ func autoConvert_v1_ConnectorArgoCDSelfHostedSpec_To_management_ConnectorArgoCDS
 	if err := Convert_v1_ConnectorArgoCDServer_To_management_ConnectorArgoCDServer(&in.ConnectorArgoCDServer, &out.ConnectorArgoCDServer, s); err != nil {
 		return err
 	}
+	out.VirtualClusterNamingMode = in.VirtualClusterNamingMode
 	return nil
 }
 
@@ -6639,6 +6880,7 @@ func autoConvert_management_ConnectorArgoCDSelfHostedSpec_To_v1_ConnectorArgoCDS
 	if err := Convert_management_ConnectorArgoCDServer_To_v1_ConnectorArgoCDServer(&in.ConnectorArgoCDServer, &out.ConnectorArgoCDServer, s); err != nil {
 		return err
 	}
+	out.VirtualClusterNamingMode = in.VirtualClusterNamingMode
 	return nil
 }
 
@@ -6974,6 +7216,7 @@ func Convert_management_ConnectorStatus_To_v1_ConnectorStatus(in *management.Con
 func autoConvert_v1_ConnectorStorageSpec_To_management_ConnectorStorageSpec(in *ConnectorStorageSpec, out *management.ConnectorStorageSpec, s conversion.Scope) error {
 	out.Provider = management.StorageConnectorProvider(in.Provider)
 	out.Weka = (*management.ConnectorStorageWekaSpec)(unsafe.Pointer(in.Weka))
+	out.Vast = (*management.ConnectorStorageVastSpec)(unsafe.Pointer(in.Vast))
 	return nil
 }
 
@@ -6985,12 +7228,91 @@ func Convert_v1_ConnectorStorageSpec_To_management_ConnectorStorageSpec(in *Conn
 func autoConvert_management_ConnectorStorageSpec_To_v1_ConnectorStorageSpec(in *management.ConnectorStorageSpec, out *ConnectorStorageSpec, s conversion.Scope) error {
 	out.Provider = StorageConnectorProvider(in.Provider)
 	out.Weka = (*ConnectorStorageWekaSpec)(unsafe.Pointer(in.Weka))
+	out.Vast = (*ConnectorStorageVastSpec)(unsafe.Pointer(in.Vast))
 	return nil
 }
 
 // Convert_management_ConnectorStorageSpec_To_v1_ConnectorStorageSpec is an autogenerated conversion function.
 func Convert_management_ConnectorStorageSpec_To_v1_ConnectorStorageSpec(in *management.ConnectorStorageSpec, out *ConnectorStorageSpec, s conversion.Scope) error {
 	return autoConvert_management_ConnectorStorageSpec_To_v1_ConnectorStorageSpec(in, out, s)
+}
+
+func autoConvert_v1_ConnectorStorageVastSpec_To_management_ConnectorStorageVastSpec(in *ConnectorStorageVastSpec, out *management.ConnectorStorageVastSpec, s conversion.Scope) error {
+	out.Endpoint = in.Endpoint
+	out.Username = in.Username
+	out.Password = in.Password
+	out.InsecureSkipTLSVerify = in.InsecureSkipTLSVerify
+	out.CAData = in.CAData
+	out.TenantPrefix = in.TenantPrefix
+	out.VIPRange = in.VIPRange
+	out.VIPSubnetCIDR = in.VIPSubnetCIDR
+	out.VIPsPerPool = in.VIPsPerPool
+	return nil
+}
+
+// Convert_v1_ConnectorStorageVastSpec_To_management_ConnectorStorageVastSpec is an autogenerated conversion function.
+func Convert_v1_ConnectorStorageVastSpec_To_management_ConnectorStorageVastSpec(in *ConnectorStorageVastSpec, out *management.ConnectorStorageVastSpec, s conversion.Scope) error {
+	return autoConvert_v1_ConnectorStorageVastSpec_To_management_ConnectorStorageVastSpec(in, out, s)
+}
+
+func autoConvert_management_ConnectorStorageVastSpec_To_v1_ConnectorStorageVastSpec(in *management.ConnectorStorageVastSpec, out *ConnectorStorageVastSpec, s conversion.Scope) error {
+	out.Endpoint = in.Endpoint
+	out.Username = in.Username
+	out.Password = in.Password
+	out.InsecureSkipTLSVerify = in.InsecureSkipTLSVerify
+	out.CAData = in.CAData
+	out.TenantPrefix = in.TenantPrefix
+	out.VIPRange = in.VIPRange
+	out.VIPSubnetCIDR = in.VIPSubnetCIDR
+	out.VIPsPerPool = in.VIPsPerPool
+	return nil
+}
+
+// Convert_management_ConnectorStorageVastSpec_To_v1_ConnectorStorageVastSpec is an autogenerated conversion function.
+func Convert_management_ConnectorStorageVastSpec_To_v1_ConnectorStorageVastSpec(in *management.ConnectorStorageVastSpec, out *ConnectorStorageVastSpec, s conversion.Scope) error {
+	return autoConvert_management_ConnectorStorageVastSpec_To_v1_ConnectorStorageVastSpec(in, out, s)
+}
+
+func autoConvert_v1_ConnectorStorageWekaClientSpec_To_management_ConnectorStorageWekaClientSpec(in *ConnectorStorageWekaClientSpec, out *management.ConnectorStorageWekaClientSpec, s conversion.Scope) error {
+	out.OperatorChartRepo = in.OperatorChartRepo
+	out.OperatorChartVersion = in.OperatorChartVersion
+	out.Image = in.Image
+	out.NodeSelector = *(*map[string]string)(unsafe.Pointer(&in.NodeSelector))
+	out.Cores = in.Cores
+	out.CPUPolicy = in.CPUPolicy
+	out.DataInterface = in.DataInterface
+	out.DataSubnet = in.DataSubnet
+	out.UDPMode = in.UDPMode
+	out.DriversDistService = in.DriversDistService
+	out.DriversBuildID = in.DriversBuildID
+	out.Overrides = in.Overrides
+	return nil
+}
+
+// Convert_v1_ConnectorStorageWekaClientSpec_To_management_ConnectorStorageWekaClientSpec is an autogenerated conversion function.
+func Convert_v1_ConnectorStorageWekaClientSpec_To_management_ConnectorStorageWekaClientSpec(in *ConnectorStorageWekaClientSpec, out *management.ConnectorStorageWekaClientSpec, s conversion.Scope) error {
+	return autoConvert_v1_ConnectorStorageWekaClientSpec_To_management_ConnectorStorageWekaClientSpec(in, out, s)
+}
+
+func autoConvert_management_ConnectorStorageWekaClientSpec_To_v1_ConnectorStorageWekaClientSpec(in *management.ConnectorStorageWekaClientSpec, out *ConnectorStorageWekaClientSpec, s conversion.Scope) error {
+	out.OperatorChartRepo = in.OperatorChartRepo
+	out.OperatorChartVersion = in.OperatorChartVersion
+	out.Image = in.Image
+	out.NodeSelector = *(*map[string]string)(unsafe.Pointer(&in.NodeSelector))
+	out.Cores = in.Cores
+	out.CPUPolicy = in.CPUPolicy
+	out.DataInterface = in.DataInterface
+	out.DataSubnet = in.DataSubnet
+	out.UDPMode = in.UDPMode
+	out.DriversDistService = in.DriversDistService
+	out.DriversBuildID = in.DriversBuildID
+	out.Overrides = in.Overrides
+	return nil
+}
+
+// Convert_management_ConnectorStorageWekaClientSpec_To_v1_ConnectorStorageWekaClientSpec is an autogenerated conversion function.
+func Convert_management_ConnectorStorageWekaClientSpec_To_v1_ConnectorStorageWekaClientSpec(in *management.ConnectorStorageWekaClientSpec, out *ConnectorStorageWekaClientSpec, s conversion.Scope) error {
+	return autoConvert_management_ConnectorStorageWekaClientSpec_To_v1_ConnectorStorageWekaClientSpec(in, out, s)
 }
 
 func autoConvert_v1_ConnectorStorageWekaSpec_To_management_ConnectorStorageWekaSpec(in *ConnectorStorageWekaSpec, out *management.ConnectorStorageWekaSpec, s conversion.Scope) error {
@@ -7000,6 +7322,7 @@ func autoConvert_v1_ConnectorStorageWekaSpec_To_management_ConnectorStorageWekaS
 	out.InsecureSkipTLSVerify = in.InsecureSkipTLSVerify
 	out.CAData = in.CAData
 	out.TenantPrefix = in.TenantPrefix
+	out.Client = (*management.ConnectorStorageWekaClientSpec)(unsafe.Pointer(in.Client))
 	return nil
 }
 
@@ -7015,12 +7338,78 @@ func autoConvert_management_ConnectorStorageWekaSpec_To_v1_ConnectorStorageWekaS
 	out.InsecureSkipTLSVerify = in.InsecureSkipTLSVerify
 	out.CAData = in.CAData
 	out.TenantPrefix = in.TenantPrefix
+	out.Client = (*ConnectorStorageWekaClientSpec)(unsafe.Pointer(in.Client))
 	return nil
 }
 
 // Convert_management_ConnectorStorageWekaSpec_To_v1_ConnectorStorageWekaSpec is an autogenerated conversion function.
 func Convert_management_ConnectorStorageWekaSpec_To_v1_ConnectorStorageWekaSpec(in *management.ConnectorStorageWekaSpec, out *ConnectorStorageWekaSpec, s conversion.Scope) error {
 	return autoConvert_management_ConnectorStorageWekaSpec_To_v1_ConnectorStorageWekaSpec(in, out, s)
+}
+
+func autoConvert_v1_ConsoleOptions_To_management_ConsoleOptions(in *ConsoleOptions, out *management.ConsoleOptions, s conversion.Scope) error {
+	out.Method = in.Method
+	out.Target = in.Target
+	out.Port = in.Port
+	out.Encryption = in.Encryption
+	return nil
+}
+
+// Convert_v1_ConsoleOptions_To_management_ConsoleOptions is an autogenerated conversion function.
+func Convert_v1_ConsoleOptions_To_management_ConsoleOptions(in *ConsoleOptions, out *management.ConsoleOptions, s conversion.Scope) error {
+	return autoConvert_v1_ConsoleOptions_To_management_ConsoleOptions(in, out, s)
+}
+
+func autoConvert_management_ConsoleOptions_To_v1_ConsoleOptions(in *management.ConsoleOptions, out *ConsoleOptions, s conversion.Scope) error {
+	out.Method = in.Method
+	out.Target = in.Target
+	out.Port = in.Port
+	out.Encryption = in.Encryption
+	return nil
+}
+
+// Convert_management_ConsoleOptions_To_v1_ConsoleOptions is an autogenerated conversion function.
+func Convert_management_ConsoleOptions_To_v1_ConsoleOptions(in *management.ConsoleOptions, out *ConsoleOptions, s conversion.Scope) error {
+	return autoConvert_management_ConsoleOptions_To_v1_ConsoleOptions(in, out, s)
+}
+
+func autoConvert_url_Values_To_v1_ConsoleOptions(in *url.Values, out *ConsoleOptions, s conversion.Scope) error {
+	// WARNING: Field TypeMeta does not have json tag, skipping.
+
+	if values, ok := map[string][]string(*in)["method"]; ok && len(values) > 0 {
+		if err := runtime.Convert_Slice_string_To_string(&values, &out.Method, s); err != nil {
+			return err
+		}
+	} else {
+		out.Method = ""
+	}
+	if values, ok := map[string][]string(*in)["target"]; ok && len(values) > 0 {
+		if err := runtime.Convert_Slice_string_To_string(&values, &out.Target, s); err != nil {
+			return err
+		}
+	} else {
+		out.Target = ""
+	}
+	if values, ok := map[string][]string(*in)["port"]; ok && len(values) > 0 {
+		if err := runtime.Convert_Slice_string_To_int(&values, &out.Port, s); err != nil {
+			return err
+		}
+	} else {
+		out.Port = 0
+	}
+	if values, ok := map[string][]string(*in)["encryption"]; ok && len(values) > 0 {
+		if err := runtime.Convert_Slice_string_To_bool(&values, &out.Encryption, s); err != nil {
+			return err
+		}
+	} else {
+		out.Encryption = false
+	}
+	return nil
+}
+
+// Convert_url_Values_To_v1_ConsoleOptions is an autogenerated conversion function.
+func Convert_url_Values_To_v1_ConsoleOptions(in *url.Values, out *ConsoleOptions, s conversion.Scope) error {
+	return autoConvert_url_Values_To_v1_ConsoleOptions(in, out, s)
 }
 
 func autoConvert_v1_ConvertVirtualClusterConfig_To_management_ConvertVirtualClusterConfig(in *ConvertVirtualClusterConfig, out *management.ConvertVirtualClusterConfig, s conversion.Scope) error {
@@ -7583,100 +7972,6 @@ func autoConvert_management_GroupResources_To_v1_GroupResources(in *management.G
 // Convert_management_GroupResources_To_v1_GroupResources is an autogenerated conversion function.
 func Convert_management_GroupResources_To_v1_GroupResources(in *management.GroupResources, out *GroupResources, s conversion.Scope) error {
 	return autoConvert_management_GroupResources_To_v1_GroupResources(in, out, s)
-}
-
-func autoConvert_v1_HostValidationProfile_To_management_HostValidationProfile(in *HostValidationProfile, out *management.HostValidationProfile, s conversion.Scope) error {
-	out.ObjectMeta = in.ObjectMeta
-	if err := Convert_v1_HostValidationProfileSpec_To_management_HostValidationProfileSpec(&in.Spec, &out.Spec, s); err != nil {
-		return err
-	}
-	if err := Convert_v1_HostValidationProfileStatus_To_management_HostValidationProfileStatus(&in.Status, &out.Status, s); err != nil {
-		return err
-	}
-	return nil
-}
-
-// Convert_v1_HostValidationProfile_To_management_HostValidationProfile is an autogenerated conversion function.
-func Convert_v1_HostValidationProfile_To_management_HostValidationProfile(in *HostValidationProfile, out *management.HostValidationProfile, s conversion.Scope) error {
-	return autoConvert_v1_HostValidationProfile_To_management_HostValidationProfile(in, out, s)
-}
-
-func autoConvert_management_HostValidationProfile_To_v1_HostValidationProfile(in *management.HostValidationProfile, out *HostValidationProfile, s conversion.Scope) error {
-	out.ObjectMeta = in.ObjectMeta
-	if err := Convert_management_HostValidationProfileSpec_To_v1_HostValidationProfileSpec(&in.Spec, &out.Spec, s); err != nil {
-		return err
-	}
-	if err := Convert_management_HostValidationProfileStatus_To_v1_HostValidationProfileStatus(&in.Status, &out.Status, s); err != nil {
-		return err
-	}
-	return nil
-}
-
-// Convert_management_HostValidationProfile_To_v1_HostValidationProfile is an autogenerated conversion function.
-func Convert_management_HostValidationProfile_To_v1_HostValidationProfile(in *management.HostValidationProfile, out *HostValidationProfile, s conversion.Scope) error {
-	return autoConvert_management_HostValidationProfile_To_v1_HostValidationProfile(in, out, s)
-}
-
-func autoConvert_v1_HostValidationProfileList_To_management_HostValidationProfileList(in *HostValidationProfileList, out *management.HostValidationProfileList, s conversion.Scope) error {
-	out.ListMeta = in.ListMeta
-	out.Items = *(*[]management.HostValidationProfile)(unsafe.Pointer(&in.Items))
-	return nil
-}
-
-// Convert_v1_HostValidationProfileList_To_management_HostValidationProfileList is an autogenerated conversion function.
-func Convert_v1_HostValidationProfileList_To_management_HostValidationProfileList(in *HostValidationProfileList, out *management.HostValidationProfileList, s conversion.Scope) error {
-	return autoConvert_v1_HostValidationProfileList_To_management_HostValidationProfileList(in, out, s)
-}
-
-func autoConvert_management_HostValidationProfileList_To_v1_HostValidationProfileList(in *management.HostValidationProfileList, out *HostValidationProfileList, s conversion.Scope) error {
-	out.ListMeta = in.ListMeta
-	out.Items = *(*[]HostValidationProfile)(unsafe.Pointer(&in.Items))
-	return nil
-}
-
-// Convert_management_HostValidationProfileList_To_v1_HostValidationProfileList is an autogenerated conversion function.
-func Convert_management_HostValidationProfileList_To_v1_HostValidationProfileList(in *management.HostValidationProfileList, out *HostValidationProfileList, s conversion.Scope) error {
-	return autoConvert_management_HostValidationProfileList_To_v1_HostValidationProfileList(in, out, s)
-}
-
-func autoConvert_v1_HostValidationProfileSpec_To_management_HostValidationProfileSpec(in *HostValidationProfileSpec, out *management.HostValidationProfileSpec, s conversion.Scope) error {
-	out.HostValidationProfileSpec = in.HostValidationProfileSpec
-	return nil
-}
-
-// Convert_v1_HostValidationProfileSpec_To_management_HostValidationProfileSpec is an autogenerated conversion function.
-func Convert_v1_HostValidationProfileSpec_To_management_HostValidationProfileSpec(in *HostValidationProfileSpec, out *management.HostValidationProfileSpec, s conversion.Scope) error {
-	return autoConvert_v1_HostValidationProfileSpec_To_management_HostValidationProfileSpec(in, out, s)
-}
-
-func autoConvert_management_HostValidationProfileSpec_To_v1_HostValidationProfileSpec(in *management.HostValidationProfileSpec, out *HostValidationProfileSpec, s conversion.Scope) error {
-	out.HostValidationProfileSpec = in.HostValidationProfileSpec
-	return nil
-}
-
-// Convert_management_HostValidationProfileSpec_To_v1_HostValidationProfileSpec is an autogenerated conversion function.
-func Convert_management_HostValidationProfileSpec_To_v1_HostValidationProfileSpec(in *management.HostValidationProfileSpec, out *HostValidationProfileSpec, s conversion.Scope) error {
-	return autoConvert_management_HostValidationProfileSpec_To_v1_HostValidationProfileSpec(in, out, s)
-}
-
-func autoConvert_v1_HostValidationProfileStatus_To_management_HostValidationProfileStatus(in *HostValidationProfileStatus, out *management.HostValidationProfileStatus, s conversion.Scope) error {
-	out.HostValidationProfileStatus = in.HostValidationProfileStatus
-	return nil
-}
-
-// Convert_v1_HostValidationProfileStatus_To_management_HostValidationProfileStatus is an autogenerated conversion function.
-func Convert_v1_HostValidationProfileStatus_To_management_HostValidationProfileStatus(in *HostValidationProfileStatus, out *management.HostValidationProfileStatus, s conversion.Scope) error {
-	return autoConvert_v1_HostValidationProfileStatus_To_management_HostValidationProfileStatus(in, out, s)
-}
-
-func autoConvert_management_HostValidationProfileStatus_To_v1_HostValidationProfileStatus(in *management.HostValidationProfileStatus, out *HostValidationProfileStatus, s conversion.Scope) error {
-	out.HostValidationProfileStatus = in.HostValidationProfileStatus
-	return nil
-}
-
-// Convert_management_HostValidationProfileStatus_To_v1_HostValidationProfileStatus is an autogenerated conversion function.
-func Convert_management_HostValidationProfileStatus_To_v1_HostValidationProfileStatus(in *management.HostValidationProfileStatus, out *HostValidationProfileStatus, s conversion.Scope) error {
-	return autoConvert_management_HostValidationProfileStatus_To_v1_HostValidationProfileStatus(in, out, s)
 }
 
 func autoConvert_v1_ImageBuilder_To_management_ImageBuilder(in *ImageBuilder, out *management.ImageBuilder, s conversion.Scope) error {
@@ -8347,6 +8642,158 @@ func Convert_management_MachineConfigTemplateStatus_To_v1_MachineConfigTemplateS
 	return autoConvert_management_MachineConfigTemplateStatus_To_v1_MachineConfigTemplateStatus(in, out, s)
 }
 
+func autoConvert_v1_MachineConsole_To_management_MachineConsole(in *MachineConsole, out *management.MachineConsole, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	return nil
+}
+
+// Convert_v1_MachineConsole_To_management_MachineConsole is an autogenerated conversion function.
+func Convert_v1_MachineConsole_To_management_MachineConsole(in *MachineConsole, out *management.MachineConsole, s conversion.Scope) error {
+	return autoConvert_v1_MachineConsole_To_management_MachineConsole(in, out, s)
+}
+
+func autoConvert_management_MachineConsole_To_v1_MachineConsole(in *management.MachineConsole, out *MachineConsole, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	return nil
+}
+
+// Convert_management_MachineConsole_To_v1_MachineConsole is an autogenerated conversion function.
+func Convert_management_MachineConsole_To_v1_MachineConsole(in *management.MachineConsole, out *MachineConsole, s conversion.Scope) error {
+	return autoConvert_management_MachineConsole_To_v1_MachineConsole(in, out, s)
+}
+
+func autoConvert_v1_MachineConsoleList_To_management_MachineConsoleList(in *MachineConsoleList, out *management.MachineConsoleList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.MachineConsole)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_MachineConsoleList_To_management_MachineConsoleList is an autogenerated conversion function.
+func Convert_v1_MachineConsoleList_To_management_MachineConsoleList(in *MachineConsoleList, out *management.MachineConsoleList, s conversion.Scope) error {
+	return autoConvert_v1_MachineConsoleList_To_management_MachineConsoleList(in, out, s)
+}
+
+func autoConvert_management_MachineConsoleList_To_v1_MachineConsoleList(in *management.MachineConsoleList, out *MachineConsoleList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]MachineConsole)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_MachineConsoleList_To_v1_MachineConsoleList is an autogenerated conversion function.
+func Convert_management_MachineConsoleList_To_v1_MachineConsoleList(in *management.MachineConsoleList, out *MachineConsoleList, s conversion.Scope) error {
+	return autoConvert_management_MachineConsoleList_To_v1_MachineConsoleList(in, out, s)
+}
+
+func autoConvert_v1_MachineHealth_To_management_MachineHealth(in *MachineHealth, out *management.MachineHealth, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_v1_MachineHealthStatus_To_management_MachineHealthStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_MachineHealth_To_management_MachineHealth is an autogenerated conversion function.
+func Convert_v1_MachineHealth_To_management_MachineHealth(in *MachineHealth, out *management.MachineHealth, s conversion.Scope) error {
+	return autoConvert_v1_MachineHealth_To_management_MachineHealth(in, out, s)
+}
+
+func autoConvert_management_MachineHealth_To_v1_MachineHealth(in *management.MachineHealth, out *MachineHealth, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_management_MachineHealthStatus_To_v1_MachineHealthStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_MachineHealth_To_v1_MachineHealth is an autogenerated conversion function.
+func Convert_management_MachineHealth_To_v1_MachineHealth(in *management.MachineHealth, out *MachineHealth, s conversion.Scope) error {
+	return autoConvert_management_MachineHealth_To_v1_MachineHealth(in, out, s)
+}
+
+func autoConvert_v1_MachineHealthEvent_To_management_MachineHealthEvent(in *MachineHealthEvent, out *management.MachineHealthEvent, s conversion.Scope) error {
+	out.Source = in.Source
+	out.Time = (*metav1.Time)(unsafe.Pointer(in.Time))
+	out.Type = in.Type
+	out.Severity = in.Severity
+	out.Machine = in.Machine
+	out.Reason = in.Reason
+	out.Component = in.Component
+	out.Message = in.Message
+	out.Classifications = *(*[]string)(unsafe.Pointer(&in.Classifications))
+	return nil
+}
+
+// Convert_v1_MachineHealthEvent_To_management_MachineHealthEvent is an autogenerated conversion function.
+func Convert_v1_MachineHealthEvent_To_management_MachineHealthEvent(in *MachineHealthEvent, out *management.MachineHealthEvent, s conversion.Scope) error {
+	return autoConvert_v1_MachineHealthEvent_To_management_MachineHealthEvent(in, out, s)
+}
+
+func autoConvert_management_MachineHealthEvent_To_v1_MachineHealthEvent(in *management.MachineHealthEvent, out *MachineHealthEvent, s conversion.Scope) error {
+	out.Source = in.Source
+	out.Time = (*metav1.Time)(unsafe.Pointer(in.Time))
+	out.Type = in.Type
+	out.Severity = in.Severity
+	out.Machine = in.Machine
+	out.Reason = in.Reason
+	out.Component = in.Component
+	out.Message = in.Message
+	out.Classifications = *(*[]string)(unsafe.Pointer(&in.Classifications))
+	return nil
+}
+
+// Convert_management_MachineHealthEvent_To_v1_MachineHealthEvent is an autogenerated conversion function.
+func Convert_management_MachineHealthEvent_To_v1_MachineHealthEvent(in *management.MachineHealthEvent, out *MachineHealthEvent, s conversion.Scope) error {
+	return autoConvert_management_MachineHealthEvent_To_v1_MachineHealthEvent(in, out, s)
+}
+
+func autoConvert_v1_MachineHealthList_To_management_MachineHealthList(in *MachineHealthList, out *management.MachineHealthList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.MachineHealth)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_MachineHealthList_To_management_MachineHealthList is an autogenerated conversion function.
+func Convert_v1_MachineHealthList_To_management_MachineHealthList(in *MachineHealthList, out *management.MachineHealthList, s conversion.Scope) error {
+	return autoConvert_v1_MachineHealthList_To_management_MachineHealthList(in, out, s)
+}
+
+func autoConvert_management_MachineHealthList_To_v1_MachineHealthList(in *management.MachineHealthList, out *MachineHealthList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]MachineHealth)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_MachineHealthList_To_v1_MachineHealthList is an autogenerated conversion function.
+func Convert_management_MachineHealthList_To_v1_MachineHealthList(in *management.MachineHealthList, out *MachineHealthList, s conversion.Scope) error {
+	return autoConvert_management_MachineHealthList_To_v1_MachineHealthList(in, out, s)
+}
+
+func autoConvert_v1_MachineHealthStatus_To_management_MachineHealthStatus(in *MachineHealthStatus, out *management.MachineHealthStatus, s conversion.Scope) error {
+	out.Source = in.Source
+	out.ObservedAt = (*metav1.Time)(unsafe.Pointer(in.ObservedAt))
+	out.RetrievedAt = in.RetrievedAt
+	out.Events = *(*[]management.MachineHealthEvent)(unsafe.Pointer(&in.Events))
+	return nil
+}
+
+// Convert_v1_MachineHealthStatus_To_management_MachineHealthStatus is an autogenerated conversion function.
+func Convert_v1_MachineHealthStatus_To_management_MachineHealthStatus(in *MachineHealthStatus, out *management.MachineHealthStatus, s conversion.Scope) error {
+	return autoConvert_v1_MachineHealthStatus_To_management_MachineHealthStatus(in, out, s)
+}
+
+func autoConvert_management_MachineHealthStatus_To_v1_MachineHealthStatus(in *management.MachineHealthStatus, out *MachineHealthStatus, s conversion.Scope) error {
+	out.Source = in.Source
+	out.ObservedAt = (*metav1.Time)(unsafe.Pointer(in.ObservedAt))
+	out.RetrievedAt = in.RetrievedAt
+	out.Events = *(*[]MachineHealthEvent)(unsafe.Pointer(&in.Events))
+	return nil
+}
+
+// Convert_management_MachineHealthStatus_To_v1_MachineHealthStatus is an autogenerated conversion function.
+func Convert_management_MachineHealthStatus_To_v1_MachineHealthStatus(in *management.MachineHealthStatus, out *MachineHealthStatus, s conversion.Scope) error {
+	return autoConvert_management_MachineHealthStatus_To_v1_MachineHealthStatus(in, out, s)
+}
+
 func autoConvert_v1_MachineList_To_management_MachineList(in *MachineList, out *management.MachineList, s conversion.Scope) error {
 	out.ListMeta = in.ListMeta
 	out.Items = *(*[]management.Machine)(unsafe.Pointer(&in.Items))
@@ -8367,6 +8814,187 @@ func autoConvert_management_MachineList_To_v1_MachineList(in *management.Machine
 // Convert_management_MachineList_To_v1_MachineList is an autogenerated conversion function.
 func Convert_management_MachineList_To_v1_MachineList(in *management.MachineList, out *MachineList, s conversion.Scope) error {
 	return autoConvert_management_MachineList_To_v1_MachineList(in, out, s)
+}
+
+func autoConvert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics(in *MachineNetworkMetrics, out *management.MachineNetworkMetrics, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics is an autogenerated conversion function.
+func Convert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics(in *MachineNetworkMetrics, out *management.MachineNetworkMetrics, s conversion.Scope) error {
+	return autoConvert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics(in, out, s)
+}
+
+func autoConvert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics(in *management.MachineNetworkMetrics, out *MachineNetworkMetrics, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics is an autogenerated conversion function.
+func Convert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics(in *management.MachineNetworkMetrics, out *MachineNetworkMetrics, s conversion.Scope) error {
+	return autoConvert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics(in, out, s)
+}
+
+func autoConvert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList(in *MachineNetworkMetricsList, out *management.MachineNetworkMetricsList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.MachineNetworkMetrics)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList is an autogenerated conversion function.
+func Convert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList(in *MachineNetworkMetricsList, out *management.MachineNetworkMetricsList, s conversion.Scope) error {
+	return autoConvert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList(in, out, s)
+}
+
+func autoConvert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList(in *management.MachineNetworkMetricsList, out *MachineNetworkMetricsList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]MachineNetworkMetrics)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList is an autogenerated conversion function.
+func Convert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList(in *management.MachineNetworkMetricsList, out *MachineNetworkMetricsList, s conversion.Scope) error {
+	return autoConvert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList(in, out, s)
+}
+
+func autoConvert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions(in *MachineNetworkMetricsOptions, out *management.MachineNetworkMetricsOptions, s conversion.Scope) error {
+	out.WindowSeconds = in.WindowSeconds
+	out.StepSeconds = in.StepSeconds
+	return nil
+}
+
+// Convert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions is an autogenerated conversion function.
+func Convert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions(in *MachineNetworkMetricsOptions, out *management.MachineNetworkMetricsOptions, s conversion.Scope) error {
+	return autoConvert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions(in, out, s)
+}
+
+func autoConvert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions(in *management.MachineNetworkMetricsOptions, out *MachineNetworkMetricsOptions, s conversion.Scope) error {
+	out.WindowSeconds = in.WindowSeconds
+	out.StepSeconds = in.StepSeconds
+	return nil
+}
+
+// Convert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions is an autogenerated conversion function.
+func Convert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions(in *management.MachineNetworkMetricsOptions, out *MachineNetworkMetricsOptions, s conversion.Scope) error {
+	return autoConvert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions(in, out, s)
+}
+
+func autoConvert_url_Values_To_v1_MachineNetworkMetricsOptions(in *url.Values, out *MachineNetworkMetricsOptions, s conversion.Scope) error {
+	// WARNING: Field TypeMeta does not have json tag, skipping.
+
+	if values, ok := map[string][]string(*in)["windowSeconds"]; ok && len(values) > 0 {
+		if err := runtime.Convert_Slice_string_To_int64(&values, &out.WindowSeconds, s); err != nil {
+			return err
+		}
+	} else {
+		out.WindowSeconds = 0
+	}
+	if values, ok := map[string][]string(*in)["stepSeconds"]; ok && len(values) > 0 {
+		if err := runtime.Convert_Slice_string_To_int64(&values, &out.StepSeconds, s); err != nil {
+			return err
+		}
+	} else {
+		out.StepSeconds = 0
+	}
+	return nil
+}
+
+// Convert_url_Values_To_v1_MachineNetworkMetricsOptions is an autogenerated conversion function.
+func Convert_url_Values_To_v1_MachineNetworkMetricsOptions(in *url.Values, out *MachineNetworkMetricsOptions, s conversion.Scope) error {
+	return autoConvert_url_Values_To_v1_MachineNetworkMetricsOptions(in, out, s)
+}
+
+func autoConvert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(in *MachineNetworkMetricsStatus, out *management.MachineNetworkMetricsStatus, s conversion.Scope) error {
+	out.Source = in.Source
+	out.TelemetryNamespace = in.TelemetryNamespace
+	out.RetrievedAt = in.RetrievedAt
+	out.WindowSeconds = in.WindowSeconds
+	out.StepSeconds = in.StepSeconds
+	out.DPUs = *(*[]string)(unsafe.Pointer(&in.DPUs))
+	out.Series = *(*[]management.MachineNetworkSeries)(unsafe.Pointer(&in.Series))
+	return nil
+}
+
+// Convert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus is an autogenerated conversion function.
+func Convert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(in *MachineNetworkMetricsStatus, out *management.MachineNetworkMetricsStatus, s conversion.Scope) error {
+	return autoConvert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(in, out, s)
+}
+
+func autoConvert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(in *management.MachineNetworkMetricsStatus, out *MachineNetworkMetricsStatus, s conversion.Scope) error {
+	out.Source = in.Source
+	out.TelemetryNamespace = in.TelemetryNamespace
+	out.RetrievedAt = in.RetrievedAt
+	out.WindowSeconds = in.WindowSeconds
+	out.StepSeconds = in.StepSeconds
+	out.DPUs = *(*[]string)(unsafe.Pointer(&in.DPUs))
+	out.Series = *(*[]MachineNetworkSeries)(unsafe.Pointer(&in.Series))
+	return nil
+}
+
+// Convert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus is an autogenerated conversion function.
+func Convert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(in *management.MachineNetworkMetricsStatus, out *MachineNetworkMetricsStatus, s conversion.Scope) error {
+	return autoConvert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(in, out, s)
+}
+
+func autoConvert_v1_MachineNetworkSample_To_management_MachineNetworkSample(in *MachineNetworkSample, out *management.MachineNetworkSample, s conversion.Scope) error {
+	out.Time = in.Time
+	out.Value = in.Value
+	return nil
+}
+
+// Convert_v1_MachineNetworkSample_To_management_MachineNetworkSample is an autogenerated conversion function.
+func Convert_v1_MachineNetworkSample_To_management_MachineNetworkSample(in *MachineNetworkSample, out *management.MachineNetworkSample, s conversion.Scope) error {
+	return autoConvert_v1_MachineNetworkSample_To_management_MachineNetworkSample(in, out, s)
+}
+
+func autoConvert_management_MachineNetworkSample_To_v1_MachineNetworkSample(in *management.MachineNetworkSample, out *MachineNetworkSample, s conversion.Scope) error {
+	out.Time = in.Time
+	out.Value = in.Value
+	return nil
+}
+
+// Convert_management_MachineNetworkSample_To_v1_MachineNetworkSample is an autogenerated conversion function.
+func Convert_management_MachineNetworkSample_To_v1_MachineNetworkSample(in *management.MachineNetworkSample, out *MachineNetworkSample, s conversion.Scope) error {
+	return autoConvert_management_MachineNetworkSample_To_v1_MachineNetworkSample(in, out, s)
+}
+
+func autoConvert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries(in *MachineNetworkSeries, out *management.MachineNetworkSeries, s conversion.Scope) error {
+	out.Name = in.Name
+	out.Category = in.Category
+	out.Unit = in.Unit
+	out.Source = in.Source
+	out.DPU = in.DPU
+	out.Device = in.Device
+	out.Samples = *(*[]management.MachineNetworkSample)(unsafe.Pointer(&in.Samples))
+	return nil
+}
+
+// Convert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries is an autogenerated conversion function.
+func Convert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries(in *MachineNetworkSeries, out *management.MachineNetworkSeries, s conversion.Scope) error {
+	return autoConvert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries(in, out, s)
+}
+
+func autoConvert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries(in *management.MachineNetworkSeries, out *MachineNetworkSeries, s conversion.Scope) error {
+	out.Name = in.Name
+	out.Category = in.Category
+	out.Unit = in.Unit
+	out.Source = in.Source
+	out.DPU = in.DPU
+	out.Device = in.Device
+	out.Samples = *(*[]MachineNetworkSample)(unsafe.Pointer(&in.Samples))
+	return nil
+}
+
+// Convert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries is an autogenerated conversion function.
+func Convert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries(in *management.MachineNetworkSeries, out *MachineNetworkSeries, s conversion.Scope) error {
+	return autoConvert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries(in, out, s)
 }
 
 func autoConvert_v1_MachineSpec_To_management_MachineSpec(in *MachineSpec, out *management.MachineSpec, s conversion.Scope) error {
@@ -8407,6 +9035,100 @@ func autoConvert_management_MachineStatus_To_v1_MachineStatus(in *management.Mac
 // Convert_management_MachineStatus_To_v1_MachineStatus is an autogenerated conversion function.
 func Convert_management_MachineStatus_To_v1_MachineStatus(in *management.MachineStatus, out *MachineStatus, s conversion.Scope) error {
 	return autoConvert_management_MachineStatus_To_v1_MachineStatus(in, out, s)
+}
+
+func autoConvert_v1_MachineValidationProfile_To_management_MachineValidationProfile(in *MachineValidationProfile, out *management.MachineValidationProfile, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_v1_MachineValidationProfileSpec_To_management_MachineValidationProfileSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_MachineValidationProfileStatus_To_management_MachineValidationProfileStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_MachineValidationProfile_To_management_MachineValidationProfile is an autogenerated conversion function.
+func Convert_v1_MachineValidationProfile_To_management_MachineValidationProfile(in *MachineValidationProfile, out *management.MachineValidationProfile, s conversion.Scope) error {
+	return autoConvert_v1_MachineValidationProfile_To_management_MachineValidationProfile(in, out, s)
+}
+
+func autoConvert_management_MachineValidationProfile_To_v1_MachineValidationProfile(in *management.MachineValidationProfile, out *MachineValidationProfile, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_management_MachineValidationProfileSpec_To_v1_MachineValidationProfileSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_management_MachineValidationProfileStatus_To_v1_MachineValidationProfileStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_MachineValidationProfile_To_v1_MachineValidationProfile is an autogenerated conversion function.
+func Convert_management_MachineValidationProfile_To_v1_MachineValidationProfile(in *management.MachineValidationProfile, out *MachineValidationProfile, s conversion.Scope) error {
+	return autoConvert_management_MachineValidationProfile_To_v1_MachineValidationProfile(in, out, s)
+}
+
+func autoConvert_v1_MachineValidationProfileList_To_management_MachineValidationProfileList(in *MachineValidationProfileList, out *management.MachineValidationProfileList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.MachineValidationProfile)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_MachineValidationProfileList_To_management_MachineValidationProfileList is an autogenerated conversion function.
+func Convert_v1_MachineValidationProfileList_To_management_MachineValidationProfileList(in *MachineValidationProfileList, out *management.MachineValidationProfileList, s conversion.Scope) error {
+	return autoConvert_v1_MachineValidationProfileList_To_management_MachineValidationProfileList(in, out, s)
+}
+
+func autoConvert_management_MachineValidationProfileList_To_v1_MachineValidationProfileList(in *management.MachineValidationProfileList, out *MachineValidationProfileList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]MachineValidationProfile)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_MachineValidationProfileList_To_v1_MachineValidationProfileList is an autogenerated conversion function.
+func Convert_management_MachineValidationProfileList_To_v1_MachineValidationProfileList(in *management.MachineValidationProfileList, out *MachineValidationProfileList, s conversion.Scope) error {
+	return autoConvert_management_MachineValidationProfileList_To_v1_MachineValidationProfileList(in, out, s)
+}
+
+func autoConvert_v1_MachineValidationProfileSpec_To_management_MachineValidationProfileSpec(in *MachineValidationProfileSpec, out *management.MachineValidationProfileSpec, s conversion.Scope) error {
+	out.MachineValidationProfileSpec = in.MachineValidationProfileSpec
+	return nil
+}
+
+// Convert_v1_MachineValidationProfileSpec_To_management_MachineValidationProfileSpec is an autogenerated conversion function.
+func Convert_v1_MachineValidationProfileSpec_To_management_MachineValidationProfileSpec(in *MachineValidationProfileSpec, out *management.MachineValidationProfileSpec, s conversion.Scope) error {
+	return autoConvert_v1_MachineValidationProfileSpec_To_management_MachineValidationProfileSpec(in, out, s)
+}
+
+func autoConvert_management_MachineValidationProfileSpec_To_v1_MachineValidationProfileSpec(in *management.MachineValidationProfileSpec, out *MachineValidationProfileSpec, s conversion.Scope) error {
+	out.MachineValidationProfileSpec = in.MachineValidationProfileSpec
+	return nil
+}
+
+// Convert_management_MachineValidationProfileSpec_To_v1_MachineValidationProfileSpec is an autogenerated conversion function.
+func Convert_management_MachineValidationProfileSpec_To_v1_MachineValidationProfileSpec(in *management.MachineValidationProfileSpec, out *MachineValidationProfileSpec, s conversion.Scope) error {
+	return autoConvert_management_MachineValidationProfileSpec_To_v1_MachineValidationProfileSpec(in, out, s)
+}
+
+func autoConvert_v1_MachineValidationProfileStatus_To_management_MachineValidationProfileStatus(in *MachineValidationProfileStatus, out *management.MachineValidationProfileStatus, s conversion.Scope) error {
+	out.MachineValidationProfileStatus = in.MachineValidationProfileStatus
+	return nil
+}
+
+// Convert_v1_MachineValidationProfileStatus_To_management_MachineValidationProfileStatus is an autogenerated conversion function.
+func Convert_v1_MachineValidationProfileStatus_To_management_MachineValidationProfileStatus(in *MachineValidationProfileStatus, out *management.MachineValidationProfileStatus, s conversion.Scope) error {
+	return autoConvert_v1_MachineValidationProfileStatus_To_management_MachineValidationProfileStatus(in, out, s)
+}
+
+func autoConvert_management_MachineValidationProfileStatus_To_v1_MachineValidationProfileStatus(in *management.MachineValidationProfileStatus, out *MachineValidationProfileStatus, s conversion.Scope) error {
+	out.MachineValidationProfileStatus = in.MachineValidationProfileStatus
+	return nil
+}
+
+// Convert_management_MachineValidationProfileStatus_To_v1_MachineValidationProfileStatus is an autogenerated conversion function.
+func Convert_management_MachineValidationProfileStatus_To_v1_MachineValidationProfileStatus(in *management.MachineValidationProfileStatus, out *MachineValidationProfileStatus, s conversion.Scope) error {
+	return autoConvert_management_MachineValidationProfileStatus_To_v1_MachineValidationProfileStatus(in, out, s)
 }
 
 func autoConvert_v1_MaintenanceWindow_To_management_MaintenanceWindow(in *MaintenanceWindow, out *management.MaintenanceWindow, s conversion.Scope) error {
@@ -8783,6 +9505,48 @@ func autoConvert_management_NodeClaim_To_v1_NodeClaim(in *management.NodeClaim, 
 // Convert_management_NodeClaim_To_v1_NodeClaim is an autogenerated conversion function.
 func Convert_management_NodeClaim_To_v1_NodeClaim(in *management.NodeClaim, out *NodeClaim, s conversion.Scope) error {
 	return autoConvert_management_NodeClaim_To_v1_NodeClaim(in, out, s)
+}
+
+func autoConvert_v1_NodeClaimConsole_To_management_NodeClaimConsole(in *NodeClaimConsole, out *management.NodeClaimConsole, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	return nil
+}
+
+// Convert_v1_NodeClaimConsole_To_management_NodeClaimConsole is an autogenerated conversion function.
+func Convert_v1_NodeClaimConsole_To_management_NodeClaimConsole(in *NodeClaimConsole, out *management.NodeClaimConsole, s conversion.Scope) error {
+	return autoConvert_v1_NodeClaimConsole_To_management_NodeClaimConsole(in, out, s)
+}
+
+func autoConvert_management_NodeClaimConsole_To_v1_NodeClaimConsole(in *management.NodeClaimConsole, out *NodeClaimConsole, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	return nil
+}
+
+// Convert_management_NodeClaimConsole_To_v1_NodeClaimConsole is an autogenerated conversion function.
+func Convert_management_NodeClaimConsole_To_v1_NodeClaimConsole(in *management.NodeClaimConsole, out *NodeClaimConsole, s conversion.Scope) error {
+	return autoConvert_management_NodeClaimConsole_To_v1_NodeClaimConsole(in, out, s)
+}
+
+func autoConvert_v1_NodeClaimConsoleList_To_management_NodeClaimConsoleList(in *NodeClaimConsoleList, out *management.NodeClaimConsoleList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.NodeClaimConsole)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_NodeClaimConsoleList_To_management_NodeClaimConsoleList is an autogenerated conversion function.
+func Convert_v1_NodeClaimConsoleList_To_management_NodeClaimConsoleList(in *NodeClaimConsoleList, out *management.NodeClaimConsoleList, s conversion.Scope) error {
+	return autoConvert_v1_NodeClaimConsoleList_To_management_NodeClaimConsoleList(in, out, s)
+}
+
+func autoConvert_management_NodeClaimConsoleList_To_v1_NodeClaimConsoleList(in *management.NodeClaimConsoleList, out *NodeClaimConsoleList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]NodeClaimConsole)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_NodeClaimConsoleList_To_v1_NodeClaimConsoleList is an autogenerated conversion function.
+func Convert_management_NodeClaimConsoleList_To_v1_NodeClaimConsoleList(in *management.NodeClaimConsoleList, out *NodeClaimConsoleList, s conversion.Scope) error {
+	return autoConvert_management_NodeClaimConsoleList_To_v1_NodeClaimConsoleList(in, out, s)
 }
 
 func autoConvert_v1_NodeClaimData_To_management_NodeClaimData(in *NodeClaimData, out *management.NodeClaimData, s conversion.Scope) error {
@@ -10784,6 +11548,8 @@ func autoConvert_v1_ProjectTemplates_To_management_ProjectTemplates(in *ProjectT
 	out.VirtualClusterTemplates = *(*[]management.VirtualClusterTemplate)(unsafe.Pointer(&in.VirtualClusterTemplates))
 	out.DefaultSpaceTemplate = in.DefaultSpaceTemplate
 	out.SpaceTemplates = *(*[]management.SpaceTemplate)(unsafe.Pointer(&in.SpaceTemplates))
+	out.DefaultSlurmTemplate = in.DefaultSlurmTemplate
+	out.SlurmTemplates = *(*[]management.SlurmTemplate)(unsafe.Pointer(&in.SlurmTemplates))
 	return nil
 }
 
@@ -10798,6 +11564,8 @@ func autoConvert_management_ProjectTemplates_To_v1_ProjectTemplates(in *manageme
 	out.VirtualClusterTemplates = *(*[]VirtualClusterTemplate)(unsafe.Pointer(&in.VirtualClusterTemplates))
 	out.DefaultSpaceTemplate = in.DefaultSpaceTemplate
 	out.SpaceTemplates = *(*[]SpaceTemplate)(unsafe.Pointer(&in.SpaceTemplates))
+	out.DefaultSlurmTemplate = in.DefaultSlurmTemplate
+	out.SlurmTemplates = *(*[]SlurmTemplate)(unsafe.Pointer(&in.SlurmTemplates))
 	return nil
 }
 
@@ -11386,6 +12154,28 @@ func Convert_management_Self_To_v1_Self(in *management.Self, out *Self, s conver
 	return autoConvert_management_Self_To_v1_Self(in, out, s)
 }
 
+func autoConvert_v1_SelfLinuxUser_To_management_SelfLinuxUser(in *SelfLinuxUser, out *management.SelfLinuxUser, s conversion.Scope) error {
+	out.Name = in.Name
+	out.UID = in.UID
+	return nil
+}
+
+// Convert_v1_SelfLinuxUser_To_management_SelfLinuxUser is an autogenerated conversion function.
+func Convert_v1_SelfLinuxUser_To_management_SelfLinuxUser(in *SelfLinuxUser, out *management.SelfLinuxUser, s conversion.Scope) error {
+	return autoConvert_v1_SelfLinuxUser_To_management_SelfLinuxUser(in, out, s)
+}
+
+func autoConvert_management_SelfLinuxUser_To_v1_SelfLinuxUser(in *management.SelfLinuxUser, out *SelfLinuxUser, s conversion.Scope) error {
+	out.Name = in.Name
+	out.UID = in.UID
+	return nil
+}
+
+// Convert_management_SelfLinuxUser_To_v1_SelfLinuxUser is an autogenerated conversion function.
+func Convert_management_SelfLinuxUser_To_v1_SelfLinuxUser(in *management.SelfLinuxUser, out *SelfLinuxUser, s conversion.Scope) error {
+	return autoConvert_management_SelfLinuxUser_To_v1_SelfLinuxUser(in, out, s)
+}
+
 func autoConvert_v1_SelfList_To_management_SelfList(in *SelfList, out *management.SelfList, s conversion.Scope) error {
 	out.ListMeta = in.ListMeta
 	out.Items = *(*[]management.Self)(unsafe.Pointer(&in.Items))
@@ -11430,6 +12220,7 @@ func Convert_management_SelfSpec_To_v1_SelfSpec(in *management.SelfSpec, out *Se
 
 func autoConvert_v1_SelfStatus_To_management_SelfStatus(in *SelfStatus, out *management.SelfStatus, s conversion.Scope) error {
 	out.User = (*management.UserInfo)(unsafe.Pointer(in.User))
+	out.LinuxUser = (*management.SelfLinuxUser)(unsafe.Pointer(in.LinuxUser))
 	out.Team = (*storagev1.EntityInfo)(unsafe.Pointer(in.Team))
 	out.AccessKey = in.AccessKey
 	out.AccessKeyScope = (*storagev1.AccessKeyScope)(unsafe.Pointer(in.AccessKeyScope))
@@ -11452,6 +12243,7 @@ func Convert_v1_SelfStatus_To_management_SelfStatus(in *SelfStatus, out *managem
 
 func autoConvert_management_SelfStatus_To_v1_SelfStatus(in *management.SelfStatus, out *SelfStatus, s conversion.Scope) error {
 	out.User = (*UserInfo)(unsafe.Pointer(in.User))
+	out.LinuxUser = (*SelfLinuxUser)(unsafe.Pointer(in.LinuxUser))
 	out.Team = (*storagev1.EntityInfo)(unsafe.Pointer(in.Team))
 	out.AccessKey = in.AccessKey
 	out.AccessKeyScope = (*storagev1.AccessKeyScope)(unsafe.Pointer(in.AccessKeyScope))
@@ -11568,6 +12360,498 @@ func autoConvert_management_SelfSubjectAccessReviewStatus_To_v1_SelfSubjectAcces
 // Convert_management_SelfSubjectAccessReviewStatus_To_v1_SelfSubjectAccessReviewStatus is an autogenerated conversion function.
 func Convert_management_SelfSubjectAccessReviewStatus_To_v1_SelfSubjectAccessReviewStatus(in *management.SelfSubjectAccessReviewStatus, out *SelfSubjectAccessReviewStatus, s conversion.Scope) error {
 	return autoConvert_management_SelfSubjectAccessReviewStatus_To_v1_SelfSubjectAccessReviewStatus(in, out, s)
+}
+
+func autoConvert_v1_SlurmCluster_To_management_SlurmCluster(in *SlurmCluster, out *management.SlurmCluster, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_v1_SlurmClusterSpec_To_management_SlurmClusterSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_SlurmClusterStatus_To_management_SlurmClusterStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_SlurmCluster_To_management_SlurmCluster is an autogenerated conversion function.
+func Convert_v1_SlurmCluster_To_management_SlurmCluster(in *SlurmCluster, out *management.SlurmCluster, s conversion.Scope) error {
+	return autoConvert_v1_SlurmCluster_To_management_SlurmCluster(in, out, s)
+}
+
+func autoConvert_management_SlurmCluster_To_v1_SlurmCluster(in *management.SlurmCluster, out *SlurmCluster, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_management_SlurmClusterSpec_To_v1_SlurmClusterSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_management_SlurmClusterStatus_To_v1_SlurmClusterStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_SlurmCluster_To_v1_SlurmCluster is an autogenerated conversion function.
+func Convert_management_SlurmCluster_To_v1_SlurmCluster(in *management.SlurmCluster, out *SlurmCluster, s conversion.Scope) error {
+	return autoConvert_management_SlurmCluster_To_v1_SlurmCluster(in, out, s)
+}
+
+func autoConvert_v1_SlurmClusterList_To_management_SlurmClusterList(in *SlurmClusterList, out *management.SlurmClusterList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.SlurmCluster)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_SlurmClusterList_To_management_SlurmClusterList is an autogenerated conversion function.
+func Convert_v1_SlurmClusterList_To_management_SlurmClusterList(in *SlurmClusterList, out *management.SlurmClusterList, s conversion.Scope) error {
+	return autoConvert_v1_SlurmClusterList_To_management_SlurmClusterList(in, out, s)
+}
+
+func autoConvert_management_SlurmClusterList_To_v1_SlurmClusterList(in *management.SlurmClusterList, out *SlurmClusterList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]SlurmCluster)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_SlurmClusterList_To_v1_SlurmClusterList is an autogenerated conversion function.
+func Convert_management_SlurmClusterList_To_v1_SlurmClusterList(in *management.SlurmClusterList, out *SlurmClusterList, s conversion.Scope) error {
+	return autoConvert_management_SlurmClusterList_To_v1_SlurmClusterList(in, out, s)
+}
+
+func autoConvert_v1_SlurmClusterMemberTeam_To_management_SlurmClusterMemberTeam(in *SlurmClusterMemberTeam, out *management.SlurmClusterMemberTeam, s conversion.Scope) error {
+	out.Name = in.Name
+	out.UID = in.UID
+	out.LinuxName = in.LinuxName
+	out.LinuxGID = in.LinuxGID
+	out.SkipReason = in.SkipReason
+	return nil
+}
+
+// Convert_v1_SlurmClusterMemberTeam_To_management_SlurmClusterMemberTeam is an autogenerated conversion function.
+func Convert_v1_SlurmClusterMemberTeam_To_management_SlurmClusterMemberTeam(in *SlurmClusterMemberTeam, out *management.SlurmClusterMemberTeam, s conversion.Scope) error {
+	return autoConvert_v1_SlurmClusterMemberTeam_To_management_SlurmClusterMemberTeam(in, out, s)
+}
+
+func autoConvert_management_SlurmClusterMemberTeam_To_v1_SlurmClusterMemberTeam(in *management.SlurmClusterMemberTeam, out *SlurmClusterMemberTeam, s conversion.Scope) error {
+	out.Name = in.Name
+	out.UID = in.UID
+	out.LinuxName = in.LinuxName
+	out.LinuxGID = in.LinuxGID
+	out.SkipReason = in.SkipReason
+	return nil
+}
+
+// Convert_management_SlurmClusterMemberTeam_To_v1_SlurmClusterMemberTeam is an autogenerated conversion function.
+func Convert_management_SlurmClusterMemberTeam_To_v1_SlurmClusterMemberTeam(in *management.SlurmClusterMemberTeam, out *SlurmClusterMemberTeam, s conversion.Scope) error {
+	return autoConvert_management_SlurmClusterMemberTeam_To_v1_SlurmClusterMemberTeam(in, out, s)
+}
+
+func autoConvert_v1_SlurmClusterMemberUser_To_management_SlurmClusterMemberUser(in *SlurmClusterMemberUser, out *management.SlurmClusterMemberUser, s conversion.Scope) error {
+	out.Name = in.Name
+	out.UID = in.UID
+	out.Teams = *(*[]string)(unsafe.Pointer(&in.Teams))
+	out.Sudo = in.Sudo
+	out.SSHKeys = *(*[]string)(unsafe.Pointer(&in.SSHKeys))
+	out.LinuxName = in.LinuxName
+	out.LinuxUID = in.LinuxUID
+	out.SkipReason = in.SkipReason
+	return nil
+}
+
+// Convert_v1_SlurmClusterMemberUser_To_management_SlurmClusterMemberUser is an autogenerated conversion function.
+func Convert_v1_SlurmClusterMemberUser_To_management_SlurmClusterMemberUser(in *SlurmClusterMemberUser, out *management.SlurmClusterMemberUser, s conversion.Scope) error {
+	return autoConvert_v1_SlurmClusterMemberUser_To_management_SlurmClusterMemberUser(in, out, s)
+}
+
+func autoConvert_management_SlurmClusterMemberUser_To_v1_SlurmClusterMemberUser(in *management.SlurmClusterMemberUser, out *SlurmClusterMemberUser, s conversion.Scope) error {
+	out.Name = in.Name
+	out.UID = in.UID
+	out.Teams = *(*[]string)(unsafe.Pointer(&in.Teams))
+	out.Sudo = in.Sudo
+	out.SSHKeys = *(*[]string)(unsafe.Pointer(&in.SSHKeys))
+	out.LinuxName = in.LinuxName
+	out.LinuxUID = in.LinuxUID
+	out.SkipReason = in.SkipReason
+	return nil
+}
+
+// Convert_management_SlurmClusterMemberUser_To_v1_SlurmClusterMemberUser is an autogenerated conversion function.
+func Convert_management_SlurmClusterMemberUser_To_v1_SlurmClusterMemberUser(in *management.SlurmClusterMemberUser, out *SlurmClusterMemberUser, s conversion.Scope) error {
+	return autoConvert_management_SlurmClusterMemberUser_To_v1_SlurmClusterMemberUser(in, out, s)
+}
+
+func autoConvert_v1_SlurmClusterMembers_To_management_SlurmClusterMembers(in *SlurmClusterMembers, out *management.SlurmClusterMembers, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	out.Users = *(*[]management.SlurmClusterMemberUser)(unsafe.Pointer(&in.Users))
+	out.Teams = *(*[]management.SlurmClusterMemberTeam)(unsafe.Pointer(&in.Teams))
+	return nil
+}
+
+// Convert_v1_SlurmClusterMembers_To_management_SlurmClusterMembers is an autogenerated conversion function.
+func Convert_v1_SlurmClusterMembers_To_management_SlurmClusterMembers(in *SlurmClusterMembers, out *management.SlurmClusterMembers, s conversion.Scope) error {
+	return autoConvert_v1_SlurmClusterMembers_To_management_SlurmClusterMembers(in, out, s)
+}
+
+func autoConvert_management_SlurmClusterMembers_To_v1_SlurmClusterMembers(in *management.SlurmClusterMembers, out *SlurmClusterMembers, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	out.Users = *(*[]SlurmClusterMemberUser)(unsafe.Pointer(&in.Users))
+	out.Teams = *(*[]SlurmClusterMemberTeam)(unsafe.Pointer(&in.Teams))
+	return nil
+}
+
+// Convert_management_SlurmClusterMembers_To_v1_SlurmClusterMembers is an autogenerated conversion function.
+func Convert_management_SlurmClusterMembers_To_v1_SlurmClusterMembers(in *management.SlurmClusterMembers, out *SlurmClusterMembers, s conversion.Scope) error {
+	return autoConvert_management_SlurmClusterMembers_To_v1_SlurmClusterMembers(in, out, s)
+}
+
+func autoConvert_v1_SlurmClusterMembersList_To_management_SlurmClusterMembersList(in *SlurmClusterMembersList, out *management.SlurmClusterMembersList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.SlurmClusterMembers)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_SlurmClusterMembersList_To_management_SlurmClusterMembersList is an autogenerated conversion function.
+func Convert_v1_SlurmClusterMembersList_To_management_SlurmClusterMembersList(in *SlurmClusterMembersList, out *management.SlurmClusterMembersList, s conversion.Scope) error {
+	return autoConvert_v1_SlurmClusterMembersList_To_management_SlurmClusterMembersList(in, out, s)
+}
+
+func autoConvert_management_SlurmClusterMembersList_To_v1_SlurmClusterMembersList(in *management.SlurmClusterMembersList, out *SlurmClusterMembersList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]SlurmClusterMembers)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_SlurmClusterMembersList_To_v1_SlurmClusterMembersList is an autogenerated conversion function.
+func Convert_management_SlurmClusterMembersList_To_v1_SlurmClusterMembersList(in *management.SlurmClusterMembersList, out *SlurmClusterMembersList, s conversion.Scope) error {
+	return autoConvert_management_SlurmClusterMembersList_To_v1_SlurmClusterMembersList(in, out, s)
+}
+
+func autoConvert_v1_SlurmClusterSpec_To_management_SlurmClusterSpec(in *SlurmClusterSpec, out *management.SlurmClusterSpec, s conversion.Scope) error {
+	out.SlurmClusterSpec = in.SlurmClusterSpec
+	return nil
+}
+
+// Convert_v1_SlurmClusterSpec_To_management_SlurmClusterSpec is an autogenerated conversion function.
+func Convert_v1_SlurmClusterSpec_To_management_SlurmClusterSpec(in *SlurmClusterSpec, out *management.SlurmClusterSpec, s conversion.Scope) error {
+	return autoConvert_v1_SlurmClusterSpec_To_management_SlurmClusterSpec(in, out, s)
+}
+
+func autoConvert_management_SlurmClusterSpec_To_v1_SlurmClusterSpec(in *management.SlurmClusterSpec, out *SlurmClusterSpec, s conversion.Scope) error {
+	out.SlurmClusterSpec = in.SlurmClusterSpec
+	return nil
+}
+
+// Convert_management_SlurmClusterSpec_To_v1_SlurmClusterSpec is an autogenerated conversion function.
+func Convert_management_SlurmClusterSpec_To_v1_SlurmClusterSpec(in *management.SlurmClusterSpec, out *SlurmClusterSpec, s conversion.Scope) error {
+	return autoConvert_management_SlurmClusterSpec_To_v1_SlurmClusterSpec(in, out, s)
+}
+
+func autoConvert_v1_SlurmClusterStatus_To_management_SlurmClusterStatus(in *SlurmClusterStatus, out *management.SlurmClusterStatus, s conversion.Scope) error {
+	out.SlurmClusterStatus = in.SlurmClusterStatus
+	out.CanUse = in.CanUse
+	out.CanUpdate = in.CanUpdate
+	out.CanSSH = in.CanSSH
+	out.CanSudo = in.CanSudo
+	return nil
+}
+
+// Convert_v1_SlurmClusterStatus_To_management_SlurmClusterStatus is an autogenerated conversion function.
+func Convert_v1_SlurmClusterStatus_To_management_SlurmClusterStatus(in *SlurmClusterStatus, out *management.SlurmClusterStatus, s conversion.Scope) error {
+	return autoConvert_v1_SlurmClusterStatus_To_management_SlurmClusterStatus(in, out, s)
+}
+
+func autoConvert_management_SlurmClusterStatus_To_v1_SlurmClusterStatus(in *management.SlurmClusterStatus, out *SlurmClusterStatus, s conversion.Scope) error {
+	out.SlurmClusterStatus = in.SlurmClusterStatus
+	out.CanUse = in.CanUse
+	out.CanUpdate = in.CanUpdate
+	out.CanSSH = in.CanSSH
+	out.CanSudo = in.CanSudo
+	return nil
+}
+
+// Convert_management_SlurmClusterStatus_To_v1_SlurmClusterStatus is an autogenerated conversion function.
+func Convert_management_SlurmClusterStatus_To_v1_SlurmClusterStatus(in *management.SlurmClusterStatus, out *SlurmClusterStatus, s conversion.Scope) error {
+	return autoConvert_management_SlurmClusterStatus_To_v1_SlurmClusterStatus(in, out, s)
+}
+
+func autoConvert_v1_SlurmNodeSet_To_management_SlurmNodeSet(in *SlurmNodeSet, out *management.SlurmNodeSet, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_v1_SlurmNodeSetSpec_To_management_SlurmNodeSetSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_SlurmNodeSetStatus_To_management_SlurmNodeSetStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_SlurmNodeSet_To_management_SlurmNodeSet is an autogenerated conversion function.
+func Convert_v1_SlurmNodeSet_To_management_SlurmNodeSet(in *SlurmNodeSet, out *management.SlurmNodeSet, s conversion.Scope) error {
+	return autoConvert_v1_SlurmNodeSet_To_management_SlurmNodeSet(in, out, s)
+}
+
+func autoConvert_management_SlurmNodeSet_To_v1_SlurmNodeSet(in *management.SlurmNodeSet, out *SlurmNodeSet, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_management_SlurmNodeSetSpec_To_v1_SlurmNodeSetSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_management_SlurmNodeSetStatus_To_v1_SlurmNodeSetStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_SlurmNodeSet_To_v1_SlurmNodeSet is an autogenerated conversion function.
+func Convert_management_SlurmNodeSet_To_v1_SlurmNodeSet(in *management.SlurmNodeSet, out *SlurmNodeSet, s conversion.Scope) error {
+	return autoConvert_management_SlurmNodeSet_To_v1_SlurmNodeSet(in, out, s)
+}
+
+func autoConvert_v1_SlurmNodeSetList_To_management_SlurmNodeSetList(in *SlurmNodeSetList, out *management.SlurmNodeSetList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.SlurmNodeSet)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_SlurmNodeSetList_To_management_SlurmNodeSetList is an autogenerated conversion function.
+func Convert_v1_SlurmNodeSetList_To_management_SlurmNodeSetList(in *SlurmNodeSetList, out *management.SlurmNodeSetList, s conversion.Scope) error {
+	return autoConvert_v1_SlurmNodeSetList_To_management_SlurmNodeSetList(in, out, s)
+}
+
+func autoConvert_management_SlurmNodeSetList_To_v1_SlurmNodeSetList(in *management.SlurmNodeSetList, out *SlurmNodeSetList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]SlurmNodeSet)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_SlurmNodeSetList_To_v1_SlurmNodeSetList is an autogenerated conversion function.
+func Convert_management_SlurmNodeSetList_To_v1_SlurmNodeSetList(in *management.SlurmNodeSetList, out *SlurmNodeSetList, s conversion.Scope) error {
+	return autoConvert_management_SlurmNodeSetList_To_v1_SlurmNodeSetList(in, out, s)
+}
+
+func autoConvert_v1_SlurmNodeSetSpec_To_management_SlurmNodeSetSpec(in *SlurmNodeSetSpec, out *management.SlurmNodeSetSpec, s conversion.Scope) error {
+	out.SlurmNodeSetSpec = in.SlurmNodeSetSpec
+	return nil
+}
+
+// Convert_v1_SlurmNodeSetSpec_To_management_SlurmNodeSetSpec is an autogenerated conversion function.
+func Convert_v1_SlurmNodeSetSpec_To_management_SlurmNodeSetSpec(in *SlurmNodeSetSpec, out *management.SlurmNodeSetSpec, s conversion.Scope) error {
+	return autoConvert_v1_SlurmNodeSetSpec_To_management_SlurmNodeSetSpec(in, out, s)
+}
+
+func autoConvert_management_SlurmNodeSetSpec_To_v1_SlurmNodeSetSpec(in *management.SlurmNodeSetSpec, out *SlurmNodeSetSpec, s conversion.Scope) error {
+	out.SlurmNodeSetSpec = in.SlurmNodeSetSpec
+	return nil
+}
+
+// Convert_management_SlurmNodeSetSpec_To_v1_SlurmNodeSetSpec is an autogenerated conversion function.
+func Convert_management_SlurmNodeSetSpec_To_v1_SlurmNodeSetSpec(in *management.SlurmNodeSetSpec, out *SlurmNodeSetSpec, s conversion.Scope) error {
+	return autoConvert_management_SlurmNodeSetSpec_To_v1_SlurmNodeSetSpec(in, out, s)
+}
+
+func autoConvert_v1_SlurmNodeSetStatus_To_management_SlurmNodeSetStatus(in *SlurmNodeSetStatus, out *management.SlurmNodeSetStatus, s conversion.Scope) error {
+	out.SlurmNodeSetStatus = in.SlurmNodeSetStatus
+	return nil
+}
+
+// Convert_v1_SlurmNodeSetStatus_To_management_SlurmNodeSetStatus is an autogenerated conversion function.
+func Convert_v1_SlurmNodeSetStatus_To_management_SlurmNodeSetStatus(in *SlurmNodeSetStatus, out *management.SlurmNodeSetStatus, s conversion.Scope) error {
+	return autoConvert_v1_SlurmNodeSetStatus_To_management_SlurmNodeSetStatus(in, out, s)
+}
+
+func autoConvert_management_SlurmNodeSetStatus_To_v1_SlurmNodeSetStatus(in *management.SlurmNodeSetStatus, out *SlurmNodeSetStatus, s conversion.Scope) error {
+	out.SlurmNodeSetStatus = in.SlurmNodeSetStatus
+	return nil
+}
+
+// Convert_management_SlurmNodeSetStatus_To_v1_SlurmNodeSetStatus is an autogenerated conversion function.
+func Convert_management_SlurmNodeSetStatus_To_v1_SlurmNodeSetStatus(in *management.SlurmNodeSetStatus, out *SlurmNodeSetStatus, s conversion.Scope) error {
+	return autoConvert_management_SlurmNodeSetStatus_To_v1_SlurmNodeSetStatus(in, out, s)
+}
+
+func autoConvert_v1_SlurmPartition_To_management_SlurmPartition(in *SlurmPartition, out *management.SlurmPartition, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_v1_SlurmPartitionSpec_To_management_SlurmPartitionSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_SlurmPartitionStatus_To_management_SlurmPartitionStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_SlurmPartition_To_management_SlurmPartition is an autogenerated conversion function.
+func Convert_v1_SlurmPartition_To_management_SlurmPartition(in *SlurmPartition, out *management.SlurmPartition, s conversion.Scope) error {
+	return autoConvert_v1_SlurmPartition_To_management_SlurmPartition(in, out, s)
+}
+
+func autoConvert_management_SlurmPartition_To_v1_SlurmPartition(in *management.SlurmPartition, out *SlurmPartition, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_management_SlurmPartitionSpec_To_v1_SlurmPartitionSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_management_SlurmPartitionStatus_To_v1_SlurmPartitionStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_SlurmPartition_To_v1_SlurmPartition is an autogenerated conversion function.
+func Convert_management_SlurmPartition_To_v1_SlurmPartition(in *management.SlurmPartition, out *SlurmPartition, s conversion.Scope) error {
+	return autoConvert_management_SlurmPartition_To_v1_SlurmPartition(in, out, s)
+}
+
+func autoConvert_v1_SlurmPartitionList_To_management_SlurmPartitionList(in *SlurmPartitionList, out *management.SlurmPartitionList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.SlurmPartition)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_SlurmPartitionList_To_management_SlurmPartitionList is an autogenerated conversion function.
+func Convert_v1_SlurmPartitionList_To_management_SlurmPartitionList(in *SlurmPartitionList, out *management.SlurmPartitionList, s conversion.Scope) error {
+	return autoConvert_v1_SlurmPartitionList_To_management_SlurmPartitionList(in, out, s)
+}
+
+func autoConvert_management_SlurmPartitionList_To_v1_SlurmPartitionList(in *management.SlurmPartitionList, out *SlurmPartitionList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]SlurmPartition)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_SlurmPartitionList_To_v1_SlurmPartitionList is an autogenerated conversion function.
+func Convert_management_SlurmPartitionList_To_v1_SlurmPartitionList(in *management.SlurmPartitionList, out *SlurmPartitionList, s conversion.Scope) error {
+	return autoConvert_management_SlurmPartitionList_To_v1_SlurmPartitionList(in, out, s)
+}
+
+func autoConvert_v1_SlurmPartitionSpec_To_management_SlurmPartitionSpec(in *SlurmPartitionSpec, out *management.SlurmPartitionSpec, s conversion.Scope) error {
+	out.SlurmPartitionSpec = in.SlurmPartitionSpec
+	return nil
+}
+
+// Convert_v1_SlurmPartitionSpec_To_management_SlurmPartitionSpec is an autogenerated conversion function.
+func Convert_v1_SlurmPartitionSpec_To_management_SlurmPartitionSpec(in *SlurmPartitionSpec, out *management.SlurmPartitionSpec, s conversion.Scope) error {
+	return autoConvert_v1_SlurmPartitionSpec_To_management_SlurmPartitionSpec(in, out, s)
+}
+
+func autoConvert_management_SlurmPartitionSpec_To_v1_SlurmPartitionSpec(in *management.SlurmPartitionSpec, out *SlurmPartitionSpec, s conversion.Scope) error {
+	out.SlurmPartitionSpec = in.SlurmPartitionSpec
+	return nil
+}
+
+// Convert_management_SlurmPartitionSpec_To_v1_SlurmPartitionSpec is an autogenerated conversion function.
+func Convert_management_SlurmPartitionSpec_To_v1_SlurmPartitionSpec(in *management.SlurmPartitionSpec, out *SlurmPartitionSpec, s conversion.Scope) error {
+	return autoConvert_management_SlurmPartitionSpec_To_v1_SlurmPartitionSpec(in, out, s)
+}
+
+func autoConvert_v1_SlurmPartitionStatus_To_management_SlurmPartitionStatus(in *SlurmPartitionStatus, out *management.SlurmPartitionStatus, s conversion.Scope) error {
+	out.SlurmPartitionStatus = in.SlurmPartitionStatus
+	return nil
+}
+
+// Convert_v1_SlurmPartitionStatus_To_management_SlurmPartitionStatus is an autogenerated conversion function.
+func Convert_v1_SlurmPartitionStatus_To_management_SlurmPartitionStatus(in *SlurmPartitionStatus, out *management.SlurmPartitionStatus, s conversion.Scope) error {
+	return autoConvert_v1_SlurmPartitionStatus_To_management_SlurmPartitionStatus(in, out, s)
+}
+
+func autoConvert_management_SlurmPartitionStatus_To_v1_SlurmPartitionStatus(in *management.SlurmPartitionStatus, out *SlurmPartitionStatus, s conversion.Scope) error {
+	out.SlurmPartitionStatus = in.SlurmPartitionStatus
+	return nil
+}
+
+// Convert_management_SlurmPartitionStatus_To_v1_SlurmPartitionStatus is an autogenerated conversion function.
+func Convert_management_SlurmPartitionStatus_To_v1_SlurmPartitionStatus(in *management.SlurmPartitionStatus, out *SlurmPartitionStatus, s conversion.Scope) error {
+	return autoConvert_management_SlurmPartitionStatus_To_v1_SlurmPartitionStatus(in, out, s)
+}
+
+func autoConvert_v1_SlurmTemplate_To_management_SlurmTemplate(in *SlurmTemplate, out *management.SlurmTemplate, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_v1_SlurmTemplateSpec_To_management_SlurmTemplateSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_SlurmTemplateStatus_To_management_SlurmTemplateStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_SlurmTemplate_To_management_SlurmTemplate is an autogenerated conversion function.
+func Convert_v1_SlurmTemplate_To_management_SlurmTemplate(in *SlurmTemplate, out *management.SlurmTemplate, s conversion.Scope) error {
+	return autoConvert_v1_SlurmTemplate_To_management_SlurmTemplate(in, out, s)
+}
+
+func autoConvert_management_SlurmTemplate_To_v1_SlurmTemplate(in *management.SlurmTemplate, out *SlurmTemplate, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	if err := Convert_management_SlurmTemplateSpec_To_v1_SlurmTemplateSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_management_SlurmTemplateStatus_To_v1_SlurmTemplateStatus(&in.Status, &out.Status, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_SlurmTemplate_To_v1_SlurmTemplate is an autogenerated conversion function.
+func Convert_management_SlurmTemplate_To_v1_SlurmTemplate(in *management.SlurmTemplate, out *SlurmTemplate, s conversion.Scope) error {
+	return autoConvert_management_SlurmTemplate_To_v1_SlurmTemplate(in, out, s)
+}
+
+func autoConvert_v1_SlurmTemplateList_To_management_SlurmTemplateList(in *SlurmTemplateList, out *management.SlurmTemplateList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.SlurmTemplate)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_SlurmTemplateList_To_management_SlurmTemplateList is an autogenerated conversion function.
+func Convert_v1_SlurmTemplateList_To_management_SlurmTemplateList(in *SlurmTemplateList, out *management.SlurmTemplateList, s conversion.Scope) error {
+	return autoConvert_v1_SlurmTemplateList_To_management_SlurmTemplateList(in, out, s)
+}
+
+func autoConvert_management_SlurmTemplateList_To_v1_SlurmTemplateList(in *management.SlurmTemplateList, out *SlurmTemplateList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]SlurmTemplate)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_SlurmTemplateList_To_v1_SlurmTemplateList is an autogenerated conversion function.
+func Convert_management_SlurmTemplateList_To_v1_SlurmTemplateList(in *management.SlurmTemplateList, out *SlurmTemplateList, s conversion.Scope) error {
+	return autoConvert_management_SlurmTemplateList_To_v1_SlurmTemplateList(in, out, s)
+}
+
+func autoConvert_v1_SlurmTemplateSpec_To_management_SlurmTemplateSpec(in *SlurmTemplateSpec, out *management.SlurmTemplateSpec, s conversion.Scope) error {
+	out.SlurmTemplateSpec = in.SlurmTemplateSpec
+	return nil
+}
+
+// Convert_v1_SlurmTemplateSpec_To_management_SlurmTemplateSpec is an autogenerated conversion function.
+func Convert_v1_SlurmTemplateSpec_To_management_SlurmTemplateSpec(in *SlurmTemplateSpec, out *management.SlurmTemplateSpec, s conversion.Scope) error {
+	return autoConvert_v1_SlurmTemplateSpec_To_management_SlurmTemplateSpec(in, out, s)
+}
+
+func autoConvert_management_SlurmTemplateSpec_To_v1_SlurmTemplateSpec(in *management.SlurmTemplateSpec, out *SlurmTemplateSpec, s conversion.Scope) error {
+	out.SlurmTemplateSpec = in.SlurmTemplateSpec
+	return nil
+}
+
+// Convert_management_SlurmTemplateSpec_To_v1_SlurmTemplateSpec is an autogenerated conversion function.
+func Convert_management_SlurmTemplateSpec_To_v1_SlurmTemplateSpec(in *management.SlurmTemplateSpec, out *SlurmTemplateSpec, s conversion.Scope) error {
+	return autoConvert_management_SlurmTemplateSpec_To_v1_SlurmTemplateSpec(in, out, s)
+}
+
+func autoConvert_v1_SlurmTemplateStatus_To_management_SlurmTemplateStatus(in *SlurmTemplateStatus, out *management.SlurmTemplateStatus, s conversion.Scope) error {
+	out.SlurmTemplateStatus = in.SlurmTemplateStatus
+	return nil
+}
+
+// Convert_v1_SlurmTemplateStatus_To_management_SlurmTemplateStatus is an autogenerated conversion function.
+func Convert_v1_SlurmTemplateStatus_To_management_SlurmTemplateStatus(in *SlurmTemplateStatus, out *management.SlurmTemplateStatus, s conversion.Scope) error {
+	return autoConvert_v1_SlurmTemplateStatus_To_management_SlurmTemplateStatus(in, out, s)
+}
+
+func autoConvert_management_SlurmTemplateStatus_To_v1_SlurmTemplateStatus(in *management.SlurmTemplateStatus, out *SlurmTemplateStatus, s conversion.Scope) error {
+	out.SlurmTemplateStatus = in.SlurmTemplateStatus
+	return nil
+}
+
+// Convert_management_SlurmTemplateStatus_To_v1_SlurmTemplateStatus is an autogenerated conversion function.
+func Convert_management_SlurmTemplateStatus_To_v1_SlurmTemplateStatus(in *management.SlurmTemplateStatus, out *SlurmTemplateStatus, s conversion.Scope) error {
+	return autoConvert_management_SlurmTemplateStatus_To_v1_SlurmTemplateStatus(in, out, s)
 }
 
 func autoConvert_v1_SnapshotRequest_To_management_SnapshotRequest(in *SnapshotRequest, out *management.SnapshotRequest, s conversion.Scope) error {
@@ -12068,124 +13352,6 @@ func Convert_management_StackInstanceStatus_To_v1_StackInstanceStatus(in *manage
 	return autoConvert_management_StackInstanceStatus_To_v1_StackInstanceStatus(in, out, s)
 }
 
-func autoConvert_v1_StackInstanceView_To_management_StackInstanceView(in *StackInstanceView, out *management.StackInstanceView, s conversion.Scope) error {
-	out.ObjectMeta = in.ObjectMeta
-	if err := Convert_v1_StackInstanceViewSpec_To_management_StackInstanceViewSpec(&in.Spec, &out.Spec, s); err != nil {
-		return err
-	}
-	if err := Convert_v1_StackInstanceViewStatus_To_management_StackInstanceViewStatus(&in.Status, &out.Status, s); err != nil {
-		return err
-	}
-	return nil
-}
-
-// Convert_v1_StackInstanceView_To_management_StackInstanceView is an autogenerated conversion function.
-func Convert_v1_StackInstanceView_To_management_StackInstanceView(in *StackInstanceView, out *management.StackInstanceView, s conversion.Scope) error {
-	return autoConvert_v1_StackInstanceView_To_management_StackInstanceView(in, out, s)
-}
-
-func autoConvert_management_StackInstanceView_To_v1_StackInstanceView(in *management.StackInstanceView, out *StackInstanceView, s conversion.Scope) error {
-	out.ObjectMeta = in.ObjectMeta
-	if err := Convert_management_StackInstanceViewSpec_To_v1_StackInstanceViewSpec(&in.Spec, &out.Spec, s); err != nil {
-		return err
-	}
-	if err := Convert_management_StackInstanceViewStatus_To_v1_StackInstanceViewStatus(&in.Status, &out.Status, s); err != nil {
-		return err
-	}
-	return nil
-}
-
-// Convert_management_StackInstanceView_To_v1_StackInstanceView is an autogenerated conversion function.
-func Convert_management_StackInstanceView_To_v1_StackInstanceView(in *management.StackInstanceView, out *StackInstanceView, s conversion.Scope) error {
-	return autoConvert_management_StackInstanceView_To_v1_StackInstanceView(in, out, s)
-}
-
-func autoConvert_v1_StackInstanceViewList_To_management_StackInstanceViewList(in *StackInstanceViewList, out *management.StackInstanceViewList, s conversion.Scope) error {
-	out.ListMeta = in.ListMeta
-	out.Items = *(*[]management.StackInstanceView)(unsafe.Pointer(&in.Items))
-	return nil
-}
-
-// Convert_v1_StackInstanceViewList_To_management_StackInstanceViewList is an autogenerated conversion function.
-func Convert_v1_StackInstanceViewList_To_management_StackInstanceViewList(in *StackInstanceViewList, out *management.StackInstanceViewList, s conversion.Scope) error {
-	return autoConvert_v1_StackInstanceViewList_To_management_StackInstanceViewList(in, out, s)
-}
-
-func autoConvert_management_StackInstanceViewList_To_v1_StackInstanceViewList(in *management.StackInstanceViewList, out *StackInstanceViewList, s conversion.Scope) error {
-	out.ListMeta = in.ListMeta
-	out.Items = *(*[]StackInstanceView)(unsafe.Pointer(&in.Items))
-	return nil
-}
-
-// Convert_management_StackInstanceViewList_To_v1_StackInstanceViewList is an autogenerated conversion function.
-func Convert_management_StackInstanceViewList_To_v1_StackInstanceViewList(in *management.StackInstanceViewList, out *StackInstanceViewList, s conversion.Scope) error {
-	return autoConvert_management_StackInstanceViewList_To_v1_StackInstanceViewList(in, out, s)
-}
-
-func autoConvert_v1_StackInstanceViewSpec_To_management_StackInstanceViewSpec(in *StackInstanceViewSpec, out *management.StackInstanceViewSpec, s conversion.Scope) error {
-	out.Resource = in.Resource
-	out.Namespace = in.Namespace
-	out.Name = in.Name
-	out.Action = in.Action
-	out.Parameters = *(*map[string]string)(unsafe.Pointer(&in.Parameters))
-	out.Form = management.StackViewFormMode(in.Form)
-	out.Object = in.Object
-	return nil
-}
-
-// Convert_v1_StackInstanceViewSpec_To_management_StackInstanceViewSpec is an autogenerated conversion function.
-func Convert_v1_StackInstanceViewSpec_To_management_StackInstanceViewSpec(in *StackInstanceViewSpec, out *management.StackInstanceViewSpec, s conversion.Scope) error {
-	return autoConvert_v1_StackInstanceViewSpec_To_management_StackInstanceViewSpec(in, out, s)
-}
-
-func autoConvert_management_StackInstanceViewSpec_To_v1_StackInstanceViewSpec(in *management.StackInstanceViewSpec, out *StackInstanceViewSpec, s conversion.Scope) error {
-	out.Resource = in.Resource
-	out.Namespace = in.Namespace
-	out.Name = in.Name
-	out.Action = in.Action
-	out.Parameters = *(*map[string]string)(unsafe.Pointer(&in.Parameters))
-	out.Form = StackViewFormMode(in.Form)
-	out.Object = in.Object
-	return nil
-}
-
-// Convert_management_StackInstanceViewSpec_To_v1_StackInstanceViewSpec is an autogenerated conversion function.
-func Convert_management_StackInstanceViewSpec_To_v1_StackInstanceViewSpec(in *management.StackInstanceViewSpec, out *StackInstanceViewSpec, s conversion.Scope) error {
-	return autoConvert_management_StackInstanceViewSpec_To_v1_StackInstanceViewSpec(in, out, s)
-}
-
-func autoConvert_v1_StackInstanceViewStatus_To_management_StackInstanceViewStatus(in *StackInstanceViewStatus, out *management.StackInstanceViewStatus, s conversion.Scope) error {
-	out.Resources = *(*[]management.StackViewResource)(unsafe.Pointer(&in.Resources))
-	out.Cards = *(*[]management.StackViewCard)(unsafe.Pointer(&in.Cards))
-	out.Items = *(*[]management.StackViewItem)(unsafe.Pointer(&in.Items))
-	out.Actions = *(*[]management.StackViewAction)(unsafe.Pointer(&in.Actions))
-	out.Result = in.Result
-	out.Form = (*management.StackViewForm)(unsafe.Pointer(in.Form))
-	out.App = (*management.StackViewApp)(unsafe.Pointer(in.App))
-	return nil
-}
-
-// Convert_v1_StackInstanceViewStatus_To_management_StackInstanceViewStatus is an autogenerated conversion function.
-func Convert_v1_StackInstanceViewStatus_To_management_StackInstanceViewStatus(in *StackInstanceViewStatus, out *management.StackInstanceViewStatus, s conversion.Scope) error {
-	return autoConvert_v1_StackInstanceViewStatus_To_management_StackInstanceViewStatus(in, out, s)
-}
-
-func autoConvert_management_StackInstanceViewStatus_To_v1_StackInstanceViewStatus(in *management.StackInstanceViewStatus, out *StackInstanceViewStatus, s conversion.Scope) error {
-	out.Resources = *(*[]StackViewResource)(unsafe.Pointer(&in.Resources))
-	out.Cards = *(*[]StackViewCard)(unsafe.Pointer(&in.Cards))
-	out.Items = *(*[]StackViewItem)(unsafe.Pointer(&in.Items))
-	out.Actions = *(*[]StackViewAction)(unsafe.Pointer(&in.Actions))
-	out.Result = in.Result
-	out.Form = (*StackViewForm)(unsafe.Pointer(in.Form))
-	out.App = (*StackViewApp)(unsafe.Pointer(in.App))
-	return nil
-}
-
-// Convert_management_StackInstanceViewStatus_To_v1_StackInstanceViewStatus is an autogenerated conversion function.
-func Convert_management_StackInstanceViewStatus_To_v1_StackInstanceViewStatus(in *management.StackInstanceViewStatus, out *StackInstanceViewStatus, s conversion.Scope) error {
-	return autoConvert_management_StackInstanceViewStatus_To_v1_StackInstanceViewStatus(in, out, s)
-}
-
 func autoConvert_v1_StackTemplate_To_management_StackTemplate(in *StackTemplate, out *management.StackTemplate, s conversion.Scope) error {
 	out.ObjectMeta = in.ObjectMeta
 	if err := Convert_v1_StackTemplateSpec_To_management_StackTemplateSpec(&in.Spec, &out.Spec, s); err != nil {
@@ -12278,322 +13444,6 @@ func autoConvert_management_StackTemplateStatus_To_v1_StackTemplateStatus(in *ma
 // Convert_management_StackTemplateStatus_To_v1_StackTemplateStatus is an autogenerated conversion function.
 func Convert_management_StackTemplateStatus_To_v1_StackTemplateStatus(in *management.StackTemplateStatus, out *StackTemplateStatus, s conversion.Scope) error {
 	return autoConvert_management_StackTemplateStatus_To_v1_StackTemplateStatus(in, out, s)
-}
-
-func autoConvert_v1_StackViewAction_To_management_StackViewAction(in *StackViewAction, out *management.StackViewAction, s conversion.Scope) error {
-	out.Name = in.Name
-	out.Label = in.Label
-	out.Confirm = in.Confirm
-	out.Destructive = in.Destructive
-	out.Primary = in.Primary
-	out.Parameters = *(*[]management.StackViewParameter)(unsafe.Pointer(&in.Parameters))
-	return nil
-}
-
-// Convert_v1_StackViewAction_To_management_StackViewAction is an autogenerated conversion function.
-func Convert_v1_StackViewAction_To_management_StackViewAction(in *StackViewAction, out *management.StackViewAction, s conversion.Scope) error {
-	return autoConvert_v1_StackViewAction_To_management_StackViewAction(in, out, s)
-}
-
-func autoConvert_management_StackViewAction_To_v1_StackViewAction(in *management.StackViewAction, out *StackViewAction, s conversion.Scope) error {
-	out.Name = in.Name
-	out.Label = in.Label
-	out.Confirm = in.Confirm
-	out.Destructive = in.Destructive
-	out.Primary = in.Primary
-	out.Parameters = *(*[]StackViewParameter)(unsafe.Pointer(&in.Parameters))
-	return nil
-}
-
-// Convert_management_StackViewAction_To_v1_StackViewAction is an autogenerated conversion function.
-func Convert_management_StackViewAction_To_v1_StackViewAction(in *management.StackViewAction, out *StackViewAction, s conversion.Scope) error {
-	return autoConvert_management_StackViewAction_To_v1_StackViewAction(in, out, s)
-}
-
-func autoConvert_v1_StackViewApp_To_management_StackViewApp(in *StackViewApp, out *management.StackViewApp, s conversion.Scope) error {
-	out.Template = in.Template
-	out.DisplayName = in.DisplayName
-	out.Description = in.Description
-	out.Icon = in.Icon
-	out.Placements = *(*[]storagev1.StackUIPlacement)(unsafe.Pointer(&in.Placements))
-	return nil
-}
-
-// Convert_v1_StackViewApp_To_management_StackViewApp is an autogenerated conversion function.
-func Convert_v1_StackViewApp_To_management_StackViewApp(in *StackViewApp, out *management.StackViewApp, s conversion.Scope) error {
-	return autoConvert_v1_StackViewApp_To_management_StackViewApp(in, out, s)
-}
-
-func autoConvert_management_StackViewApp_To_v1_StackViewApp(in *management.StackViewApp, out *StackViewApp, s conversion.Scope) error {
-	out.Template = in.Template
-	out.DisplayName = in.DisplayName
-	out.Description = in.Description
-	out.Icon = in.Icon
-	out.Placements = *(*[]storagev1.StackUIPlacement)(unsafe.Pointer(&in.Placements))
-	return nil
-}
-
-// Convert_management_StackViewApp_To_v1_StackViewApp is an autogenerated conversion function.
-func Convert_management_StackViewApp_To_v1_StackViewApp(in *management.StackViewApp, out *StackViewApp, s conversion.Scope) error {
-	return autoConvert_management_StackViewApp_To_v1_StackViewApp(in, out, s)
-}
-
-func autoConvert_v1_StackViewCard_To_management_StackViewCard(in *StackViewCard, out *management.StackViewCard, s conversion.Scope) error {
-	out.Title = in.Title
-	out.Type = management.StackViewCardType(in.Type)
-	out.Rows = *(*[]management.StackViewRow)(unsafe.Pointer(&in.Rows))
-	out.Events = *(*[]management.StackViewEvent)(unsafe.Pointer(&in.Events))
-	out.Logs = (*management.StackViewLogs)(unsafe.Pointer(in.Logs))
-	out.Error = in.Error
-	return nil
-}
-
-// Convert_v1_StackViewCard_To_management_StackViewCard is an autogenerated conversion function.
-func Convert_v1_StackViewCard_To_management_StackViewCard(in *StackViewCard, out *management.StackViewCard, s conversion.Scope) error {
-	return autoConvert_v1_StackViewCard_To_management_StackViewCard(in, out, s)
-}
-
-func autoConvert_management_StackViewCard_To_v1_StackViewCard(in *management.StackViewCard, out *StackViewCard, s conversion.Scope) error {
-	out.Title = in.Title
-	out.Type = StackViewCardType(in.Type)
-	out.Rows = *(*[]StackViewRow)(unsafe.Pointer(&in.Rows))
-	out.Events = *(*[]StackViewEvent)(unsafe.Pointer(&in.Events))
-	out.Logs = (*StackViewLogs)(unsafe.Pointer(in.Logs))
-	out.Error = in.Error
-	return nil
-}
-
-// Convert_management_StackViewCard_To_v1_StackViewCard is an autogenerated conversion function.
-func Convert_management_StackViewCard_To_v1_StackViewCard(in *management.StackViewCard, out *StackViewCard, s conversion.Scope) error {
-	return autoConvert_management_StackViewCard_To_v1_StackViewCard(in, out, s)
-}
-
-func autoConvert_v1_StackViewCondition_To_management_StackViewCondition(in *StackViewCondition, out *management.StackViewCondition, s conversion.Scope) error {
-	out.Type = in.Type
-	out.Status = in.Status
-	out.Reason = in.Reason
-	out.Message = in.Message
-	return nil
-}
-
-// Convert_v1_StackViewCondition_To_management_StackViewCondition is an autogenerated conversion function.
-func Convert_v1_StackViewCondition_To_management_StackViewCondition(in *StackViewCondition, out *management.StackViewCondition, s conversion.Scope) error {
-	return autoConvert_v1_StackViewCondition_To_management_StackViewCondition(in, out, s)
-}
-
-func autoConvert_management_StackViewCondition_To_v1_StackViewCondition(in *management.StackViewCondition, out *StackViewCondition, s conversion.Scope) error {
-	out.Type = in.Type
-	out.Status = in.Status
-	out.Reason = in.Reason
-	out.Message = in.Message
-	return nil
-}
-
-// Convert_management_StackViewCondition_To_v1_StackViewCondition is an autogenerated conversion function.
-func Convert_management_StackViewCondition_To_v1_StackViewCondition(in *management.StackViewCondition, out *StackViewCondition, s conversion.Scope) error {
-	return autoConvert_management_StackViewCondition_To_v1_StackViewCondition(in, out, s)
-}
-
-func autoConvert_v1_StackViewEvent_To_management_StackViewEvent(in *StackViewEvent, out *management.StackViewEvent, s conversion.Scope) error {
-	out.Type = in.Type
-	out.Reason = in.Reason
-	out.Message = in.Message
-	out.Object = in.Object
-	out.Time = in.Time
-	out.Count = in.Count
-	return nil
-}
-
-// Convert_v1_StackViewEvent_To_management_StackViewEvent is an autogenerated conversion function.
-func Convert_v1_StackViewEvent_To_management_StackViewEvent(in *StackViewEvent, out *management.StackViewEvent, s conversion.Scope) error {
-	return autoConvert_v1_StackViewEvent_To_management_StackViewEvent(in, out, s)
-}
-
-func autoConvert_management_StackViewEvent_To_v1_StackViewEvent(in *management.StackViewEvent, out *StackViewEvent, s conversion.Scope) error {
-	out.Type = in.Type
-	out.Reason = in.Reason
-	out.Message = in.Message
-	out.Object = in.Object
-	out.Time = in.Time
-	out.Count = in.Count
-	return nil
-}
-
-// Convert_management_StackViewEvent_To_v1_StackViewEvent is an autogenerated conversion function.
-func Convert_management_StackViewEvent_To_v1_StackViewEvent(in *management.StackViewEvent, out *StackViewEvent, s conversion.Scope) error {
-	return autoConvert_management_StackViewEvent_To_v1_StackViewEvent(in, out, s)
-}
-
-func autoConvert_v1_StackViewForm_To_management_StackViewForm(in *StackViewForm, out *management.StackViewForm, s conversion.Scope) error {
-	out.Schema = in.Schema
-	out.Groups = *(*[]storagev1.StackUIFormGroup)(unsafe.Pointer(&in.Groups))
-	out.Data = in.Data
-	return nil
-}
-
-// Convert_v1_StackViewForm_To_management_StackViewForm is an autogenerated conversion function.
-func Convert_v1_StackViewForm_To_management_StackViewForm(in *StackViewForm, out *management.StackViewForm, s conversion.Scope) error {
-	return autoConvert_v1_StackViewForm_To_management_StackViewForm(in, out, s)
-}
-
-func autoConvert_management_StackViewForm_To_v1_StackViewForm(in *management.StackViewForm, out *StackViewForm, s conversion.Scope) error {
-	out.Schema = in.Schema
-	out.Groups = *(*[]storagev1.StackUIFormGroup)(unsafe.Pointer(&in.Groups))
-	out.Data = in.Data
-	return nil
-}
-
-// Convert_management_StackViewForm_To_v1_StackViewForm is an autogenerated conversion function.
-func Convert_management_StackViewForm_To_v1_StackViewForm(in *management.StackViewForm, out *StackViewForm, s conversion.Scope) error {
-	return autoConvert_management_StackViewForm_To_v1_StackViewForm(in, out, s)
-}
-
-func autoConvert_v1_StackViewItem_To_management_StackViewItem(in *StackViewItem, out *management.StackViewItem, s conversion.Scope) error {
-	out.Namespace = in.Namespace
-	out.Name = in.Name
-	out.Cells = *(*[]management.StackViewRow)(unsafe.Pointer(&in.Cells))
-	return nil
-}
-
-// Convert_v1_StackViewItem_To_management_StackViewItem is an autogenerated conversion function.
-func Convert_v1_StackViewItem_To_management_StackViewItem(in *StackViewItem, out *management.StackViewItem, s conversion.Scope) error {
-	return autoConvert_v1_StackViewItem_To_management_StackViewItem(in, out, s)
-}
-
-func autoConvert_management_StackViewItem_To_v1_StackViewItem(in *management.StackViewItem, out *StackViewItem, s conversion.Scope) error {
-	out.Namespace = in.Namespace
-	out.Name = in.Name
-	out.Cells = *(*[]StackViewRow)(unsafe.Pointer(&in.Cells))
-	return nil
-}
-
-// Convert_management_StackViewItem_To_v1_StackViewItem is an autogenerated conversion function.
-func Convert_management_StackViewItem_To_v1_StackViewItem(in *management.StackViewItem, out *StackViewItem, s conversion.Scope) error {
-	return autoConvert_management_StackViewItem_To_v1_StackViewItem(in, out, s)
-}
-
-func autoConvert_v1_StackViewLogs_To_management_StackViewLogs(in *StackViewLogs, out *management.StackViewLogs, s conversion.Scope) error {
-	out.Pod = in.Pod
-	out.Container = in.Container
-	out.Lines = in.Lines
-	return nil
-}
-
-// Convert_v1_StackViewLogs_To_management_StackViewLogs is an autogenerated conversion function.
-func Convert_v1_StackViewLogs_To_management_StackViewLogs(in *StackViewLogs, out *management.StackViewLogs, s conversion.Scope) error {
-	return autoConvert_v1_StackViewLogs_To_management_StackViewLogs(in, out, s)
-}
-
-func autoConvert_management_StackViewLogs_To_v1_StackViewLogs(in *management.StackViewLogs, out *StackViewLogs, s conversion.Scope) error {
-	out.Pod = in.Pod
-	out.Container = in.Container
-	out.Lines = in.Lines
-	return nil
-}
-
-// Convert_management_StackViewLogs_To_v1_StackViewLogs is an autogenerated conversion function.
-func Convert_management_StackViewLogs_To_v1_StackViewLogs(in *management.StackViewLogs, out *StackViewLogs, s conversion.Scope) error {
-	return autoConvert_management_StackViewLogs_To_v1_StackViewLogs(in, out, s)
-}
-
-func autoConvert_v1_StackViewParameter_To_management_StackViewParameter(in *StackViewParameter, out *management.StackViewParameter, s conversion.Scope) error {
-	out.Name = in.Name
-	out.Label = in.Label
-	out.Type = storagev1.StackUIParameterType(in.Type)
-	out.Required = in.Required
-	out.Value = in.Value
-	return nil
-}
-
-// Convert_v1_StackViewParameter_To_management_StackViewParameter is an autogenerated conversion function.
-func Convert_v1_StackViewParameter_To_management_StackViewParameter(in *StackViewParameter, out *management.StackViewParameter, s conversion.Scope) error {
-	return autoConvert_v1_StackViewParameter_To_management_StackViewParameter(in, out, s)
-}
-
-func autoConvert_management_StackViewParameter_To_v1_StackViewParameter(in *management.StackViewParameter, out *StackViewParameter, s conversion.Scope) error {
-	out.Name = in.Name
-	out.Label = in.Label
-	out.Type = storagev1.StackUIParameterType(in.Type)
-	out.Required = in.Required
-	out.Value = in.Value
-	return nil
-}
-
-// Convert_management_StackViewParameter_To_v1_StackViewParameter is an autogenerated conversion function.
-func Convert_management_StackViewParameter_To_v1_StackViewParameter(in *management.StackViewParameter, out *StackViewParameter, s conversion.Scope) error {
-	return autoConvert_management_StackViewParameter_To_v1_StackViewParameter(in, out, s)
-}
-
-func autoConvert_v1_StackViewResource_To_management_StackViewResource(in *StackViewResource, out *management.StackViewResource, s conversion.Scope) error {
-	out.Name = in.Name
-	out.Label = in.Label
-	out.Icon = in.Icon
-	out.Group = in.Group
-	out.Version = in.Version
-	out.Resource = in.Resource
-	out.Kind = in.Kind
-	out.Namespaced = in.Namespaced
-	out.Columns = *(*[]string)(unsafe.Pointer(&in.Columns))
-	out.HasForm = in.HasForm
-	out.Error = in.Error
-	return nil
-}
-
-// Convert_v1_StackViewResource_To_management_StackViewResource is an autogenerated conversion function.
-func Convert_v1_StackViewResource_To_management_StackViewResource(in *StackViewResource, out *management.StackViewResource, s conversion.Scope) error {
-	return autoConvert_v1_StackViewResource_To_management_StackViewResource(in, out, s)
-}
-
-func autoConvert_management_StackViewResource_To_v1_StackViewResource(in *management.StackViewResource, out *StackViewResource, s conversion.Scope) error {
-	out.Name = in.Name
-	out.Label = in.Label
-	out.Icon = in.Icon
-	out.Group = in.Group
-	out.Version = in.Version
-	out.Resource = in.Resource
-	out.Kind = in.Kind
-	out.Namespaced = in.Namespaced
-	out.Columns = *(*[]string)(unsafe.Pointer(&in.Columns))
-	out.HasForm = in.HasForm
-	out.Error = in.Error
-	return nil
-}
-
-// Convert_management_StackViewResource_To_v1_StackViewResource is an autogenerated conversion function.
-func Convert_management_StackViewResource_To_v1_StackViewResource(in *management.StackViewResource, out *StackViewResource, s conversion.Scope) error {
-	return autoConvert_management_StackViewResource_To_v1_StackViewResource(in, out, s)
-}
-
-func autoConvert_v1_StackViewRow_To_management_StackViewRow(in *StackViewRow, out *management.StackViewRow, s conversion.Scope) error {
-	out.Label = in.Label
-	out.Widget = storagev1.StackUIWidget(in.Widget)
-	out.Values = *(*[]string)(unsafe.Pointer(&in.Values))
-	out.Tones = *(*map[string]storagev1.StackUITone)(unsafe.Pointer(&in.Tones))
-	out.LinkTo = in.LinkTo
-	out.Conditions = *(*[]management.StackViewCondition)(unsafe.Pointer(&in.Conditions))
-	out.Error = in.Error
-	return nil
-}
-
-// Convert_v1_StackViewRow_To_management_StackViewRow is an autogenerated conversion function.
-func Convert_v1_StackViewRow_To_management_StackViewRow(in *StackViewRow, out *management.StackViewRow, s conversion.Scope) error {
-	return autoConvert_v1_StackViewRow_To_management_StackViewRow(in, out, s)
-}
-
-func autoConvert_management_StackViewRow_To_v1_StackViewRow(in *management.StackViewRow, out *StackViewRow, s conversion.Scope) error {
-	out.Label = in.Label
-	out.Widget = storagev1.StackUIWidget(in.Widget)
-	out.Values = *(*[]string)(unsafe.Pointer(&in.Values))
-	out.Tones = *(*map[string]storagev1.StackUITone)(unsafe.Pointer(&in.Tones))
-	out.LinkTo = in.LinkTo
-	out.Conditions = *(*[]StackViewCondition)(unsafe.Pointer(&in.Conditions))
-	out.Error = in.Error
-	return nil
-}
-
-// Convert_management_StackViewRow_To_v1_StackViewRow is an autogenerated conversion function.
-func Convert_management_StackViewRow_To_v1_StackViewRow(in *management.StackViewRow, out *StackViewRow, s conversion.Scope) error {
-	return autoConvert_management_StackViewRow_To_v1_StackViewRow(in, out, s)
 }
 
 func autoConvert_v1_StandaloneEtcdPeer_To_management_StandaloneEtcdPeer(in *StandaloneEtcdPeer, out *management.StandaloneEtcdPeer, s conversion.Scope) error {

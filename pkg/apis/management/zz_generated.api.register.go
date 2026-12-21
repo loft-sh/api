@@ -207,17 +207,7 @@ var (
 	NewFeatureStatusREST = func(getter generic.RESTOptionsGetter) rest.Storage {
 		return NewFeatureStatusRESTFunc(Factory)
 	}
-	NewFeatureStatusRESTFunc               NewRESTFunc
-	ManagementHostValidationProfileStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
-		InternalHostValidationProfile,
-		func() runtime.Object { return &HostValidationProfile{} },     // Register versioned resource
-		func() runtime.Object { return &HostValidationProfileList{} }, // Register versioned resource list
-		NewHostValidationProfileREST,
-	)
-	NewHostValidationProfileREST = func(getter generic.RESTOptionsGetter) rest.Storage {
-		return NewHostValidationProfileRESTFunc(Factory)
-	}
-	NewHostValidationProfileRESTFunc  NewRESTFunc
+	NewFeatureStatusRESTFunc          NewRESTFunc
 	ManagementIngressAuthTokenStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
 		InternalIngressAuthToken,
 		func() runtime.Object { return &IngressAuthToken{} },     // Register versioned resource
@@ -277,7 +267,17 @@ var (
 	NewMachineConfigTemplateREST = func(getter generic.RESTOptionsGetter) rest.Storage {
 		return NewMachineConfigTemplateRESTFunc(Factory)
 	}
-	NewMachineConfigTemplateRESTFunc    NewRESTFunc
+	NewMachineConfigTemplateRESTFunc          NewRESTFunc
+	ManagementMachineValidationProfileStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
+		InternalMachineValidationProfile,
+		func() runtime.Object { return &MachineValidationProfile{} },     // Register versioned resource
+		func() runtime.Object { return &MachineValidationProfileList{} }, // Register versioned resource list
+		NewMachineValidationProfileREST,
+	)
+	NewMachineValidationProfileREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewMachineValidationProfileRESTFunc(Factory)
+	}
+	NewMachineValidationProfileRESTFunc NewRESTFunc
 	ManagementNetworkEnvironmentStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
 		InternalNetworkEnvironment,
 		func() runtime.Object { return &NetworkEnvironment{} },     // Register versioned resource
@@ -492,7 +492,59 @@ var (
 		return NewSelfSubjectAccessReviewRESTFunc(Factory)
 	}
 	NewSelfSubjectAccessReviewRESTFunc NewRESTFunc
-	ManagementSpaceInstanceStorage     = builders.NewApiResourceWithStorage( // Resource status endpoint
+	ManagementSlurmClusterStorage      = builders.NewApiResourceWithStorage( // Resource status endpoint
+		InternalSlurmCluster,
+		func() runtime.Object { return &SlurmCluster{} },     // Register versioned resource
+		func() runtime.Object { return &SlurmClusterList{} }, // Register versioned resource list
+		NewSlurmClusterREST,
+	)
+	NewSlurmClusterREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewSlurmClusterRESTFunc(Factory)
+	}
+	NewSlurmClusterRESTFunc   NewRESTFunc
+	NewSlurmClusterStatusREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewSlurmClusterStatusRESTFunc(Factory)
+	}
+	NewSlurmClusterStatusRESTFunc NewRESTFunc
+	ManagementSlurmNodeSetStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
+		InternalSlurmNodeSet,
+		func() runtime.Object { return &SlurmNodeSet{} },     // Register versioned resource
+		func() runtime.Object { return &SlurmNodeSetList{} }, // Register versioned resource list
+		NewSlurmNodeSetREST,
+	)
+	NewSlurmNodeSetREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewSlurmNodeSetRESTFunc(Factory)
+	}
+	NewSlurmNodeSetRESTFunc   NewRESTFunc
+	NewSlurmNodeSetStatusREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewSlurmNodeSetStatusRESTFunc(Factory)
+	}
+	NewSlurmNodeSetStatusRESTFunc   NewRESTFunc
+	ManagementSlurmPartitionStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
+		InternalSlurmPartition,
+		func() runtime.Object { return &SlurmPartition{} },     // Register versioned resource
+		func() runtime.Object { return &SlurmPartitionList{} }, // Register versioned resource list
+		NewSlurmPartitionREST,
+	)
+	NewSlurmPartitionREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewSlurmPartitionRESTFunc(Factory)
+	}
+	NewSlurmPartitionRESTFunc   NewRESTFunc
+	NewSlurmPartitionStatusREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewSlurmPartitionStatusRESTFunc(Factory)
+	}
+	NewSlurmPartitionStatusRESTFunc NewRESTFunc
+	ManagementSlurmTemplateStorage  = builders.NewApiResourceWithStorage( // Resource status endpoint
+		InternalSlurmTemplate,
+		func() runtime.Object { return &SlurmTemplate{} },     // Register versioned resource
+		func() runtime.Object { return &SlurmTemplateList{} }, // Register versioned resource list
+		NewSlurmTemplateREST,
+	)
+	NewSlurmTemplateREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewSlurmTemplateRESTFunc(Factory)
+	}
+	NewSlurmTemplateRESTFunc       NewRESTFunc
+	ManagementSpaceInstanceStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
 		InternalSpaceInstance,
 		func() runtime.Object { return &SpaceInstance{} },     // Register versioned resource
 		func() runtime.Object { return &SpaceInstanceList{} }, // Register versioned resource list
@@ -936,18 +988,6 @@ var (
 		func() runtime.Object { return &Feature{} },
 		func() runtime.Object { return &FeatureList{} },
 	)
-	InternalHostValidationProfile = builders.NewInternalResource(
-		"hostvalidationprofiles",
-		"HostValidationProfile",
-		func() runtime.Object { return &HostValidationProfile{} },
-		func() runtime.Object { return &HostValidationProfileList{} },
-	)
-	InternalHostValidationProfileStatus = builders.NewInternalResourceStatus(
-		"hostvalidationprofiles",
-		"HostValidationProfileStatus",
-		func() runtime.Object { return &HostValidationProfile{} },
-		func() runtime.Object { return &HostValidationProfileList{} },
-	)
 	InternalIngressAuthToken = builders.NewInternalResource(
 		"ingressauthtokens",
 		"IngressAuthToken",
@@ -1016,7 +1056,31 @@ var (
 		func() runtime.Object { return &Machine{} },
 		func() runtime.Object { return &MachineList{} },
 	)
-	InternalMachineConfigTemplate = builders.NewInternalResource(
+	InternalMachineConsoleREST = builders.NewInternalSubresource(
+		"machines", "MachineConsole", "console",
+		func() runtime.Object { return &MachineConsole{} },
+	)
+	NewMachineConsoleREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewMachineConsoleRESTFunc(Factory)
+	}
+	NewMachineConsoleRESTFunc NewRESTFunc
+	InternalMachineHealthREST = builders.NewInternalSubresource(
+		"machines", "MachineHealth", "health",
+		func() runtime.Object { return &MachineHealth{} },
+	)
+	NewMachineHealthREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewMachineHealthRESTFunc(Factory)
+	}
+	NewMachineHealthRESTFunc          NewRESTFunc
+	InternalMachineNetworkMetricsREST = builders.NewInternalSubresource(
+		"machines", "MachineNetworkMetrics", "network-metrics",
+		func() runtime.Object { return &MachineNetworkMetrics{} },
+	)
+	NewMachineNetworkMetricsREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewMachineNetworkMetricsRESTFunc(Factory)
+	}
+	NewMachineNetworkMetricsRESTFunc NewRESTFunc
+	InternalMachineConfigTemplate    = builders.NewInternalResource(
 		"machineconfigtemplates",
 		"MachineConfigTemplate",
 		func() runtime.Object { return &MachineConfigTemplate{} },
@@ -1027,6 +1091,18 @@ var (
 		"MachineConfigTemplateStatus",
 		func() runtime.Object { return &MachineConfigTemplate{} },
 		func() runtime.Object { return &MachineConfigTemplateList{} },
+	)
+	InternalMachineValidationProfile = builders.NewInternalResource(
+		"machinevalidationprofiles",
+		"MachineValidationProfile",
+		func() runtime.Object { return &MachineValidationProfile{} },
+		func() runtime.Object { return &MachineValidationProfileList{} },
+	)
+	InternalMachineValidationProfileStatus = builders.NewInternalResourceStatus(
+		"machinevalidationprofiles",
+		"MachineValidationProfileStatus",
+		func() runtime.Object { return &MachineValidationProfile{} },
+		func() runtime.Object { return &MachineValidationProfileList{} },
 	)
 	InternalNetworkEnvironment = builders.NewInternalResource(
 		"networkenvironments",
@@ -1072,7 +1148,15 @@ var (
 		func() runtime.Object { return &NodeClaim{} },
 		func() runtime.Object { return &NodeClaimList{} },
 	)
-	InternalNodePool = builders.NewInternalResource(
+	InternalNodeClaimConsoleREST = builders.NewInternalSubresource(
+		"nodeclaims", "NodeClaimConsole", "console",
+		func() runtime.Object { return &NodeClaimConsole{} },
+	)
+	NewNodeClaimConsoleREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewNodeClaimConsoleRESTFunc(Factory)
+	}
+	NewNodeClaimConsoleRESTFunc NewRESTFunc
+	InternalNodePool            = builders.NewInternalResource(
 		"nodepools",
 		"NodePool",
 		func() runtime.Object { return &NodePool{} },
@@ -1344,6 +1428,62 @@ var (
 		func() runtime.Object { return &SelfSubjectAccessReview{} },
 		func() runtime.Object { return &SelfSubjectAccessReviewList{} },
 	)
+	InternalSlurmCluster = builders.NewInternalResource(
+		"slurmclusters",
+		"SlurmCluster",
+		func() runtime.Object { return &SlurmCluster{} },
+		func() runtime.Object { return &SlurmClusterList{} },
+	)
+	InternalSlurmClusterStatus = builders.NewInternalResourceStatus(
+		"slurmclusters",
+		"SlurmClusterStatus",
+		func() runtime.Object { return &SlurmCluster{} },
+		func() runtime.Object { return &SlurmClusterList{} },
+	)
+	InternalSlurmClusterMembersREST = builders.NewInternalSubresource(
+		"slurmclusters", "SlurmClusterMembers", "members",
+		func() runtime.Object { return &SlurmClusterMembers{} },
+	)
+	NewSlurmClusterMembersREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewSlurmClusterMembersRESTFunc(Factory)
+	}
+	NewSlurmClusterMembersRESTFunc NewRESTFunc
+	InternalSlurmNodeSet           = builders.NewInternalResource(
+		"slurmnodesets",
+		"SlurmNodeSet",
+		func() runtime.Object { return &SlurmNodeSet{} },
+		func() runtime.Object { return &SlurmNodeSetList{} },
+	)
+	InternalSlurmNodeSetStatus = builders.NewInternalResourceStatus(
+		"slurmnodesets",
+		"SlurmNodeSetStatus",
+		func() runtime.Object { return &SlurmNodeSet{} },
+		func() runtime.Object { return &SlurmNodeSetList{} },
+	)
+	InternalSlurmPartition = builders.NewInternalResource(
+		"slurmpartitions",
+		"SlurmPartition",
+		func() runtime.Object { return &SlurmPartition{} },
+		func() runtime.Object { return &SlurmPartitionList{} },
+	)
+	InternalSlurmPartitionStatus = builders.NewInternalResourceStatus(
+		"slurmpartitions",
+		"SlurmPartitionStatus",
+		func() runtime.Object { return &SlurmPartition{} },
+		func() runtime.Object { return &SlurmPartitionList{} },
+	)
+	InternalSlurmTemplate = builders.NewInternalResource(
+		"slurmtemplates",
+		"SlurmTemplate",
+		func() runtime.Object { return &SlurmTemplate{} },
+		func() runtime.Object { return &SlurmTemplateList{} },
+	)
+	InternalSlurmTemplateStatus = builders.NewInternalResourceStatus(
+		"slurmtemplates",
+		"SlurmTemplateStatus",
+		func() runtime.Object { return &SlurmTemplate{} },
+		func() runtime.Object { return &SlurmTemplateList{} },
+	)
 	InternalSpaceInstance = builders.NewInternalResource(
 		"spaceinstances",
 		"SpaceInstance",
@@ -1388,15 +1528,7 @@ var (
 		return NewStackInstanceOutputsRESTFunc(Factory)
 	}
 	NewStackInstanceOutputsRESTFunc NewRESTFunc
-	InternalStackInstanceViewREST   = builders.NewInternalSubresource(
-		"stackinstances", "StackInstanceView", "view",
-		func() runtime.Object { return &StackInstanceView{} },
-	)
-	NewStackInstanceViewREST = func(getter generic.RESTOptionsGetter) rest.Storage {
-		return NewStackInstanceViewRESTFunc(Factory)
-	}
-	NewStackInstanceViewRESTFunc NewRESTFunc
-	InternalStackTemplate        = builders.NewInternalResource(
+	InternalStackTemplate           = builders.NewInternalResource(
 		"stacktemplates",
 		"StackTemplate",
 		func() runtime.Object { return &StackTemplate{} },
@@ -1789,8 +1921,6 @@ var (
 		InternalEventStatus,
 		InternalFeature,
 		InternalFeatureStatus,
-		InternalHostValidationProfile,
-		InternalHostValidationProfileStatus,
 		InternalIngressAuthToken,
 		InternalIngressAuthTokenStatus,
 		InternalKiosk,
@@ -1802,8 +1932,13 @@ var (
 		InternalLoftUpgradeStatus,
 		InternalMachine,
 		InternalMachineStatus,
+		InternalMachineConsoleREST,
+		InternalMachineHealthREST,
+		InternalMachineNetworkMetricsREST,
 		InternalMachineConfigTemplate,
 		InternalMachineConfigTemplateStatus,
+		InternalMachineValidationProfile,
+		InternalMachineValidationProfileStatus,
 		InternalNetworkEnvironment,
 		InternalNetworkEnvironmentStatus,
 		InternalNetworkPeer,
@@ -1811,6 +1946,7 @@ var (
 		InternalNetworkPeerDebugREST,
 		InternalNodeClaim,
 		InternalNodeClaimStatus,
+		InternalNodeClaimConsoleREST,
 		InternalNodePool,
 		InternalNodePoolStatus,
 		InternalNodeProfile,
@@ -1853,6 +1989,15 @@ var (
 		InternalSelfStatus,
 		InternalSelfSubjectAccessReview,
 		InternalSelfSubjectAccessReviewStatus,
+		InternalSlurmCluster,
+		InternalSlurmClusterStatus,
+		InternalSlurmClusterMembersREST,
+		InternalSlurmNodeSet,
+		InternalSlurmNodeSetStatus,
+		InternalSlurmPartition,
+		InternalSlurmPartitionStatus,
+		InternalSlurmTemplate,
+		InternalSlurmTemplateStatus,
 		InternalSpaceInstance,
 		InternalSpaceInstanceStatus,
 		InternalSpaceTemplate,
@@ -1860,7 +2005,6 @@ var (
 		InternalStackInstance,
 		InternalStackInstanceStatus,
 		InternalStackInstanceOutputsREST,
-		InternalStackInstanceViewREST,
 		InternalStackTemplate,
 		InternalStackTemplateStatus,
 		InternalStorageAccount,
@@ -1945,12 +2089,6 @@ type SnapshotRequestPhase string
 type SnapshotTakenStatus string
 type StackOutputReason string
 type StackOutputState string
-type StackUIParameterType string
-type StackUIPlacement string
-type StackUITone string
-type StackUIWidget string
-type StackViewCardType string
-type StackViewFormMode string
 type Stage string
 type StorageConnectorProvider string
 type UID string
@@ -2376,7 +2514,8 @@ type ConnectorArgoCDAkuitySpec struct {
 }
 
 type ConnectorArgoCDSelfHostedSpec struct {
-	ConnectorArgoCDServer `json:",inline"`
+	ConnectorArgoCDServer    `json:",inline"`
+	VirtualClusterNamingMode string `json:"virtualClusterNamingMode,omitempty"`
 }
 
 type ConnectorArgoCDServer struct {
@@ -2473,15 +2612,44 @@ type ConnectorStatus struct {
 type ConnectorStorageSpec struct {
 	Provider StorageConnectorProvider  `json:"provider"`
 	Weka     *ConnectorStorageWekaSpec `json:"weka,omitempty"`
+	Vast     *ConnectorStorageVastSpec `json:"vast,omitempty"`
 }
 
-type ConnectorStorageWekaSpec struct {
-	Endpoints             string `json:"endpoints"`
+type ConnectorStorageVastSpec struct {
+	Endpoint              string `json:"endpoint"`
 	Username              string `json:"username"`
 	Password              string `json:"password,omitempty"`
 	InsecureSkipTLSVerify bool   `json:"insecureSkipTLSVerify,omitempty"`
 	CAData                string `json:"caData,omitempty"`
 	TenantPrefix          string `json:"tenantPrefix,omitempty"`
+	VIPRange              string `json:"vipRange"`
+	VIPSubnetCIDR         int32  `json:"vipSubnetCIDR"`
+	VIPsPerPool           int32  `json:"vipsPerPool,omitempty"`
+}
+
+type ConnectorStorageWekaClientSpec struct {
+	OperatorChartRepo    string            `json:"operatorChartRepo,omitempty"`
+	OperatorChartVersion string            `json:"operatorChartVersion,omitempty"`
+	Image                string            `json:"image,omitempty"`
+	NodeSelector         map[string]string `json:"nodeSelector,omitempty"`
+	Cores                int32             `json:"cores,omitempty"`
+	CPUPolicy            string            `json:"cpuPolicy,omitempty"`
+	DataInterface        string            `json:"dataInterface,omitempty"`
+	DataSubnet           string            `json:"dataSubnet,omitempty"`
+	UDPMode              bool              `json:"udpMode,omitempty"`
+	DriversDistService   string            `json:"driversDistService,omitempty"`
+	DriversBuildID       string            `json:"driversBuildId,omitempty"`
+	Overrides            string            `json:"overrides,omitempty"`
+}
+
+type ConnectorStorageWekaSpec struct {
+	Endpoints             string                          `json:"endpoints"`
+	Username              string                          `json:"username"`
+	Password              string                          `json:"password,omitempty"`
+	InsecureSkipTLSVerify bool                            `json:"insecureSkipTLSVerify,omitempty"`
+	CAData                string                          `json:"caData,omitempty"`
+	TenantPrefix          string                          `json:"tenantPrefix,omitempty"`
+	Client                *ConnectorStorageWekaClientSpec `json:"client,omitempty"`
 }
 
 // +genclient
@@ -2605,25 +2773,6 @@ type GroupResources struct {
 	Group         string   `json:"group,omitempty" protobuf:"bytes,1,opt,name=group"`
 	Resources     []string `json:"resources,omitempty" protobuf:"bytes,2,rep,name=resources"`
 	ResourceNames []string `json:"resourceNames,omitempty" protobuf:"bytes,3,rep,name=resourceNames"`
-}
-
-// +genclient
-// +genclient:nonNamespaced
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type HostValidationProfile struct {
-	metav1.TypeMeta   `json:",inline"`
-	metav1.ObjectMeta `json:"metadata,omitempty"`
-	Spec              HostValidationProfileSpec   `json:"spec,omitempty"`
-	Status            HostValidationProfileStatus `json:"status,omitempty"`
-}
-
-type HostValidationProfileSpec struct {
-	storagev1.HostValidationProfileSpec `json:",inline"`
-}
-
-type HostValidationProfileStatus struct {
-	storagev1.HostValidationProfileStatus `json:",inline"`
 }
 
 type ImageBuilder struct {
@@ -2767,12 +2916,98 @@ type MachineConfigTemplateStatus struct {
 	storagev1.MachineConfigTemplateStatus `json:",inline"`
 }
 
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineConsole struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineHealth struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Status            MachineHealthStatus `json:"status,omitempty"`
+}
+
+type MachineHealthEvent struct {
+	Source          string       `json:"source"`
+	Time            *metav1.Time `json:"time,omitempty"`
+	Type            string       `json:"type"`
+	Severity        string       `json:"severity"`
+	Machine         string       `json:"machine"`
+	Reason          string       `json:"reason,omitempty"`
+	Component       string       `json:"component,omitempty"`
+	Message         string       `json:"message,omitempty"`
+	Classifications []string     `json:"classifications,omitempty"`
+}
+
+type MachineHealthStatus struct {
+	Source      string               `json:"source,omitempty"`
+	ObservedAt  *metav1.Time         `json:"observedAt,omitempty"`
+	RetrievedAt metav1.Time          `json:"retrievedAt"`
+	Events      []MachineHealthEvent `json:"events,omitempty"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineNetworkMetrics struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Status            MachineNetworkMetricsStatus `json:"status,omitempty"`
+}
+
+type MachineNetworkMetricsStatus struct {
+	Source             string                 `json:"source,omitempty"`
+	TelemetryNamespace string                 `json:"telemetryNamespace,omitempty"`
+	RetrievedAt        metav1.Time            `json:"retrievedAt"`
+	WindowSeconds      int64                  `json:"windowSeconds"`
+	StepSeconds        int64                  `json:"stepSeconds"`
+	DPUs               []string               `json:"dpus,omitempty"`
+	Series             []MachineNetworkSeries `json:"series,omitempty"`
+}
+
+type MachineNetworkSample struct {
+	Time  metav1.Time `json:"time"`
+	Value string      `json:"value"`
+}
+
+type MachineNetworkSeries struct {
+	Name     string                 `json:"name"`
+	Category string                 `json:"category"`
+	Unit     string                 `json:"unit"`
+	Source   string                 `json:"source"`
+	DPU      string                 `json:"dpu"`
+	Device   string                 `json:"device,omitempty"`
+	Samples  []MachineNetworkSample `json:"samples,omitempty"`
+}
+
 type MachineSpec struct {
 	storagev1.MachineSpec `json:",inline"`
 }
 
 type MachineStatus struct {
 	storagev1.MachineStatus `json:",inline"`
+}
+
+// +genclient
+// +genclient:nonNamespaced
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineValidationProfile struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Spec              MachineValidationProfileSpec   `json:"spec,omitempty"`
+	Status            MachineValidationProfileStatus `json:"status,omitempty"`
+}
+
+type MachineValidationProfileSpec struct {
+	storagev1.MachineValidationProfileSpec `json:",inline"`
+}
+
+type MachineValidationProfileStatus struct {
+	storagev1.MachineValidationProfileStatus `json:",inline"`
 }
 
 type MaintenanceWindow struct {
@@ -2845,6 +3080,13 @@ type NodeClaim struct {
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	Spec              NodeClaimSpec   `json:"spec,omitempty"`
 	Status            NodeClaimStatus `json:"status,omitempty"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type NodeClaimConsole struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
 }
 
 type NodeClaimData struct {
@@ -3243,6 +3485,8 @@ type ProjectTemplates struct {
 	VirtualClusterTemplates       []VirtualClusterTemplate `json:"virtualClusterTemplates,omitempty"`
 	DefaultSpaceTemplate          string                   `json:"defaultSpaceTemplate,omitempty"`
 	SpaceTemplates                []SpaceTemplate          `json:"spaceTemplates,omitempty"`
+	DefaultSlurmTemplate          string                   `json:"defaultSlurmTemplate,omitempty"`
+	SlurmTemplates                []SlurmTemplate          `json:"slurmTemplates,omitempty"`
 }
 
 // +genclient
@@ -3371,12 +3615,18 @@ type Self struct {
 	Status            SelfStatus `json:"status,omitempty"`
 }
 
+type SelfLinuxUser struct {
+	Name string `json:"name"`
+	UID  int64  `json:"uid"`
+}
+
 type SelfSpec struct {
 	AccessKey string `json:"accessKey,omitempty"`
 }
 
 type SelfStatus struct {
 	User                    *UserInfo                 `json:"user,omitempty"`
+	LinuxUser               *SelfLinuxUser            `json:"linuxUser,omitempty"`
 	Team                    *storagev1.EntityInfo     `json:"team,omitempty"`
 	AccessKey               string                    `json:"accessKey,omitempty"`
 	AccessKeyScope          *storagev1.AccessKeyScope `json:"accessKeyScope,omitempty"`
@@ -3410,6 +3660,114 @@ type SelfSubjectAccessReviewSpec struct {
 type SelfSubjectAccessReviewStatus struct {
 	authorizationv1.SubjectAccessReviewStatus `json:",inline"`
 	Statuses                                  []authorizationv1.SubjectAccessReviewStatus `json:"statuses,omitempty"`
+}
+
+// +genclient
+// +genclient
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmCluster struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Spec              SlurmClusterSpec   `json:"spec,omitempty"`
+	Status            SlurmClusterStatus `json:"status,omitempty"`
+}
+
+type SlurmClusterMemberTeam struct {
+	Name       string `json:"name"`
+	UID        string `json:"uid"`
+	LinuxName  string `json:"linuxName,omitempty"`
+	LinuxGID   int64  `json:"linuxGID,omitempty"`
+	SkipReason string `json:"skipReason,omitempty"`
+}
+
+type SlurmClusterMemberUser struct {
+	Name       string   `json:"name"`
+	UID        string   `json:"uid"`
+	Teams      []string `json:"teams,omitempty"`
+	Sudo       bool     `json:"sudo,omitempty"`
+	SSHKeys    []string `json:"sshKeys,omitempty"`
+	LinuxName  string   `json:"linuxName,omitempty"`
+	LinuxUID   int64    `json:"linuxUID,omitempty"`
+	SkipReason string   `json:"skipReason,omitempty"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmClusterMembers struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Users             []SlurmClusterMemberUser `json:"users,omitempty"`
+	Teams             []SlurmClusterMemberTeam `json:"teams,omitempty"`
+}
+
+type SlurmClusterSpec struct {
+	storagev1.SlurmClusterSpec `json:",inline"`
+}
+
+type SlurmClusterStatus struct {
+	storagev1.SlurmClusterStatus `json:",inline"`
+	CanUse                       bool `json:"canUse,omitempty"`
+	CanUpdate                    bool `json:"canUpdate,omitempty"`
+	CanSSH                       bool `json:"canSSH,omitempty"`
+	CanSudo                      bool `json:"canSudo,omitempty"`
+}
+
+// +genclient
+// +genclient
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmNodeSet struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Spec              SlurmNodeSetSpec   `json:"spec,omitempty"`
+	Status            SlurmNodeSetStatus `json:"status,omitempty"`
+}
+
+type SlurmNodeSetSpec struct {
+	storagev1.SlurmNodeSetSpec `json:",inline"`
+}
+
+type SlurmNodeSetStatus struct {
+	storagev1.SlurmNodeSetStatus `json:",inline"`
+}
+
+// +genclient
+// +genclient
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmPartition struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Spec              SlurmPartitionSpec   `json:"spec,omitempty"`
+	Status            SlurmPartitionStatus `json:"status,omitempty"`
+}
+
+type SlurmPartitionSpec struct {
+	storagev1.SlurmPartitionSpec `json:",inline"`
+}
+
+type SlurmPartitionStatus struct {
+	storagev1.SlurmPartitionStatus `json:",inline"`
+}
+
+// +genclient
+// +genclient:nonNamespaced
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmTemplate struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Spec              SlurmTemplateSpec   `json:"spec,omitempty"`
+	Status            SlurmTemplateStatus `json:"status,omitempty"`
+}
+
+type SlurmTemplateSpec struct {
+	storagev1.SlurmTemplateSpec `json:",inline"`
+}
+
+type SlurmTemplateStatus struct {
+	storagev1.SlurmTemplateStatus `json:",inline"`
 }
 
 type SnapshotRequest struct {
@@ -3519,35 +3877,6 @@ type StackInstanceStatus struct {
 	storagev1.StackInstanceStatus `json:",inline"`
 }
 
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type StackInstanceView struct {
-	metav1.TypeMeta   `json:",inline"`
-	metav1.ObjectMeta `json:"metadata,omitempty"`
-	Spec              StackInstanceViewSpec   `json:"spec,omitempty"`
-	Status            StackInstanceViewStatus `json:"status,omitempty"`
-}
-
-type StackInstanceViewSpec struct {
-	Resource   string            `json:"resource,omitempty"`
-	Namespace  string            `json:"namespace,omitempty"`
-	Name       string            `json:"name,omitempty"`
-	Action     string            `json:"action,omitempty"`
-	Parameters map[string]string `json:"parameters,omitempty"`
-	Form       StackViewFormMode `json:"form,omitempty"`
-	Object     string            `json:"object,omitempty"`
-}
-
-type StackInstanceViewStatus struct {
-	Resources []StackViewResource `json:"resources,omitempty"`
-	Cards     []StackViewCard     `json:"cards,omitempty"`
-	Items     []StackViewItem     `json:"items,omitempty"`
-	Actions   []StackViewAction   `json:"actions,omitempty"`
-	Result    string              `json:"result,omitempty"`
-	Form      *StackViewForm      `json:"form,omitempty"`
-	App       *StackViewApp       `json:"app,omitempty"`
-}
-
 // +genclient
 // +genclient:nonNamespaced
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
@@ -3565,98 +3894,6 @@ type StackTemplateSpec struct {
 
 type StackTemplateStatus struct {
 	storagev1.StackTemplateStatus `json:",inline"`
-}
-
-type StackViewAction struct {
-	Name        string               `json:"name"`
-	Label       string               `json:"label"`
-	Confirm     string               `json:"confirm,omitempty"`
-	Destructive bool                 `json:"destructive"`
-	Primary     bool                 `json:"primary"`
-	Parameters  []StackViewParameter `json:"parameters,omitempty"`
-}
-
-type StackViewApp struct {
-	Template    string                       `json:"template,omitempty"`
-	DisplayName string                       `json:"displayName"`
-	Description string                       `json:"description,omitempty"`
-	Icon        string                       `json:"icon,omitempty"`
-	Placements  []storagev1.StackUIPlacement `json:"placements"`
-}
-
-type StackViewCard struct {
-	Title  string            `json:"title"`
-	Type   StackViewCardType `json:"type"`
-	Rows   []StackViewRow    `json:"rows,omitempty"`
-	Events []StackViewEvent  `json:"events,omitempty"`
-	Logs   *StackViewLogs    `json:"logs,omitempty"`
-	Error  string            `json:"error,omitempty"`
-}
-
-type StackViewCondition struct {
-	Type    string `json:"type"`
-	Status  string `json:"status"`
-	Reason  string `json:"reason,omitempty"`
-	Message string `json:"message,omitempty"`
-}
-
-type StackViewEvent struct {
-	Type    string `json:"type"`
-	Reason  string `json:"reason"`
-	Message string `json:"message,omitempty"`
-	Object  string `json:"object"`
-	Time    string `json:"time"`
-	Count   int32  `json:"count"`
-}
-
-type StackViewForm struct {
-	Schema string                       `json:"schema"`
-	Groups []storagev1.StackUIFormGroup `json:"groups,omitempty"`
-	Data   string                       `json:"data,omitempty"`
-}
-
-type StackViewItem struct {
-	Namespace string         `json:"namespace,omitempty"`
-	Name      string         `json:"name"`
-	Cells     []StackViewRow `json:"cells,omitempty"`
-}
-
-type StackViewLogs struct {
-	Pod       string `json:"pod"`
-	Container string `json:"container"`
-	Lines     string `json:"lines,omitempty"`
-}
-
-type StackViewParameter struct {
-	Name     string                         `json:"name"`
-	Label    string                         `json:"label"`
-	Type     storagev1.StackUIParameterType `json:"type"`
-	Required bool                           `json:"required"`
-	Value    string                         `json:"value,omitempty"`
-}
-
-type StackViewResource struct {
-	Name       string   `json:"name"`
-	Label      string   `json:"label"`
-	Icon       string   `json:"icon,omitempty"`
-	Group      string   `json:"group,omitempty"`
-	Version    string   `json:"version"`
-	Resource   string   `json:"resource"`
-	Kind       string   `json:"kind,omitempty"`
-	Namespaced bool     `json:"namespaced"`
-	Columns    []string `json:"columns,omitempty"`
-	HasForm    bool     `json:"hasForm"`
-	Error      string   `json:"error,omitempty"`
-}
-
-type StackViewRow struct {
-	Label      string                           `json:"label"`
-	Widget     storagev1.StackUIWidget          `json:"widget"`
-	Values     []string                         `json:"values,omitempty"`
-	Tones      map[string]storagev1.StackUITone `json:"tones,omitempty"`
-	LinkTo     string                           `json:"linkTo,omitempty"`
-	Conditions []StackViewCondition             `json:"conditions,omitempty"`
-	Error      string                           `json:"error,omitempty"`
 }
 
 type StandaloneEtcdPeer struct {
@@ -6390,125 +6627,6 @@ func (s *storageFeature) DeleteFeature(ctx context.Context, id string) (bool, er
 	return sync, err
 }
 
-// HostValidationProfile Functions and Structs
-//
-// +k8s:deepcopy-gen=false
-type HostValidationProfileStrategy struct {
-	builders.DefaultStorageStrategy
-}
-
-// +k8s:deepcopy-gen=false
-type HostValidationProfileStatusStrategy struct {
-	builders.DefaultStatusStorageStrategy
-}
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type HostValidationProfileList struct {
-	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []HostValidationProfile `json:"items"`
-}
-
-func (HostValidationProfile) NewStatus() interface{} {
-	return HostValidationProfileStatus{}
-}
-
-func (pc *HostValidationProfile) GetStatus() interface{} {
-	return pc.Status
-}
-
-func (pc *HostValidationProfile) SetStatus(s interface{}) {
-	pc.Status = s.(HostValidationProfileStatus)
-}
-
-func (pc *HostValidationProfile) GetSpec() interface{} {
-	return pc.Spec
-}
-
-func (pc *HostValidationProfile) SetSpec(s interface{}) {
-	pc.Spec = s.(HostValidationProfileSpec)
-}
-
-func (pc *HostValidationProfile) GetObjectMeta() *metav1.ObjectMeta {
-	return &pc.ObjectMeta
-}
-
-func (pc *HostValidationProfile) SetGeneration(generation int64) {
-	pc.ObjectMeta.Generation = generation
-}
-
-func (pc HostValidationProfile) GetGeneration() int64 {
-	return pc.ObjectMeta.Generation
-}
-
-// Registry is an interface for things that know how to store HostValidationProfile.
-// +k8s:deepcopy-gen=false
-type HostValidationProfileRegistry interface {
-	ListHostValidationProfiles(ctx context.Context, options *internalversion.ListOptions) (*HostValidationProfileList, error)
-	GetHostValidationProfile(ctx context.Context, id string, options *metav1.GetOptions) (*HostValidationProfile, error)
-	CreateHostValidationProfile(ctx context.Context, id *HostValidationProfile) (*HostValidationProfile, error)
-	UpdateHostValidationProfile(ctx context.Context, id *HostValidationProfile) (*HostValidationProfile, error)
-	DeleteHostValidationProfile(ctx context.Context, id string) (bool, error)
-}
-
-// NewRegistry returns a new Registry interface for the given Storage. Any mismatched types will panic.
-func NewHostValidationProfileRegistry(sp builders.StandardStorageProvider) HostValidationProfileRegistry {
-	return &storageHostValidationProfile{sp}
-}
-
-// Implement Registry
-// storage puts strong typing around storage calls
-// +k8s:deepcopy-gen=false
-type storageHostValidationProfile struct {
-	builders.StandardStorageProvider
-}
-
-func (s *storageHostValidationProfile) ListHostValidationProfiles(ctx context.Context, options *internalversion.ListOptions) (*HostValidationProfileList, error) {
-	if options != nil && options.FieldSelector != nil && !options.FieldSelector.Empty() {
-		return nil, fmt.Errorf("field selector not supported yet")
-	}
-	st := s.GetStandardStorage()
-	obj, err := st.List(ctx, options)
-	if err != nil {
-		return nil, err
-	}
-	return obj.(*HostValidationProfileList), err
-}
-
-func (s *storageHostValidationProfile) GetHostValidationProfile(ctx context.Context, id string, options *metav1.GetOptions) (*HostValidationProfile, error) {
-	st := s.GetStandardStorage()
-	obj, err := st.Get(ctx, id, options)
-	if err != nil {
-		return nil, err
-	}
-	return obj.(*HostValidationProfile), nil
-}
-
-func (s *storageHostValidationProfile) CreateHostValidationProfile(ctx context.Context, object *HostValidationProfile) (*HostValidationProfile, error) {
-	st := s.GetStandardStorage()
-	obj, err := st.Create(ctx, object, nil, &metav1.CreateOptions{})
-	if err != nil {
-		return nil, err
-	}
-	return obj.(*HostValidationProfile), nil
-}
-
-func (s *storageHostValidationProfile) UpdateHostValidationProfile(ctx context.Context, object *HostValidationProfile) (*HostValidationProfile, error) {
-	st := s.GetStandardStorage()
-	obj, _, err := st.Update(ctx, object.Name, rest.DefaultUpdatedObjectInfo(object), nil, nil, false, &metav1.UpdateOptions{})
-	if err != nil {
-		return nil, err
-	}
-	return obj.(*HostValidationProfile), nil
-}
-
-func (s *storageHostValidationProfile) DeleteHostValidationProfile(ctx context.Context, id string) (bool, error) {
-	st := s.GetStandardStorage()
-	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
-	return sync, err
-}
-
 // IngressAuthToken Functions and Structs
 //
 // +k8s:deepcopy-gen=false
@@ -7013,6 +7131,30 @@ type MachineList struct {
 	Items           []Machine `json:"items"`
 }
 
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineConsoleList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineConsole `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineHealthList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineHealth `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineNetworkMetricsList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineNetworkMetrics `json:"items"`
+}
+
 func (Machine) NewStatus() interface{} {
 	return MachineStatus{}
 }
@@ -7226,6 +7368,125 @@ func (s *storageMachineConfigTemplate) UpdateMachineConfigTemplate(ctx context.C
 }
 
 func (s *storageMachineConfigTemplate) DeleteMachineConfigTemplate(ctx context.Context, id string) (bool, error) {
+	st := s.GetStandardStorage()
+	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
+	return sync, err
+}
+
+// MachineValidationProfile Functions and Structs
+//
+// +k8s:deepcopy-gen=false
+type MachineValidationProfileStrategy struct {
+	builders.DefaultStorageStrategy
+}
+
+// +k8s:deepcopy-gen=false
+type MachineValidationProfileStatusStrategy struct {
+	builders.DefaultStatusStorageStrategy
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineValidationProfileList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineValidationProfile `json:"items"`
+}
+
+func (MachineValidationProfile) NewStatus() interface{} {
+	return MachineValidationProfileStatus{}
+}
+
+func (pc *MachineValidationProfile) GetStatus() interface{} {
+	return pc.Status
+}
+
+func (pc *MachineValidationProfile) SetStatus(s interface{}) {
+	pc.Status = s.(MachineValidationProfileStatus)
+}
+
+func (pc *MachineValidationProfile) GetSpec() interface{} {
+	return pc.Spec
+}
+
+func (pc *MachineValidationProfile) SetSpec(s interface{}) {
+	pc.Spec = s.(MachineValidationProfileSpec)
+}
+
+func (pc *MachineValidationProfile) GetObjectMeta() *metav1.ObjectMeta {
+	return &pc.ObjectMeta
+}
+
+func (pc *MachineValidationProfile) SetGeneration(generation int64) {
+	pc.ObjectMeta.Generation = generation
+}
+
+func (pc MachineValidationProfile) GetGeneration() int64 {
+	return pc.ObjectMeta.Generation
+}
+
+// Registry is an interface for things that know how to store MachineValidationProfile.
+// +k8s:deepcopy-gen=false
+type MachineValidationProfileRegistry interface {
+	ListMachineValidationProfiles(ctx context.Context, options *internalversion.ListOptions) (*MachineValidationProfileList, error)
+	GetMachineValidationProfile(ctx context.Context, id string, options *metav1.GetOptions) (*MachineValidationProfile, error)
+	CreateMachineValidationProfile(ctx context.Context, id *MachineValidationProfile) (*MachineValidationProfile, error)
+	UpdateMachineValidationProfile(ctx context.Context, id *MachineValidationProfile) (*MachineValidationProfile, error)
+	DeleteMachineValidationProfile(ctx context.Context, id string) (bool, error)
+}
+
+// NewRegistry returns a new Registry interface for the given Storage. Any mismatched types will panic.
+func NewMachineValidationProfileRegistry(sp builders.StandardStorageProvider) MachineValidationProfileRegistry {
+	return &storageMachineValidationProfile{sp}
+}
+
+// Implement Registry
+// storage puts strong typing around storage calls
+// +k8s:deepcopy-gen=false
+type storageMachineValidationProfile struct {
+	builders.StandardStorageProvider
+}
+
+func (s *storageMachineValidationProfile) ListMachineValidationProfiles(ctx context.Context, options *internalversion.ListOptions) (*MachineValidationProfileList, error) {
+	if options != nil && options.FieldSelector != nil && !options.FieldSelector.Empty() {
+		return nil, fmt.Errorf("field selector not supported yet")
+	}
+	st := s.GetStandardStorage()
+	obj, err := st.List(ctx, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*MachineValidationProfileList), err
+}
+
+func (s *storageMachineValidationProfile) GetMachineValidationProfile(ctx context.Context, id string, options *metav1.GetOptions) (*MachineValidationProfile, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Get(ctx, id, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*MachineValidationProfile), nil
+}
+
+func (s *storageMachineValidationProfile) CreateMachineValidationProfile(ctx context.Context, object *MachineValidationProfile) (*MachineValidationProfile, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Create(ctx, object, nil, &metav1.CreateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*MachineValidationProfile), nil
+}
+
+func (s *storageMachineValidationProfile) UpdateMachineValidationProfile(ctx context.Context, object *MachineValidationProfile) (*MachineValidationProfile, error) {
+	st := s.GetStandardStorage()
+	obj, _, err := st.Update(ctx, object.Name, rest.DefaultUpdatedObjectInfo(object), nil, nil, false, &metav1.UpdateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*MachineValidationProfile), nil
+}
+
+func (s *storageMachineValidationProfile) DeleteMachineValidationProfile(ctx context.Context, id string) (bool, error) {
 	st := s.GetStandardStorage()
 	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
 	return sync, err
@@ -7495,6 +7756,14 @@ type NodeClaimList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []NodeClaim `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type NodeClaimConsoleList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []NodeClaimConsole `json:"items"`
 }
 
 func (NodeClaim) NewStatus() interface{} {
@@ -9580,6 +9849,490 @@ func (s *storageSelfSubjectAccessReview) DeleteSelfSubjectAccessReview(ctx conte
 	return sync, err
 }
 
+// SlurmCluster Functions and Structs
+//
+// +k8s:deepcopy-gen=false
+type SlurmClusterStrategy struct {
+	builders.DefaultStorageStrategy
+}
+
+// +k8s:deepcopy-gen=false
+type SlurmClusterStatusStrategy struct {
+	builders.DefaultStatusStorageStrategy
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmClusterList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmCluster `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmClusterMembersList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmClusterMembers `json:"items"`
+}
+
+func (SlurmCluster) NewStatus() interface{} {
+	return SlurmClusterStatus{}
+}
+
+func (pc *SlurmCluster) GetStatus() interface{} {
+	return pc.Status
+}
+
+func (pc *SlurmCluster) SetStatus(s interface{}) {
+	pc.Status = s.(SlurmClusterStatus)
+}
+
+func (pc *SlurmCluster) GetSpec() interface{} {
+	return pc.Spec
+}
+
+func (pc *SlurmCluster) SetSpec(s interface{}) {
+	pc.Spec = s.(SlurmClusterSpec)
+}
+
+func (pc *SlurmCluster) GetObjectMeta() *metav1.ObjectMeta {
+	return &pc.ObjectMeta
+}
+
+func (pc *SlurmCluster) SetGeneration(generation int64) {
+	pc.ObjectMeta.Generation = generation
+}
+
+func (pc SlurmCluster) GetGeneration() int64 {
+	return pc.ObjectMeta.Generation
+}
+
+// Registry is an interface for things that know how to store SlurmCluster.
+// +k8s:deepcopy-gen=false
+type SlurmClusterRegistry interface {
+	ListSlurmClusters(ctx context.Context, options *internalversion.ListOptions) (*SlurmClusterList, error)
+	GetSlurmCluster(ctx context.Context, id string, options *metav1.GetOptions) (*SlurmCluster, error)
+	CreateSlurmCluster(ctx context.Context, id *SlurmCluster) (*SlurmCluster, error)
+	UpdateSlurmCluster(ctx context.Context, id *SlurmCluster) (*SlurmCluster, error)
+	DeleteSlurmCluster(ctx context.Context, id string) (bool, error)
+}
+
+// NewRegistry returns a new Registry interface for the given Storage. Any mismatched types will panic.
+func NewSlurmClusterRegistry(sp builders.StandardStorageProvider) SlurmClusterRegistry {
+	return &storageSlurmCluster{sp}
+}
+
+// Implement Registry
+// storage puts strong typing around storage calls
+// +k8s:deepcopy-gen=false
+type storageSlurmCluster struct {
+	builders.StandardStorageProvider
+}
+
+func (s *storageSlurmCluster) ListSlurmClusters(ctx context.Context, options *internalversion.ListOptions) (*SlurmClusterList, error) {
+	if options != nil && options.FieldSelector != nil && !options.FieldSelector.Empty() {
+		return nil, fmt.Errorf("field selector not supported yet")
+	}
+	st := s.GetStandardStorage()
+	obj, err := st.List(ctx, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmClusterList), err
+}
+
+func (s *storageSlurmCluster) GetSlurmCluster(ctx context.Context, id string, options *metav1.GetOptions) (*SlurmCluster, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Get(ctx, id, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmCluster), nil
+}
+
+func (s *storageSlurmCluster) CreateSlurmCluster(ctx context.Context, object *SlurmCluster) (*SlurmCluster, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Create(ctx, object, nil, &metav1.CreateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmCluster), nil
+}
+
+func (s *storageSlurmCluster) UpdateSlurmCluster(ctx context.Context, object *SlurmCluster) (*SlurmCluster, error) {
+	st := s.GetStandardStorage()
+	obj, _, err := st.Update(ctx, object.Name, rest.DefaultUpdatedObjectInfo(object), nil, nil, false, &metav1.UpdateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmCluster), nil
+}
+
+func (s *storageSlurmCluster) DeleteSlurmCluster(ctx context.Context, id string) (bool, error) {
+	st := s.GetStandardStorage()
+	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
+	return sync, err
+}
+
+// SlurmNodeSet Functions and Structs
+//
+// +k8s:deepcopy-gen=false
+type SlurmNodeSetStrategy struct {
+	builders.DefaultStorageStrategy
+}
+
+// +k8s:deepcopy-gen=false
+type SlurmNodeSetStatusStrategy struct {
+	builders.DefaultStatusStorageStrategy
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmNodeSetList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmNodeSet `json:"items"`
+}
+
+func (SlurmNodeSet) NewStatus() interface{} {
+	return SlurmNodeSetStatus{}
+}
+
+func (pc *SlurmNodeSet) GetStatus() interface{} {
+	return pc.Status
+}
+
+func (pc *SlurmNodeSet) SetStatus(s interface{}) {
+	pc.Status = s.(SlurmNodeSetStatus)
+}
+
+func (pc *SlurmNodeSet) GetSpec() interface{} {
+	return pc.Spec
+}
+
+func (pc *SlurmNodeSet) SetSpec(s interface{}) {
+	pc.Spec = s.(SlurmNodeSetSpec)
+}
+
+func (pc *SlurmNodeSet) GetObjectMeta() *metav1.ObjectMeta {
+	return &pc.ObjectMeta
+}
+
+func (pc *SlurmNodeSet) SetGeneration(generation int64) {
+	pc.ObjectMeta.Generation = generation
+}
+
+func (pc SlurmNodeSet) GetGeneration() int64 {
+	return pc.ObjectMeta.Generation
+}
+
+// Registry is an interface for things that know how to store SlurmNodeSet.
+// +k8s:deepcopy-gen=false
+type SlurmNodeSetRegistry interface {
+	ListSlurmNodeSets(ctx context.Context, options *internalversion.ListOptions) (*SlurmNodeSetList, error)
+	GetSlurmNodeSet(ctx context.Context, id string, options *metav1.GetOptions) (*SlurmNodeSet, error)
+	CreateSlurmNodeSet(ctx context.Context, id *SlurmNodeSet) (*SlurmNodeSet, error)
+	UpdateSlurmNodeSet(ctx context.Context, id *SlurmNodeSet) (*SlurmNodeSet, error)
+	DeleteSlurmNodeSet(ctx context.Context, id string) (bool, error)
+}
+
+// NewRegistry returns a new Registry interface for the given Storage. Any mismatched types will panic.
+func NewSlurmNodeSetRegistry(sp builders.StandardStorageProvider) SlurmNodeSetRegistry {
+	return &storageSlurmNodeSet{sp}
+}
+
+// Implement Registry
+// storage puts strong typing around storage calls
+// +k8s:deepcopy-gen=false
+type storageSlurmNodeSet struct {
+	builders.StandardStorageProvider
+}
+
+func (s *storageSlurmNodeSet) ListSlurmNodeSets(ctx context.Context, options *internalversion.ListOptions) (*SlurmNodeSetList, error) {
+	if options != nil && options.FieldSelector != nil && !options.FieldSelector.Empty() {
+		return nil, fmt.Errorf("field selector not supported yet")
+	}
+	st := s.GetStandardStorage()
+	obj, err := st.List(ctx, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmNodeSetList), err
+}
+
+func (s *storageSlurmNodeSet) GetSlurmNodeSet(ctx context.Context, id string, options *metav1.GetOptions) (*SlurmNodeSet, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Get(ctx, id, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmNodeSet), nil
+}
+
+func (s *storageSlurmNodeSet) CreateSlurmNodeSet(ctx context.Context, object *SlurmNodeSet) (*SlurmNodeSet, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Create(ctx, object, nil, &metav1.CreateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmNodeSet), nil
+}
+
+func (s *storageSlurmNodeSet) UpdateSlurmNodeSet(ctx context.Context, object *SlurmNodeSet) (*SlurmNodeSet, error) {
+	st := s.GetStandardStorage()
+	obj, _, err := st.Update(ctx, object.Name, rest.DefaultUpdatedObjectInfo(object), nil, nil, false, &metav1.UpdateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmNodeSet), nil
+}
+
+func (s *storageSlurmNodeSet) DeleteSlurmNodeSet(ctx context.Context, id string) (bool, error) {
+	st := s.GetStandardStorage()
+	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
+	return sync, err
+}
+
+// SlurmPartition Functions and Structs
+//
+// +k8s:deepcopy-gen=false
+type SlurmPartitionStrategy struct {
+	builders.DefaultStorageStrategy
+}
+
+// +k8s:deepcopy-gen=false
+type SlurmPartitionStatusStrategy struct {
+	builders.DefaultStatusStorageStrategy
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmPartitionList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmPartition `json:"items"`
+}
+
+func (SlurmPartition) NewStatus() interface{} {
+	return SlurmPartitionStatus{}
+}
+
+func (pc *SlurmPartition) GetStatus() interface{} {
+	return pc.Status
+}
+
+func (pc *SlurmPartition) SetStatus(s interface{}) {
+	pc.Status = s.(SlurmPartitionStatus)
+}
+
+func (pc *SlurmPartition) GetSpec() interface{} {
+	return pc.Spec
+}
+
+func (pc *SlurmPartition) SetSpec(s interface{}) {
+	pc.Spec = s.(SlurmPartitionSpec)
+}
+
+func (pc *SlurmPartition) GetObjectMeta() *metav1.ObjectMeta {
+	return &pc.ObjectMeta
+}
+
+func (pc *SlurmPartition) SetGeneration(generation int64) {
+	pc.ObjectMeta.Generation = generation
+}
+
+func (pc SlurmPartition) GetGeneration() int64 {
+	return pc.ObjectMeta.Generation
+}
+
+// Registry is an interface for things that know how to store SlurmPartition.
+// +k8s:deepcopy-gen=false
+type SlurmPartitionRegistry interface {
+	ListSlurmPartitions(ctx context.Context, options *internalversion.ListOptions) (*SlurmPartitionList, error)
+	GetSlurmPartition(ctx context.Context, id string, options *metav1.GetOptions) (*SlurmPartition, error)
+	CreateSlurmPartition(ctx context.Context, id *SlurmPartition) (*SlurmPartition, error)
+	UpdateSlurmPartition(ctx context.Context, id *SlurmPartition) (*SlurmPartition, error)
+	DeleteSlurmPartition(ctx context.Context, id string) (bool, error)
+}
+
+// NewRegistry returns a new Registry interface for the given Storage. Any mismatched types will panic.
+func NewSlurmPartitionRegistry(sp builders.StandardStorageProvider) SlurmPartitionRegistry {
+	return &storageSlurmPartition{sp}
+}
+
+// Implement Registry
+// storage puts strong typing around storage calls
+// +k8s:deepcopy-gen=false
+type storageSlurmPartition struct {
+	builders.StandardStorageProvider
+}
+
+func (s *storageSlurmPartition) ListSlurmPartitions(ctx context.Context, options *internalversion.ListOptions) (*SlurmPartitionList, error) {
+	if options != nil && options.FieldSelector != nil && !options.FieldSelector.Empty() {
+		return nil, fmt.Errorf("field selector not supported yet")
+	}
+	st := s.GetStandardStorage()
+	obj, err := st.List(ctx, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmPartitionList), err
+}
+
+func (s *storageSlurmPartition) GetSlurmPartition(ctx context.Context, id string, options *metav1.GetOptions) (*SlurmPartition, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Get(ctx, id, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmPartition), nil
+}
+
+func (s *storageSlurmPartition) CreateSlurmPartition(ctx context.Context, object *SlurmPartition) (*SlurmPartition, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Create(ctx, object, nil, &metav1.CreateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmPartition), nil
+}
+
+func (s *storageSlurmPartition) UpdateSlurmPartition(ctx context.Context, object *SlurmPartition) (*SlurmPartition, error) {
+	st := s.GetStandardStorage()
+	obj, _, err := st.Update(ctx, object.Name, rest.DefaultUpdatedObjectInfo(object), nil, nil, false, &metav1.UpdateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmPartition), nil
+}
+
+func (s *storageSlurmPartition) DeleteSlurmPartition(ctx context.Context, id string) (bool, error) {
+	st := s.GetStandardStorage()
+	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
+	return sync, err
+}
+
+// SlurmTemplate Functions and Structs
+//
+// +k8s:deepcopy-gen=false
+type SlurmTemplateStrategy struct {
+	builders.DefaultStorageStrategy
+}
+
+// +k8s:deepcopy-gen=false
+type SlurmTemplateStatusStrategy struct {
+	builders.DefaultStatusStorageStrategy
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmTemplateList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmTemplate `json:"items"`
+}
+
+func (SlurmTemplate) NewStatus() interface{} {
+	return SlurmTemplateStatus{}
+}
+
+func (pc *SlurmTemplate) GetStatus() interface{} {
+	return pc.Status
+}
+
+func (pc *SlurmTemplate) SetStatus(s interface{}) {
+	pc.Status = s.(SlurmTemplateStatus)
+}
+
+func (pc *SlurmTemplate) GetSpec() interface{} {
+	return pc.Spec
+}
+
+func (pc *SlurmTemplate) SetSpec(s interface{}) {
+	pc.Spec = s.(SlurmTemplateSpec)
+}
+
+func (pc *SlurmTemplate) GetObjectMeta() *metav1.ObjectMeta {
+	return &pc.ObjectMeta
+}
+
+func (pc *SlurmTemplate) SetGeneration(generation int64) {
+	pc.ObjectMeta.Generation = generation
+}
+
+func (pc SlurmTemplate) GetGeneration() int64 {
+	return pc.ObjectMeta.Generation
+}
+
+// Registry is an interface for things that know how to store SlurmTemplate.
+// +k8s:deepcopy-gen=false
+type SlurmTemplateRegistry interface {
+	ListSlurmTemplates(ctx context.Context, options *internalversion.ListOptions) (*SlurmTemplateList, error)
+	GetSlurmTemplate(ctx context.Context, id string, options *metav1.GetOptions) (*SlurmTemplate, error)
+	CreateSlurmTemplate(ctx context.Context, id *SlurmTemplate) (*SlurmTemplate, error)
+	UpdateSlurmTemplate(ctx context.Context, id *SlurmTemplate) (*SlurmTemplate, error)
+	DeleteSlurmTemplate(ctx context.Context, id string) (bool, error)
+}
+
+// NewRegistry returns a new Registry interface for the given Storage. Any mismatched types will panic.
+func NewSlurmTemplateRegistry(sp builders.StandardStorageProvider) SlurmTemplateRegistry {
+	return &storageSlurmTemplate{sp}
+}
+
+// Implement Registry
+// storage puts strong typing around storage calls
+// +k8s:deepcopy-gen=false
+type storageSlurmTemplate struct {
+	builders.StandardStorageProvider
+}
+
+func (s *storageSlurmTemplate) ListSlurmTemplates(ctx context.Context, options *internalversion.ListOptions) (*SlurmTemplateList, error) {
+	if options != nil && options.FieldSelector != nil && !options.FieldSelector.Empty() {
+		return nil, fmt.Errorf("field selector not supported yet")
+	}
+	st := s.GetStandardStorage()
+	obj, err := st.List(ctx, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmTemplateList), err
+}
+
+func (s *storageSlurmTemplate) GetSlurmTemplate(ctx context.Context, id string, options *metav1.GetOptions) (*SlurmTemplate, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Get(ctx, id, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmTemplate), nil
+}
+
+func (s *storageSlurmTemplate) CreateSlurmTemplate(ctx context.Context, object *SlurmTemplate) (*SlurmTemplate, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Create(ctx, object, nil, &metav1.CreateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmTemplate), nil
+}
+
+func (s *storageSlurmTemplate) UpdateSlurmTemplate(ctx context.Context, object *SlurmTemplate) (*SlurmTemplate, error) {
+	st := s.GetStandardStorage()
+	obj, _, err := st.Update(ctx, object.Name, rest.DefaultUpdatedObjectInfo(object), nil, nil, false, &metav1.UpdateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*SlurmTemplate), nil
+}
+
+func (s *storageSlurmTemplate) DeleteSlurmTemplate(ctx context.Context, id string) (bool, error) {
+	st := s.GetStandardStorage()
+	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
+	return sync, err
+}
+
 // SpaceInstance Functions and Structs
 //
 // +k8s:deepcopy-gen=false
@@ -9844,14 +10597,6 @@ type StackInstanceOutputsList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []StackInstanceOutputs `json:"items"`
-}
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type StackInstanceViewList struct {
-	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []StackInstanceView `json:"items"`
 }
 
 func (StackInstance) NewStatus() interface{} {

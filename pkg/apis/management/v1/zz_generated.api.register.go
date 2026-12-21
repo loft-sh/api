@@ -56,8 +56,6 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&EventList{},
 		&Feature{},
 		&FeatureList{},
-		&HostValidationProfile{},
-		&HostValidationProfileList{},
 		&IngressAuthToken{},
 		&IngressAuthTokenList{},
 		&Kiosk{},
@@ -69,8 +67,13 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&LoftUpgradeList{},
 		&Machine{},
 		&MachineList{},
+		&MachineConsole{},
+		&MachineHealth{},
+		&MachineNetworkMetrics{},
 		&MachineConfigTemplate{},
 		&MachineConfigTemplateList{},
+		&MachineValidationProfile{},
+		&MachineValidationProfileList{},
 		&NetworkEnvironment{},
 		&NetworkEnvironmentList{},
 		&NetworkPeer{},
@@ -78,6 +81,7 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&NetworkPeerDebug{},
 		&NodeClaim{},
 		&NodeClaimList{},
+		&NodeClaimConsole{},
 		&NodePool{},
 		&NodePoolList{},
 		&NodeProfile{},
@@ -120,6 +124,15 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&SelfList{},
 		&SelfSubjectAccessReview{},
 		&SelfSubjectAccessReviewList{},
+		&SlurmCluster{},
+		&SlurmClusterList{},
+		&SlurmClusterMembers{},
+		&SlurmNodeSet{},
+		&SlurmNodeSetList{},
+		&SlurmPartition{},
+		&SlurmPartitionList{},
+		&SlurmTemplate{},
+		&SlurmTemplateList{},
 		&SpaceInstance{},
 		&SpaceInstanceList{},
 		&SpaceTemplate{},
@@ -127,7 +140,6 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&StackInstance{},
 		&StackInstanceList{},
 		&StackInstanceOutputs{},
-		&StackInstanceView{},
 		&StackTemplate{},
 		&StackTemplateList{},
 		&StorageAccount{},
@@ -265,7 +277,6 @@ var (
 			func() runtime.Object { return &Feature{} },     // Register versioned resource
 			func() runtime.Object { return &FeatureList{} }, // Register versioned resource list
 			management.NewFeatureStatusREST),
-		management.ManagementHostValidationProfileStorage,
 		management.ManagementIngressAuthTokenStorage,
 		management.ManagementKioskStorage,
 		management.ManagementLicenseStorage,
@@ -277,7 +288,26 @@ var (
 		),
 		management.ManagementLoftUpgradeStorage,
 		management.ManagementMachineStorage,
+		builders.NewApiResourceWithStorage(
+			management.InternalMachineConsoleREST,
+			func() runtime.Object { return &MachineConsole{} }, // Register versioned resource
+			nil,
+			management.NewMachineConsoleREST,
+		),
+		builders.NewApiResourceWithStorage(
+			management.InternalMachineHealthREST,
+			func() runtime.Object { return &MachineHealth{} }, // Register versioned resource
+			nil,
+			management.NewMachineHealthREST,
+		),
+		builders.NewApiResourceWithStorage(
+			management.InternalMachineNetworkMetricsREST,
+			func() runtime.Object { return &MachineNetworkMetrics{} }, // Register versioned resource
+			nil,
+			management.NewMachineNetworkMetricsREST,
+		),
 		management.ManagementMachineConfigTemplateStorage,
+		management.ManagementMachineValidationProfileStorage,
 		management.ManagementNetworkEnvironmentStorage,
 		builders.NewApiResourceWithStorage(
 			management.InternalNetworkEnvironmentStatus,
@@ -297,6 +327,12 @@ var (
 			func() runtime.Object { return &NodeClaim{} },     // Register versioned resource
 			func() runtime.Object { return &NodeClaimList{} }, // Register versioned resource list
 			management.NewNodeClaimStatusREST),
+		builders.NewApiResourceWithStorage(
+			management.InternalNodeClaimConsoleREST,
+			func() runtime.Object { return &NodeClaimConsole{} }, // Register versioned resource
+			nil,
+			management.NewNodeClaimConsoleREST,
+		),
 		management.ManagementNodePoolStorage,
 		builders.NewApiResourceWithStorage(
 			management.InternalNodePoolStatus,
@@ -393,6 +429,31 @@ var (
 		management.ManagementSSHKeyStorage,
 		management.ManagementSelfStorage,
 		management.ManagementSelfSubjectAccessReviewStorage,
+		management.ManagementSlurmClusterStorage,
+		builders.NewApiResourceWithStorage(
+			management.InternalSlurmClusterStatus,
+			func() runtime.Object { return &SlurmCluster{} },     // Register versioned resource
+			func() runtime.Object { return &SlurmClusterList{} }, // Register versioned resource list
+			management.NewSlurmClusterStatusREST),
+		builders.NewApiResourceWithStorage(
+			management.InternalSlurmClusterMembersREST,
+			func() runtime.Object { return &SlurmClusterMembers{} }, // Register versioned resource
+			nil,
+			management.NewSlurmClusterMembersREST,
+		),
+		management.ManagementSlurmNodeSetStorage,
+		builders.NewApiResourceWithStorage(
+			management.InternalSlurmNodeSetStatus,
+			func() runtime.Object { return &SlurmNodeSet{} },     // Register versioned resource
+			func() runtime.Object { return &SlurmNodeSetList{} }, // Register versioned resource list
+			management.NewSlurmNodeSetStatusREST),
+		management.ManagementSlurmPartitionStorage,
+		builders.NewApiResourceWithStorage(
+			management.InternalSlurmPartitionStatus,
+			func() runtime.Object { return &SlurmPartition{} },     // Register versioned resource
+			func() runtime.Object { return &SlurmPartitionList{} }, // Register versioned resource list
+			management.NewSlurmPartitionStatusREST),
+		management.ManagementSlurmTemplateStorage,
 		management.ManagementSpaceInstanceStorage,
 		management.ManagementSpaceTemplateStorage,
 		management.ManagementStackInstanceStorage,
@@ -401,12 +462,6 @@ var (
 			func() runtime.Object { return &StackInstanceOutputs{} }, // Register versioned resource
 			nil,
 			management.NewStackInstanceOutputsREST,
-		),
-		builders.NewApiResourceWithStorage(
-			management.InternalStackInstanceViewREST,
-			func() runtime.Object { return &StackInstanceView{} }, // Register versioned resource
-			nil,
-			management.NewStackInstanceViewREST,
 		),
 		management.ManagementStackTemplateStorage,
 		management.ManagementStorageAccountStorage,
@@ -816,14 +871,6 @@ type FeatureList struct {
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 
-type HostValidationProfileList struct {
-	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []HostValidationProfile `json:"items"`
-}
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
 type IngressAuthTokenList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
@@ -872,10 +919,42 @@ type MachineList struct {
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 
+type MachineConsoleList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineConsole `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineHealthList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineHealth `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineNetworkMetricsList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineNetworkMetrics `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
 type MachineConfigTemplateList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []MachineConfigTemplate `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineValidationProfileList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineValidationProfile `json:"items"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
@@ -908,6 +987,14 @@ type NodeClaimList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []NodeClaim `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type NodeClaimConsoleList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []NodeClaimConsole `json:"items"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
@@ -1120,6 +1207,46 @@ type SelfSubjectAccessReviewList struct {
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 
+type SlurmClusterList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmCluster `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmClusterMembersList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmClusterMembers `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmNodeSetList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmNodeSet `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmPartitionList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmPartition `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type SlurmTemplateList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []SlurmTemplate `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
 type SpaceInstanceList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
@@ -1148,14 +1275,6 @@ type StackInstanceOutputsList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []StackInstanceOutputs `json:"items"`
-}
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type StackInstanceViewList struct {
-	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []StackInstanceView `json:"items"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object

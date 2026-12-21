@@ -45,15 +45,10 @@ const (
 	// Releasing it is then an operator's decision, not the sync's.
 	MachineConditionTypeSourceAttached agentstoragev1.ConditionType = "SourceAttached"
 
-	// MachineConditionTypeHostValidated summarizes the checks recorded in
-	// status.hostValidation: the in-band attempt, which runs a Certification on
-	// the machine, and the check against the host validation profiles its node types
-	// select, which reads its BMC. Its reason is one of the
-	// MachineHostValidatedReason constants, the worst of the checks that have a
-	// result, and its message is that check's. It is absent while no check has a
-	// result. The gates read the result of the check they need from
-	// status.hostValidation, not this condition.
-	MachineConditionTypeHostValidated agentstoragev1.ConditionType = "HostValidated"
+	// MachineConditionTypeValidated summarizes the machine's validation:
+	// the worst check decides. A requested out-of-band re-check counts as
+	// Pending, which Running and Failed outrank.
+	MachineConditionTypeValidated agentstoragev1.ConditionType = "Validated"
 
 	// MachineReservedForAnnotation reserves an idle machine for one taker, so
 	// validation and a tenant NodeClaim never take the same machine:
@@ -75,38 +70,38 @@ const (
 	// 3339. Only the platform writes it.
 	MachineHandoverDeadlineAnnotation = "machines.vcluster.com/handover-deadline"
 
-	// MachineRerunHostValidationInBandAnnotation asks for a new in-band attempt,
+	// MachineRerunValidationInBandAnnotation asks for a new in-band attempt,
 	// which runs the validation tier's tests on the machine. The platform removes
-	// it once the new attempt is recorded in status.hostValidation.inBand.
-	MachineRerunHostValidationInBandAnnotation = "machines.vcluster.com/rerun-host-validation-in-band"
+	// it once the new attempt is recorded in status.validation.inBand.
+	MachineRerunValidationInBandAnnotation = "machines.vcluster.com/rerun-validation-in-band"
 
-	// MachineRerunHostValidationOutOfBandAnnotation asks for the machine to be
-	// checked against its host validation profiles again, which reads its BMC
-	// without running anything on it. The platform removes it once the results
-	// are recorded, and a request that arrives during a check gets a check of its
-	// own. A machine that was released from an instance or unassigned from a
-	// tenant carries it, since whoever had root on the host could have changed
-	// its settings.
-	MachineRerunHostValidationOutOfBandAnnotation = "machines.vcluster.com/rerun-host-validation-out-of-band"
+	// MachineRerunValidationOutOfBandAnnotation asks for the machine to be
+	// checked against its machine validation profiles again, which reads its
+	// BMC without running anything on it. The platform removes it once the
+	// results are recorded, and a request that arrives during a check gets a
+	// check of its own. A machine that was released from an instance or
+	// unassigned from a tenant carries it, since whoever had root on the
+	// machine could have changed its settings.
+	MachineRerunValidationOutOfBandAnnotation = "machines.vcluster.com/rerun-validation-out-of-band"
 )
 
-// Reasons of the HostValidated condition, from the worst down. Where a check
-// stands in detail is in its result in status.hostValidation.
+// Reasons of the Validated condition, from the worst down. Where a check
+// stands in detail is in its result in status.validation.
 const (
-	// MachineHostValidatedReasonFailed is set, as False, when a check failed: an
+	// MachineValidatedReasonFailed is set, as False, when a check failed: an
 	// in-band attempt TestFailed, JoinFailed or SetupFailed, or a profile was
 	// Mismatched, ReadFailed or Unsupported.
-	MachineHostValidatedReasonFailed = "Failed"
-	// MachineHostValidatedReasonRunning is set, as Unknown, while a check runs: an
+	MachineValidatedReasonFailed = "Failed"
+	// MachineValidatedReasonRunning is set, as Unknown, while a check runs: an
 	// in-band Certification, or the read of a profile.
-	MachineHostValidatedReasonRunning = "Running"
-	// MachineHostValidatedReasonPending is set, as Unknown, while a check waits to
+	MachineValidatedReasonRunning = "Running"
+	// MachineValidatedReasonPending is set, as Unknown, while a check waits to
 	// run: an in-band attempt Joining or Starting, or a profile that matches once
 	// the machine reboots (RebootRequired).
-	MachineHostValidatedReasonPending = "Pending"
-	// MachineHostValidatedReasonSucceeded is set, as True, once every check that
+	MachineValidatedReasonPending = "Pending"
+	// MachineValidatedReasonSucceeded is set, as True, once every check that
 	// has a result passed.
-	MachineHostValidatedReasonSucceeded = "Succeeded"
+	MachineValidatedReasonSucceeded = "Succeeded"
 )
 
 // MachineInBandValidationResult is where a machine's in-band attempt stands.
@@ -138,80 +133,88 @@ const (
 	// is not served in the validation cluster, the setup deadline passed, or the
 	// Certification failed without recording the node, succeeded without testing
 	// it, was deleted, or did not finish within its timeouts and the setup
-	// timeout.
+	// timeout. It is also when until the setup deadline no machine validation
+	// profile with an in-band check selected the machine or its labels were not
+	// known. For a profile, it is also when until the setup deadline the profile
+	// was gone, its check was one this version cannot run or its ConfigMap was
+	// missing, when its ConfigMap is not understood, and when its template cannot
+	// run in one Certification with another profile's.
 	MachineInBandValidationSetupFailed MachineInBandValidationResult = "SetupFailed"
 )
 
-// HostValidationTarget is the component whose BMC holds a group's settings. It
-// tells the host validation controller which BMC to ask, and so which serial to
-// route the read by.
+// MachineValidationTarget is the component whose BMC holds a group's
+// settings. It tells the out-of-band validation controller which BMC to ask,
+// and so which serial to route the read by.
 // +enum
-type HostValidationTarget string
+type MachineValidationTarget string
 
 const (
-	// HostValidationTargetHost is the machine's own BMC, routed by
+	// MachineValidationTargetHost is the machine's own BMC, routed by
 	// status.hardware.serial.
-	HostValidationTargetHost HostValidationTarget = "Host"
+	MachineValidationTargetHost MachineValidationTarget = "Host"
 )
 
-// HostValidationResult is the verdict of one host validation profile on a
-// machine, in MachineHostValidationProfileResult, and says whether the machine
-// may serve a node type that requires the profile. A profile takes the worst of
-// what its settings read as, and the condition takes the worst of the profiles.
+// MachineOutOfBandValidationResult is the verdict of one machine validation
+// profile on a machine, in MachineValidationProfileResult, and says whether
+// the machine may be picked for a node type while the profile selects it. A
+// profile takes the worst of what its settings read as, and the condition
+// takes the worst of the profiles.
 // +enum
-type HostValidationResult string
+type MachineOutOfBandValidationResult string
 
 const (
-	// HostValidationResultUnsupported means nothing can read this machine's
-	// settings: its node provider is not NICo, or it has no BMC proxy endpoint.
-	// The setup is at fault, not the host, and only a change to the node
-	// provider clears it.
-	HostValidationResultUnsupported HostValidationResult = "Unsupported"
-	// HostValidationResultReadFailed means the proxy or the BMC returned an
-	// error, or the BMC reported another serial number. The setup is at fault,
-	// not the host. The controller reads again on its own.
-	HostValidationResultReadFailed HostValidationResult = "ReadFailed"
-	// HostValidationResultMismatched means a setting has another value, or the
-	// BMC does not report it at all. The host is at fault, so it is not read
-	// again on its own: an admin fixes the setting and asks for a re-run.
-	HostValidationResultMismatched HostValidationResult = "Mismatched"
-	// HostValidationResultRebootRequired means every setting that differs
-	// already has the required value staged, so the machine matches the profile
-	// once it reboots. The platform never reboots a machine, NICo or an admin
-	// does. The controller reads again on its own.
-	HostValidationResultRebootRequired HostValidationResult = "RebootRequired"
-	// HostValidationResultReading means the check was requested and has not
-	// finished. A result left at Reading by a restart is checked again.
-	HostValidationResultReading HostValidationResult = "Reading"
-	// HostValidationResultMatched means every setting has the value the profile
-	// requires.
-	HostValidationResultMatched HostValidationResult = "Matched"
+	// MachineOutOfBandValidationResultUnsupported means nothing can read this
+	// machine's settings: its node provider is not NICo, or it has no BMC
+	// proxy endpoint. The setup is at fault, not the machine, and only a
+	// change to the node provider clears it.
+	MachineOutOfBandValidationResultUnsupported MachineOutOfBandValidationResult = "Unsupported"
+	// MachineOutOfBandValidationResultReadFailed means the proxy or the BMC
+	// returned an error, or the BMC reported another serial number. The setup
+	// is at fault, not the machine. The controller reads again on its own.
+	MachineOutOfBandValidationResultReadFailed MachineOutOfBandValidationResult = "ReadFailed"
+	// MachineOutOfBandValidationResultMismatched means a setting has another
+	// value, or the BMC does not report it at all. The machine is at fault,
+	// so it is not read again on its own: an admin fixes the setting and asks
+	// for a re-run.
+	MachineOutOfBandValidationResultMismatched MachineOutOfBandValidationResult = "Mismatched"
+	// MachineOutOfBandValidationResultRebootRequired means every setting that
+	// differs already has the required value staged, so the machine matches
+	// the profile once it reboots. The platform never reboots a machine, NICo
+	// or an admin does. The controller reads again on its own.
+	MachineOutOfBandValidationResultRebootRequired MachineOutOfBandValidationResult = "RebootRequired"
+	// MachineOutOfBandValidationResultReading means the check was requested
+	// and has not finished. A result left at Reading by a restart is checked
+	// again.
+	MachineOutOfBandValidationResultReading MachineOutOfBandValidationResult = "Reading"
+	// MachineOutOfBandValidationResultMatched means every setting has the
+	// value the profile requires.
+	MachineOutOfBandValidationResultMatched MachineOutOfBandValidationResult = "Matched"
 )
 
-// HostValidationSettingResult is what the BMC reported for one setting, in
-// MachineHostValidationSettingResult. Matched and Mismatched mean for the setting
-// what they mean for a whole profile. Staged and Missing say more than a
-// profile can, so a profile reads Missing as Mismatched and Staged as
+// MachineOutOfBandValidationSettingResult is what the BMC reported for one
+// setting, in MachineValidationSettingResult. Matched and Mismatched mean for
+// the setting what they mean for a whole profile. Staged and Missing say more
+// than a profile can, so a profile reads Missing as Mismatched and Staged as
 // RebootRequired.
 // +enum
-type HostValidationSettingResult string
+type MachineOutOfBandValidationSettingResult string
 
 const (
-	// HostValidationSettingResultMatched means the BMC reports the value the
-	// profile requires.
-	HostValidationSettingResultMatched HostValidationSettingResult = "Matched"
-	// HostValidationSettingResultMismatched means the BMC reports another value
-	// and has none staged, so the setting stays as it is until an admin changes
-	// it.
-	HostValidationSettingResultMismatched HostValidationSettingResult = "Mismatched"
-	// HostValidationSettingResultStaged means the BMC reports another value and
-	// the required one staged in the resource's settings object, which takes
-	// effect at the next reboot.
-	HostValidationSettingResultStaged HostValidationSettingResult = "Staged"
-	// HostValidationSettingResultMissing means the BMC does not report the
-	// setting's attribute at all, which usually means the profile describes
-	// another class of hardware.
-	HostValidationSettingResultMissing HostValidationSettingResult = "Missing"
+	// MachineOutOfBandValidationSettingResultMatched means the BMC reports
+	// the value the profile requires.
+	MachineOutOfBandValidationSettingResultMatched MachineOutOfBandValidationSettingResult = "Matched"
+	// MachineOutOfBandValidationSettingResultMismatched means the BMC reports
+	// another value and has none staged, so the setting stays as it is until
+	// an admin changes it.
+	MachineOutOfBandValidationSettingResultMismatched MachineOutOfBandValidationSettingResult = "Mismatched"
+	// MachineOutOfBandValidationSettingResultStaged means the BMC reports
+	// another value and the required one staged in the resource's settings
+	// object, which takes effect at the next reboot.
+	MachineOutOfBandValidationSettingResultStaged MachineOutOfBandValidationSettingResult = "Staged"
+	// MachineOutOfBandValidationSettingResultMissing means the BMC does not
+	// report the setting's attribute at all, which usually means the profile
+	// describes another class of hardware.
+	MachineOutOfBandValidationSettingResultMissing MachineOutOfBandValidationSettingResult = "Missing"
 )
 
 // Types of MachineValidationArtifact, media types of its data once
@@ -247,13 +250,16 @@ const (
 	MachinePhaseAvailable MachinePhase = "Available"
 	// MachinePhaseProvisioned means the provider handed the machine to a
 	// consumer: metal3 reports the host provisioned or externally provisioned,
-	// NICo assigned it to an instance. Whether that consumer is one of this
-	// platform's NodeClaims is answered by the node-claim annotation.
+	// NICo runs an instance on it that it has brought up. Whether that consumer
+	// is one of this platform's NodeClaims is answered by the node-claim
+	// annotation.
 	MachinePhaseProvisioned MachinePhase = "Provisioned"
 	// MachinePhaseProvisioning means the provider is bringing the machine up:
 	// registering, inspecting, preparing, imaging. The provider's own word for
 	// the step is in Reason, which for metal3 can be its literal "provisioning"
-	// as well as "inspecting" or "preparing".
+	// as well as "inspecting" or "preparing". For NICo it is the machine's
+	// status, or the instance's ("Pending", "Provisioning", "Configuring")
+	// while NICo installs an instance on the machine.
 	MachinePhaseProvisioning MachinePhase = "Provisioning"
 	// MachinePhaseDeprovisioning means the provider is tearing the machine
 	// down: wiping it after release or powering it off for deletion. Reason
@@ -329,6 +335,17 @@ type MachineSpec struct {
 	ProviderRef string `json:"providerRef,omitempty"`
 }
 
+// MachineConsoleStatus says whether the platform can open a machine's serial
+// console.
+type MachineConsoleStatus struct {
+	// Supported is true when the machine's provider can open its serial console.
+	Supported bool `json:"supported"`
+
+	// Message says why the console is not supported, when it is not.
+	// +optional
+	Message string `json:"message,omitempty"`
+}
+
 // MachineStatus is the observed provider-side state of the machine.
 type MachineStatus struct {
 	// Phase is the machine's state at the provider, normalized across providers.
@@ -367,51 +384,59 @@ type MachineStatus struct {
 	// +optional
 	PowerState MachinePowerState `json:"powerState,omitempty"`
 
+	// Console says whether the platform can open the machine's serial console
+	// through machines/console. The provider fills it during inventory sync. Empty
+	// when the provider does not offer serial consoles.
+	// +optional
+	Console *MachineConsoleStatus `json:"console,omitempty"`
+
 	// LastSyncTime is when this state was last confirmed against the provider.
 	// +optional
 	LastSyncTime metav1.Time `json:"lastSyncTime,omitempty"`
 
-	// HostValidation records the checks the platform ran on the machine, which
-	// the HostValidated condition was decided from. The inventory sync keeps it,
+	// Validation records the checks the platform ran on the machine, which
+	// the Validated condition was decided from. The inventory sync keeps it,
 	// as the provider knows nothing of it, but a machine the sync recreates
 	// because its identity changed starts without it.
 	// +optional
-	HostValidation *MachineHostValidationStatus `json:"hostValidation,omitempty"`
+	Validation *MachineValidationStatus `json:"validation,omitempty"`
 }
 
-// MachineHostValidationStatus holds the results of a machine's validation: the
+// MachineValidationStatus holds the results of a machine's validation: the
 // in-band attempt, which runs a workload on the machine, and the last check
-// against its host validation profiles, which reads its BMC without running
-// anything on it.
-type MachineHostValidationStatus struct {
-	// InBand is the machine's last in-band attempt, which runs the Certification
-	// of its NodeProvider's validation tier on it. It gates assigning the machine to a
-	// tenant and using it for an instance.
+// against its machine validation profiles, which reads its BMC without
+// running anything on it.
+type MachineValidationStatus struct {
+	// InBand is the machine's last in-band attempt, which runs on it the in-band
+	// checks of the machine validation profiles that select it, in the validation
+	// cluster of its NodeProvider's validation tier. It gates assigning the machine
+	// to a tenant and using it for an instance.
 	// +optional
 	InBand *MachineInBandValidationStatus `json:"inBand,omitempty"`
 
-	// OutOfBand is the machine's last check against its host validation
+	// OutOfBand is the machine's last check against its machine validation
 	// profiles, which reads its BMC without running anything on it. It gates
 	// picking the machine for a node type.
 	// +optional
 	OutOfBand *MachineOutOfBandValidationStatus `json:"outOfBand,omitempty"`
 }
 
-// MachineOutOfBandValidationStatus is a machine's last check against its host
-// validation profiles.
+// MachineOutOfBandValidationStatus is a machine's last check against its
+// machine validation profiles.
 type MachineOutOfBandValidationStatus struct {
 	// ReadTime is when the settings behind the profile results were read. The
 	// retry of a RebootRequired or ReadFailed profile counts from it.
 	// +optional
 	ReadTime *metav1.Time `json:"readTime,omitempty"`
 
-	// Profiles holds one result per host validation profile the machine was
-	// checked against, by profile name. A profile added to a node type after
-	// this check has no entry, and does not count as matched.
+	// Profiles holds one result per machine validation profile the machine
+	// was checked against, by profile name. A profile that started selecting
+	// the machine after this check has no entry, and does not count as
+	// matched.
 	// +optional
 	// +listType=map
 	// +listMapKey=name
-	Profiles []MachineHostValidationProfileResult `json:"profiles,omitempty"`
+	Profiles []MachineValidationProfileResult `json:"profiles,omitempty"`
 }
 
 // MachineInBandValidationStatus is a machine's in-band attempt.
@@ -457,11 +482,29 @@ type MachineInBandValidationStatus struct {
 	// +optional
 	FinishTime *metav1.Time `json:"finishTime,omitempty"`
 
+	// Namespace is the namespace of the validation cluster the attempt's
+	// Certification runs in: the one the validation tier named when the attempt's
+	// profiles were fixed. It does not change while the attempt lasts. Unset until
+	// then.
+	// +optional
+	Namespace string `json:"namespace,omitempty"`
+
 	// Certification is the NVIDIA Cluster Readiness Engine Certification the
-	// attempt runs on the node, set once it is created. Its verdict is the
-	// attempt's result.
+	// attempt runs on the node, set once it is created. It runs the in-band checks
+	// of the profiles in Profiles that could be set up, one after the other. The
+	// attempt's result is the worst of its verdict and of every profile's result.
 	// +optional
 	Certification *MachineValidationCertification `json:"certification,omitempty"`
+
+	// Profiles holds one result per machine validation profile whose in-band
+	// check the attempt runs, by profile name. They are the profiles that selected
+	// the machine when the attempt reached its setup. A later change to the
+	// profiles that select the machine neither changes them nor starts a new
+	// attempt. The attempt passes only if every one passed.
+	// +optional
+	// +listType=map
+	// +listMapKey=name
+	Profiles []MachineInBandValidationProfileResult `json:"profiles,omitempty"`
 
 	// Rejoin tracks putting a machine that passed back into the validation
 	// cluster after it was released. A rejoin runs no Certification.
@@ -475,14 +518,81 @@ type MachineInBandValidationStatus struct {
 	LeavingSince *metav1.Time `json:"leavingSince,omitempty"`
 }
 
-// MachineHostValidationProfileResult is what one host validation profile
+// MachineInBandValidationProfileResult is what the in-band check of one
+// machine validation profile came to in an attempt.
+type MachineInBandValidationProfileResult struct {
+	// Name is the machine validation profile this result is for.
+	Name string `json:"name"`
+
+	// UID is the UID of that profile when the attempt took it up.
+	UID string `json:"uid"`
+
+	// SpecHash is the hash of the profile's spec the check runs for. A profile
+	// that changed since reads differently from one that did not, without the
+	// result being touched.
+	// +optional
+	SpecHash string `json:"specHash,omitempty"`
+
+	// TemplateHash is the hash of the certificationTemplate of the profile's
+	// ConfigMap that the attempt's Certification was created from. It hashes the
+	// template's content, so neither its formatting nor the rest of its ConfigMap
+	// changes it. A changed template does not invalidate a pass, so this says
+	// which template a pass was for. Unset for a check that was not set up.
+	// +optional
+	TemplateHash string `json:"templateHash,omitempty"`
+
+	// Result is where the profile's check stands: Starting while the attempt's
+	// Certification is set up, Running while it runs, and Passed, TestFailed or
+	// SetupFailed once it ended. A profile that runs alone in the Certification
+	// has its verdict. One of several is Passed when every category of the
+	// profile passed, TestFailed when one of them recorded the node as failed,
+	// and SetupFailed when none failed the node and one did not test it.
+	// +optional
+	Result MachineInBandValidationResult `json:"result,omitempty"`
+
+	// Message says what the check is doing, or why it ended as it did.
+	// +optional
+	Message string `json:"message,omitempty"`
+
+	// Categories holds the categories of the attempt's Certification that are
+	// this profile's check, in the order the profile's template lists them, each
+	// with its result once the Certification ended. Empty for a check that was
+	// not set up.
+	// +optional
+	// +listType=atomic
+	Categories []MachineInBandValidationCategoryResult `json:"categories,omitempty"`
+}
+
+// MachineInBandValidationCategoryResult is what one category of an attempt's
+// Certification came to on the machine's node.
+type MachineInBandValidationCategoryResult struct {
+	// Domain is the category's domain in the profile's template.
+	Domain string `json:"domain"`
+
+	// Variant is the category's variant in the profile's template.
+	Variant string `json:"variant"`
+
+	// Result is Passed, TestFailed when the category recorded the node as failed,
+	// or SetupFailed when it did not test the node: it ended without recording
+	// the node, left the node out, or did not run. Unset until the attempt's
+	// Certification ended.
+	// +optional
+	Result MachineInBandValidationResult `json:"result,omitempty"`
+
+	// Message is the reason recorded for the node, or why the category did not
+	// test it.
+	// +optional
+	Message string `json:"message,omitempty"`
+}
+
+// MachineValidationProfileResult is what one machine validation profile
 // decided for a machine.
-type MachineHostValidationProfileResult struct {
-	// Name is the host validation profile this result is for.
+type MachineValidationProfileResult struct {
+	// Name is the machine validation profile this result is for.
 	Name string `json:"name"`
 
 	// Result is the profile's result.
-	Result HostValidationResult `json:"result"`
+	Result MachineOutOfBandValidationResult `json:"result"`
 
 	// Message says what the result means, naming the first setting that did not
 	// match and both of its values, or what went wrong with the read.
@@ -500,17 +610,17 @@ type MachineHostValidationProfileResult struct {
 	// +optional
 	// +listType=map
 	// +listMapKey=name
-	Groups []MachineHostValidationGroupResult `json:"groups,omitempty"`
+	Groups []MachineValidationGroupResult `json:"groups,omitempty"`
 }
 
-// MachineHostValidationGroupResult is the result of one group of a profile,
+// MachineValidationGroupResult is the result of one group of a profile,
 // and names the BMC it was read from.
-type MachineHostValidationGroupResult struct {
+type MachineValidationGroupResult struct {
 	// Name is the group's name in the profile.
 	Name string `json:"name"`
 
 	// Target is the component whose BMC was read.
-	Target HostValidationTarget `json:"target"`
+	Target MachineValidationTarget `json:"target"`
 
 	// Serial is the serial number the read was routed by. A group result exists
 	// only for a group the controller tried to read, and the serial it routed by
@@ -524,11 +634,11 @@ type MachineHostValidationGroupResult struct {
 	// +optional
 	// +listType=map
 	// +listMapKey=name
-	Settings []MachineHostValidationSettingResult `json:"settings,omitempty"`
+	Settings []MachineValidationSettingResult `json:"settings,omitempty"`
 }
 
-// MachineHostValidationSettingResult is what one setting of a group read as.
-type MachineHostValidationSettingResult struct {
+// MachineValidationSettingResult is what one setting of a group read as.
+type MachineValidationSettingResult struct {
 	// Name is the setting's name in the profile.
 	Name string `json:"name"`
 
@@ -551,26 +661,19 @@ type MachineHostValidationSettingResult struct {
 	Staged string `json:"staged,omitempty"`
 
 	// Result is the setting's result.
-	Result HostValidationSettingResult `json:"result"`
+	Result MachineOutOfBandValidationSettingResult `json:"result"`
 }
 
 // MachineValidationCertification is the Certification of an in-band attempt.
 type MachineValidationCertification struct {
-	// Name is the Certification, in the namespace of its ConfigMap. It is cleared
-	// once the Certification is deleted, a day after the attempt finished.
+	// Name is the Certification, in the attempt's namespace. It is cleared once
+	// the Certification is deleted, a day after the attempt finished.
 	// +optional
 	Name string `json:"name,omitempty"`
 
 	// StartTime is when the Certification was created.
 	// +optional
 	StartTime *metav1.Time `json:"startTime,omitempty"`
-
-	// TemplateHash is the hash of the certificationTemplate the Certification
-	// was created from. It hashes the template's content, so neither its
-	// formatting nor the rest of its ConfigMap changes it. A changed template does
-	// not invalidate a pass, so this says which template a pass was for.
-	// +optional
-	TemplateHash string `json:"templateHash,omitempty"`
 
 	// Report is the Certification's NCRE report, recorded with the attempt's
 	// result. It stays after the Certification is deleted.

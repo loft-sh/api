@@ -81,7 +81,45 @@ type OSImageSpec struct {
 	// Immutable once set.
 	// +optional
 	Format OSImageFormat `json:"format,omitempty"`
+
+	// Source is where every provider fetches the image from. It wins over the image source
+	// properties and is mutually exclusive with ConnectorRef. Immutable once set.
+	// +optional
+	Source *OSImageSource `json:"source,omitempty"`
 }
+
+// OSImageSource is a provider-agnostic location of an image and the digest that verifies it.
+type OSImageSource struct {
+	// URL is the location of the image: http(s)://, docker://<repository> without tag or
+	// digest, or kubevirt+datasource://<namespace>/<name> of a CDI DataSource.
+	URL string `json:"url"`
+
+	// Digest verifies the image with exactly one hash: the hash of the file for http(s),
+	// the manifest digest for docker. Not allowed for kubevirt+datasource.
+	// +optional
+	Digest *OSImageHashes `json:"digest,omitempty"`
+}
+
+// OSImageHashes holds hashes of an image keyed by algorithm, as lowercase hex.
+type OSImageHashes struct {
+	// SHA256 is the sha256 as 64 lowercase hex characters.
+	// +optional
+	// +kubebuilder:validation:Pattern=`^[0-9a-f]{64}$`
+	SHA256 string `json:"sha256,omitempty"`
+
+	// SHA512 is the sha512 as 128 lowercase hex characters.
+	// +optional
+	// +kubebuilder:validation:Pattern=`^[0-9a-f]{128}$`
+	SHA512 string `json:"sha512,omitempty"`
+}
+
+// URL schemes of an OSImageSource.
+const (
+	OSImageSourceSchemeHTTP       = "http"
+	OSImageSourceSchemeHTTPS      = "https"
+	OSImageSourceSchemeDocker     = "docker"
+	OSImageSourceSchemeDataSource = "kubevirt+datasource"
+)
 
 // OSImageFormat is the on-disk format of an OS image blob.
 // +kubebuilder:validation:Enum=qcow2
@@ -186,9 +224,14 @@ type OSImageStoreStatus struct {
 	// +optional
 	SizeBytes int64 `json:"sizeBytes,omitempty"`
 
-	// Checksum is the sha256 the client declared at finalize. It is recorded for consumers
-	// such as Ironic rather than verified, since S3 has no whole-file hash for a multipart
-	// object.
+	// Checksums holds the hashes the client declared at finalize. They are recorded for
+	// consumers such as Ironic rather than verified, since S3 has no whole-file hash for a
+	// multipart object.
+	// +optional
+	Checksums *OSImageHashes `json:"checksums,omitempty"`
+
+	// Checksum is the sha256 of images uploaded on 5.0.
+	// Deprecated: use Checksums.SHA256.
 	// +optional
 	Checksum string `json:"checksum,omitempty"`
 }

@@ -8,6 +8,9 @@ import (
 
 const (
 	NodeTypePropertyKey = "vcluster.com/node-type"
+	// NodeTypeGPUsPerNodePropertyKey declares the GPU count of a node of the NodeType when its
+	// resources do not list nvidia.com/gpu.
+	NodeTypeGPUsPerNodePropertyKey = "vcluster.com/gpus-per-node"
 
 	// NodeTypeConditionTypeSynced is the condition that indicates if the node type is synced with provider.
 	NodeTypeConditionTypeSynced  = "Synced"

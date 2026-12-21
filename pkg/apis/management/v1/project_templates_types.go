@@ -22,4 +22,10 @@ type ProjectTemplates struct {
 
 	// SpaceTemplates holds all the allowed space templates
 	SpaceTemplates []SpaceTemplate `json:"spaceTemplates,omitempty"`
+
+	// DefaultSlurmTemplate is the default Slurm template for the project
+	DefaultSlurmTemplate string `json:"defaultSlurmTemplate,omitempty"`
+
+	// SlurmTemplates holds all the allowed Slurm templates
+	SlurmTemplates []SlurmTemplate `json:"slurmTemplates,omitempty"`
 }

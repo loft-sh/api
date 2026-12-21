@@ -44,16 +44,16 @@ func (c *FakeStorageV1) ClusterRoleTemplates() v1.ClusterRoleTemplateInterface {
 	return newFakeClusterRoleTemplates(c)
 }
 
-func (c *FakeStorageV1) HostValidationProfiles() v1.HostValidationProfileInterface {
-	return newFakeHostValidationProfiles(c)
-}
-
 func (c *FakeStorageV1) Machines() v1.MachineInterface {
 	return newFakeMachines(c)
 }
 
 func (c *FakeStorageV1) MachineConfigTemplates(namespace string) v1.MachineConfigTemplateInterface {
 	return newFakeMachineConfigTemplates(c, namespace)
+}
+
+func (c *FakeStorageV1) MachineValidationProfiles() v1.MachineValidationProfileInterface {
+	return newFakeMachineValidationProfiles(c)
 }
 
 func (c *FakeStorageV1) NetworkEnvironments() v1.NetworkEnvironmentInterface {
@@ -94,6 +94,22 @@ func (c *FakeStorageV1) Projects() v1.ProjectInterface {
 
 func (c *FakeStorageV1) SSHKeys() v1.SSHKeyInterface {
 	return newFakeSSHKeys(c)
+}
+
+func (c *FakeStorageV1) SlurmClusters(namespace string) v1.SlurmClusterInterface {
+	return newFakeSlurmClusters(c, namespace)
+}
+
+func (c *FakeStorageV1) SlurmNodeSets(namespace string) v1.SlurmNodeSetInterface {
+	return newFakeSlurmNodeSets(c, namespace)
+}
+
+func (c *FakeStorageV1) SlurmPartitions(namespace string) v1.SlurmPartitionInterface {
+	return newFakeSlurmPartitions(c, namespace)
+}
+
+func (c *FakeStorageV1) SlurmTemplates() v1.SlurmTemplateInterface {
+	return newFakeSlurmTemplates(c)
 }
 
 func (c *FakeStorageV1) SpaceInstances(namespace string) v1.SpaceInstanceInterface {

@@ -38,8 +38,6 @@ type Interface interface {
 	Events() EventInformer
 	// Features returns a FeatureInformer.
 	Features() FeatureInformer
-	// HostValidationProfiles returns a HostValidationProfileInformer.
-	HostValidationProfiles() HostValidationProfileInformer
 	// IngressAuthTokens returns a IngressAuthTokenInformer.
 	IngressAuthTokens() IngressAuthTokenInformer
 	// Licenses returns a LicenseInformer.
@@ -50,6 +48,8 @@ type Interface interface {
 	Machines() MachineInformer
 	// MachineConfigTemplates returns a MachineConfigTemplateInformer.
 	MachineConfigTemplates() MachineConfigTemplateInformer
+	// MachineValidationProfiles returns a MachineValidationProfileInformer.
+	MachineValidationProfiles() MachineValidationProfileInformer
 	// NetworkEnvironments returns a NetworkEnvironmentInformer.
 	NetworkEnvironments() NetworkEnvironmentInformer
 	// NetworkPeers returns a NetworkPeerInformer.
@@ -86,6 +86,14 @@ type Interface interface {
 	Selves() SelfInformer
 	// SelfSubjectAccessReviews returns a SelfSubjectAccessReviewInformer.
 	SelfSubjectAccessReviews() SelfSubjectAccessReviewInformer
+	// SlurmClusters returns a SlurmClusterInformer.
+	SlurmClusters() SlurmClusterInformer
+	// SlurmNodeSets returns a SlurmNodeSetInformer.
+	SlurmNodeSets() SlurmNodeSetInformer
+	// SlurmPartitions returns a SlurmPartitionInformer.
+	SlurmPartitions() SlurmPartitionInformer
+	// SlurmTemplates returns a SlurmTemplateInformer.
+	SlurmTemplates() SlurmTemplateInformer
 	// SpaceInstances returns a SpaceInstanceInformer.
 	SpaceInstances() SpaceInstanceInformer
 	// SpaceTemplates returns a SpaceTemplateInformer.
@@ -206,11 +214,6 @@ func (v *version) Features() FeatureInformer {
 	return &featureInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
-// HostValidationProfiles returns a HostValidationProfileInformer.
-func (v *version) HostValidationProfiles() HostValidationProfileInformer {
-	return &hostValidationProfileInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
-}
-
 // IngressAuthTokens returns a IngressAuthTokenInformer.
 func (v *version) IngressAuthTokens() IngressAuthTokenInformer {
 	return &ingressAuthTokenInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
@@ -234,6 +237,11 @@ func (v *version) Machines() MachineInformer {
 // MachineConfigTemplates returns a MachineConfigTemplateInformer.
 func (v *version) MachineConfigTemplates() MachineConfigTemplateInformer {
 	return &machineConfigTemplateInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+}
+
+// MachineValidationProfiles returns a MachineValidationProfileInformer.
+func (v *version) MachineValidationProfiles() MachineValidationProfileInformer {
+	return &machineValidationProfileInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
 // NetworkEnvironments returns a NetworkEnvironmentInformer.
@@ -324,6 +332,26 @@ func (v *version) Selves() SelfInformer {
 // SelfSubjectAccessReviews returns a SelfSubjectAccessReviewInformer.
 func (v *version) SelfSubjectAccessReviews() SelfSubjectAccessReviewInformer {
 	return &selfSubjectAccessReviewInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
+}
+
+// SlurmClusters returns a SlurmClusterInformer.
+func (v *version) SlurmClusters() SlurmClusterInformer {
+	return &slurmClusterInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+}
+
+// SlurmNodeSets returns a SlurmNodeSetInformer.
+func (v *version) SlurmNodeSets() SlurmNodeSetInformer {
+	return &slurmNodeSetInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+}
+
+// SlurmPartitions returns a SlurmPartitionInformer.
+func (v *version) SlurmPartitions() SlurmPartitionInformer {
+	return &slurmPartitionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+}
+
+// SlurmTemplates returns a SlurmTemplateInformer.
+func (v *version) SlurmTemplates() SlurmTemplateInformer {
+	return &slurmTemplateInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
 // SpaceInstances returns a SpaceInstanceInformer.

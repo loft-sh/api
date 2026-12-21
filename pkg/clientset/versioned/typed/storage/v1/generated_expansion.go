@@ -18,11 +18,11 @@ type ClusterAccessExpansion interface{}
 
 type ClusterRoleTemplateExpansion interface{}
 
-type HostValidationProfileExpansion interface{}
-
 type MachineExpansion interface{}
 
 type MachineConfigTemplateExpansion interface{}
+
+type MachineValidationProfileExpansion interface{}
 
 type NetworkEnvironmentExpansion interface{}
 
@@ -43,6 +43,14 @@ type OSImageExpansion interface{}
 type ProjectExpansion interface{}
 
 type SSHKeyExpansion interface{}
+
+type SlurmClusterExpansion interface{}
+
+type SlurmNodeSetExpansion interface{}
+
+type SlurmPartitionExpansion interface{}
+
+type SlurmTemplateExpansion interface{}
 
 type SpaceInstanceExpansion interface{}
 

@@ -75,6 +75,16 @@ const TenantSharedWithAllLabel = "tenant.vcluster.com/all"
 // TenantSharedWithAllValue is the only value TenantSharedWithAllLabel shares on.
 const TenantSharedWithAllValue = "true"
 
+// TenantHiddenLabel marks an instance the platform runs inside a tenant's project for its own
+// purposes, such as the stack that delivers attached storage to a tenant cluster. The tenant
+// owns it, yet no tenant caller reads, watches or writes it: a scoped read answers NotFound, as
+// for an instance the tenant cannot see. Only a caller belonging to no tenant (an operator, the
+// platform's controllers) sees it or may set it, and only at TenantHiddenValue.
+const TenantHiddenLabel = "tenant.vcluster.com/hidden"
+
+// TenantHiddenValue is the only value TenantHiddenLabel may carry.
+const TenantHiddenValue = "true"
+
 // TenantConditionNICoOnboarded is set on a Tenant whose granted NodeTypes or
 // assigned NetworkEnvironments reference a NICo NodeProvider. It is True once
 // its NICo tenant org, the Tenant name, is materialized, and False with a reason
@@ -141,7 +151,7 @@ func (a *Tenant) SetAccess(access []Access) {
 // values themselves live in the management tenants/config subresource.
 //
 // The capability fields (ControlPlaneClusters, SSHKeys, OSImages, NodeTypes,
-// Templates, Connectors) each describe one class of platform resource, in up to three parts:
+// Templates, Connectors, Slurm) each describe one class of platform resource, in up to three parts:
 //
 //   - Enabled gates the capability as a whole. It is off unless it is switched on:
 //     false denies the capability regardless of the rest of the entry, and only true
@@ -174,8 +184,10 @@ func (a *Tenant) SetAccess(access []Access) {
 // A capability only exposes the parts that are meaningful for it, so no field is
 // silently ignored: Control Plane Clusters, templates and connectors cannot be authored
 // by a tenant and so carry no Custom, and SSH keys are never shared and so carry only
-// Custom. Templates is also the one capability that spans several kinds at once, which
-// is why it is addressed by label alone (see TenantTemplates). Only NodeTypes carries a
+// Custom. Slurm clusters are only ever the tenant's own, so Slurm carries Enabled alone,
+// and switching it on is what lets the tenant author them. Templates is also the one
+// capability that spans several kinds at once, which is why it is addressed by label
+// alone (see TenantTemplates). Only NodeTypes carries a
 // Quota today, because it is the only capability with a consumer: the NICo allocation
 // reconciler reserves provider capacity from it. Quotas for the other capabilities are
 // added when something enforces them.
@@ -250,6 +262,10 @@ type TenantSpec struct {
 	// register themselves with it afterwards.
 	// +optional
 	ExternalClusters *TenantExternalClusters `json:"externalClusters,omitempty"`
+
+	// Slurm governs whether this tenant may create and see Slurm clusters.
+	// +optional
+	Slurm *TenantSlurm `json:"slurm,omitempty"`
 }
 
 // TenantControlPlaneClusters governs the Control Plane Clusters a tenant may target.
@@ -509,6 +525,19 @@ type TenantExternalClusters struct {
 	// Enabled lets the tenant's users register new externally deployed clusters into its
 	// projects. While it is off, clusters already imported keep re-registering, and operators
 	// registering into the tenant's projects are never refused. Default: disabled.
+	// +optional
+	Enabled bool `json:"enabled,omitempty"`
+}
+
+// TenantSlurm governs the tenant's Slurm clusters.
+//
+// Slurm clusters, node sets and partitions live in a project and are only ever the tenant's
+// own: an operator cannot lend one into a tenant, so there is nothing for an Allow to narrow
+// and Enabled is the whole capability.
+type TenantSlurm struct {
+	// Enabled gates the capability. False denies the tenant every Slurm cluster, node set and
+	// partition, including ones it created before the capability was turned off, and the UI
+	// hides Slurm from the tenant's users; only true enables it. Default: disabled.
 	// +optional
 	Enabled bool `json:"enabled,omitempty"`
 }

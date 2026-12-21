@@ -36,8 +36,6 @@ type EventExpansion interface{}
 
 type FeatureExpansion interface{}
 
-type HostValidationProfileExpansion interface{}
-
 type IngressAuthTokenExpansion interface{}
 
 type LicenseExpansion interface{}
@@ -47,6 +45,8 @@ type LoftUpgradeExpansion interface{}
 type MachineExpansion interface{}
 
 type MachineConfigTemplateExpansion interface{}
+
+type MachineValidationProfileExpansion interface{}
 
 type NetworkEnvironmentExpansion interface{}
 
@@ -85,6 +85,14 @@ type SSHKeyExpansion interface{}
 type SelfExpansion interface{}
 
 type SelfSubjectAccessReviewExpansion interface{}
+
+type SlurmClusterExpansion interface{}
+
+type SlurmNodeSetExpansion interface{}
+
+type SlurmPartitionExpansion interface{}
+
+type SlurmTemplateExpansion interface{}
 
 type SpaceInstanceExpansion interface{}
 

@@ -59,6 +59,24 @@ type ConnectorWithName struct {
 	// +optional
 	DisplayName string `json:"displayName,omitempty"`
 
+	// Tenant binds the connector to the named tenant, so that it signs users in to that tenant
+	// rather than to the platform. A user signing in through it for the first time is created
+	// in the tenant, and an identity that matches an existing user outside the tenant is
+	// refused. Group names in the reserved loft: and system: namespaces are dropped from what
+	// the identity provider sends, and the teams created for its groups belong to the tenant.
+	// Requires the Multi-Tenancy feature.
+	//
+	// The users a connector creates stay in their tenant when this field changes or is removed,
+	// since a user's tenant cannot change after it is created. To sign them in elsewhere, delete
+	// them first.
+	//
+	// Read only from the platform configuration. A tenant's own authentication configuration
+	// shares this type and ignores the field.
+	//
+	// Alpha: the field may change in a later release.
+	// +optional
+	Tenant string `json:"tenant,omitempty"`
+
 	Connector `json:",inline"`
 }
 
@@ -385,7 +403,8 @@ type AuthenticationOIDC struct {
 	// +optional
 	GroupsPrefix string `json:"groupsPrefix,omitempty"`
 
-	// Type of the OIDC to show in the UI. Only for displaying purposes
+	// Type of the OIDC provider. Enables provider-specific behavior for supported
+	// providers, for example "cognito" for Amazon Cognito.
 	// +optional
 	Type string `json:"type,omitempty"`
 

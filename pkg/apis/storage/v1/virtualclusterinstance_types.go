@@ -29,6 +29,11 @@ const (
 	// refuses to sync into an existing namespace the instance does not manage.
 	InstanceReasonNamespaceExists = "NamespaceExists"
 
+	// InstanceReasonNetworkEnvironmentRequired is set on VirtualClusterSynced when a standalone
+	// control plane's node provider requires a network environment and its node claims would bind
+	// none, so the platform creates none.
+	InstanceReasonNetworkEnvironmentRequired = "NetworkEnvironmentRequired"
+
 	// InstanceObservabilityUnsupported is set when an instance requests observability that this
 	// platform deployment cannot serve, and is removed when there is nothing to report. Problems
 	// are reported as status False with a severity, so this condition is never True.
@@ -64,6 +69,15 @@ const (
 	// InstanceReasonObservabilityGatewayInternalOnly is set when the connector's write gateway is
 	// not reachable from the instance's cluster.
 	InstanceReasonObservabilityGatewayInternalOnly = "WriteGatewayInternalOnly"
+
+	// InstanceStorageAttached reports whether every entry of the storage-volumes annotation is
+	// attached to the tenant cluster. False names the storages that are missing, not provisioned or
+	// not Available, and the reason nothing could be attached; it also covers a change to the
+	// storage-volumes annotation the storage stack has not delivered yet and a tenant cluster that
+	// lacks the Secret its volumes mount with. Removed once the instance attaches no storage and
+	// nothing is left to remove: after a detach, False can stay on an instance with no
+	// storage-volumes annotation while the Secret's removal from the tenant cluster is pending.
+	InstanceStorageAttached agentstoragev1.ConditionType = "StorageAttached"
 
 	InstanceVirtualClusterAppsAndObjectsSynced     agentstoragev1.ConditionType = "VirtualClusterAppsAndObjectsSynced"
 	InstanceVirtualClusterDBConnectorSynced        agentstoragev1.ConditionType = "DBConnectorSynced"

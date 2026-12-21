@@ -157,24 +157,86 @@ type StorageConnectorProvider string
 const (
 	// StorageConnectorProviderWeka is a WEKA cluster reached through its REST API v2 (Tenancy 2.0).
 	StorageConnectorProviderWeka StorageConnectorProvider = "weka"
+	// StorageConnectorProviderVast is a VAST cluster reached through its VMS REST API.
+	StorageConnectorProviderVast StorageConnectorProvider = "vast"
 )
 
 // ConnectorStorageSpec configures the storage system StorageProfiles provision storage volume on.
 // A StorageProfile names the connector through spec.connectorRef and the storage volume controller
 // logs in with these credentials to create vendor tenants, identities and volumes.
 //
-// One field is a credential under the Connector type's view rule: weka.password is served to a
-// caller who could update this connector and empty for every other caller, and on update an empty
-// value keeps the stored one, so a redacted read written back never clears the password.
+// One field per block is a credential under the Connector type's view rule: weka.password and
+// vast.password are served to a caller who could update this connector and empty for every other
+// caller, and on update an empty value keeps the stored one, so a redacted read written back never
+// clears the password.
 type ConnectorStorageSpec struct {
-	// Provider selects the storage system and which block below applies. Required; only weka is
-	// supported. Data key "provider".
+	// Provider selects the storage system and which block below applies. Required; weka or vast.
+	// Data key "provider".
 	// +required
 	Provider StorageConnectorProvider `json:"provider"`
 
 	// Weka carries the settings of a WEKA cluster. Required when provider is weka.
 	// +optional
 	Weka *ConnectorStorageWekaSpec `json:"weka,omitempty"`
+
+	// Vast carries the settings of a VAST cluster. Required when provider is vast.
+	// +optional
+	Vast *ConnectorStorageVastSpec `json:"vast,omitempty"`
+}
+
+// ConnectorStorageVastSpec is the vast block of a storage connector. Every field maps to one Data
+// key of the backing Secret (given in each field comment); the keys shared with the weka block
+// hold the same thing.
+type ConnectorStorageVastSpec struct {
+	// Endpoint is the VMS management URL, https://host. Data key "endpoints". Required.
+	// +required
+	Endpoint string `json:"endpoint"`
+
+	// Username is the super admin manager the platform logs in with. Data key "username".
+	// Required.
+	// +required
+	Username string `json:"username"`
+
+	// Password is its password. Data key "password". Required on create. A credential (see the type
+	// comment): an empty value on update keeps the stored one.
+	// +optional
+	Password string `json:"password,omitempty"`
+
+	// InsecureSkipTLSVerify accepts a management certificate the platform cannot verify, as a lab
+	// with a self-signed certificate needs. Data key "insecureSkipTLSVerify", always stamped as
+	// "true" or "false".
+	// +optional
+	InsecureSkipTLSVerify bool `json:"insecureSkipTLSVerify,omitempty"`
+
+	// CAData is the PEM bundle that verifies the management endpoint. Data key "caData".
+	// +optional
+	CAData string `json:"caData,omitempty"`
+
+	// TenantPrefix is prepended to platform tenant names on the VAST side, so several platforms
+	// can share one cluster. It cannot be changed in place while any storage account uses the
+	// connector, and the connector cannot be deleted while storage refers to it, so it is not
+	// recreated with another one either. Data key "tenantPrefix".
+	// +optional
+	TenantPrefix string `json:"tenantPrefix,omitempty"`
+
+	// VIPRange is the IPv4 range the platform allocates tenant-bound VIP pools from, written as
+	// first-last, for example 11.0.0.200-11.0.0.239. Several platforms sharing one cluster need
+	// disjoint ranges. Data key "vipRange". Required.
+	// +required
+	VIPRange string `json:"vipRange"`
+
+	// VIPSubnetCIDR is the prefix length of the subnet the VIPs live in, for example 24. Data key
+	// "vipSubnetCIDR". Required.
+	// +required
+	VIPSubnetCIDR int32 `json:"vipSubnetCIDR"`
+
+	// VIPsPerPool is how many addresses each tenant's VIP pool gets. Unset, a new pool gets four per
+	// active CNode the cluster reports when the platform connects, and at least two, as VAST
+	// advises. A change applies to pools created after it; existing pools keep their addresses.
+	// The range must hold one pool per expected tenant: a tenant whose pool no longer fits is
+	// refused. Data key "vipsPerPool".
+	// +optional
+	VIPsPerPool int32 `json:"vipsPerPool,omitempty"`
 }
 
 // ConnectorStorageWekaSpec is the weka block of a storage connector. Every field maps to one Data
@@ -206,9 +268,87 @@ type ConnectorStorageWekaSpec struct {
 	CAData string `json:"caData,omitempty"`
 
 	// TenantPrefix is prepended to platform tenant names on the WEKA side, so several platforms
-	// can share one cluster. Data key "tenantPrefix".
+	// can share one cluster. It cannot be changed in place while any storage account uses the
+	// connector, and the connector cannot be deleted while storage refers to it, so it is not
+	// recreated with another one either. Data key "tenantPrefix".
 	// +optional
 	TenantPrefix string `json:"tenantPrefix,omitempty"`
+
+	// Client configures the WEKA client the platform runs, through the WEKA operator, on the storage
+	// nodes of the tenant clusters that attach storage from this connector. Every field is optional
+	// and falls back to the platform's pinned default.
+	// +optional
+	Client *ConnectorStorageWekaClientSpec `json:"client,omitempty"`
+}
+
+// ConnectorStorageWekaClientSpec is the operator's say over the WEKA client of one storage system.
+// It lives on the connector because a tenant cluster runs one client per storage system, and the
+// client release follows the storage system's release. A change recreates the client on every
+// tenant cluster that attaches storage from the connector.
+type ConnectorStorageWekaClientSpec struct {
+	// OperatorChartRepo replaces the WEKA operator chart repository, oci://quay.io/weka.io/helm,
+	// for a mirror. Data key "clientOperatorChartRepo".
+	// +optional
+	OperatorChartRepo string `json:"operatorChartRepo,omitempty"`
+
+	// OperatorChartVersion replaces the WEKA operator chart version the platform pins. Data key
+	// "clientOperatorChartVersion".
+	// +optional
+	OperatorChartVersion string `json:"operatorChartVersion,omitempty"`
+
+	// Image is the client image as a full reference, quay.io/weka.io/weka-in-container:<version>.
+	// It must match the storage system's WEKA version. Data key "clientImage".
+	// +optional
+	Image string `json:"image,omitempty"`
+
+	// NodeSelector picks the nodes that run the client, weka.io/supports-clients=true by default.
+	// Data key "clientNodeSelector", stored as key=value pairs, comma separated.
+	// +optional
+	NodeSelector map[string]string `json:"nodeSelector,omitempty"`
+
+	// Cores is the number of client cores per node, 1 by default. Data key "clientCores".
+	// +optional
+	Cores int32 `json:"cores,omitempty"`
+
+	// CPUPolicy is the operator's cpuPolicy for the client: auto, shared, dedicated, dedicated_ht
+	// or manual. Empty leaves the operator's default. Data key "clientCpuPolicy".
+	// +optional
+	CPUPolicy string `json:"cpuPolicy,omitempty"`
+
+	// DataInterface is the network device of the data NIC the client takes over for DPDK, such as
+	// ens5. Data key "clientDataInterface".
+	// +optional
+	DataInterface string `json:"dataInterface,omitempty"`
+
+	// DataSubnet selects the data NIC by the subnet it holds an address in, CIDR notation, instead
+	// of DataInterface. Data key "clientDataSubnet".
+	// +optional
+	DataSubnet string `json:"dataSubnet,omitempty"`
+
+	// UDPMode runs the client over UDP on the node's primary NIC. It is the fallback without a
+	// data NIC, and the mode used when neither DataInterface nor DataSubnet is set. Data key
+	// "clientUdpMode".
+	// +optional
+	UDPMode bool `json:"udpMode,omitempty"`
+
+	// DriversDistService is where the client downloads its kernel drivers, https://drivers.weka.io
+	// by default. Data key "clientDriversDistService".
+	// +optional
+	DriversDistService string `json:"driversDistService,omitempty"`
+
+	// DriversBuildID is the kernel build id the drivers are published under for the nodes' OS,
+	// such as ubuntu26.04 or rocky9. Empty lets the drivers loader decide, which only works where
+	// it detects one. Data key "clientDriversBuildId".
+	// +optional
+	DriversBuildID string `json:"driversBuildId,omitempty"`
+
+	// Overrides is YAML merged into the WekaClient spec the platform renders, for settings the
+	// connector does not model, such as network.gateway, network.netmask or
+	// network.managementIpsSelectors on hosts that need them. The platform owns wekaSecretRef,
+	// imagePullSecret and csiConfig.csiGroup and overwrites those keys. Data key
+	// "clientOverrides".
+	// +optional
+	Overrides string `json:"overrides,omitempty"`
 }
 
 // SharedDatabaseDialect is the database server dialect of a shared-database
@@ -330,6 +470,14 @@ type ConnectorArgoCDSpec struct {
 // ConnectorArgoCDSelfHostedSpec configures a self-hosted Argo CD instance.
 type ConnectorArgoCDSelfHostedSpec struct {
 	ConnectorArgoCDServer `json:",inline"`
+
+	// VirtualClusterNamingMode selects generated (the default) or legacy cluster
+	// names. Legacy uses loft-{project}-vcluster-{name} without truncation or a
+	// Platform hash. Names must be unique across Platforms sharing Argo CD.
+	// Changing the mode renames existing registrations on their next sync.
+	// Control plane cluster names are unaffected. Data key "virtualClusterNamingMode".
+	// +optional
+	VirtualClusterNamingMode string `json:"virtualClusterNamingMode,omitempty"`
 }
 
 // ConnectorArgoCDAkuitySpec configures an Akuity-managed Argo CD instance. The Argo CD

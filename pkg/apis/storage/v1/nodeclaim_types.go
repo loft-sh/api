@@ -20,10 +20,8 @@ const (
 	// NodeClaimConditionTypePreferredDeletion indicates the NodeClaim is a preferred candidate for deletion.
 	NodeClaimConditionTypePreferredDeletion = "PreferredDeletion"
 	NodeClaimReasonMachineLeftNodeType      = "MachineLeftNodeType"
-	// NodeClaimConditionTypeStorageMounted reports whether a joined worker mounted the storage
-	// volumes its StorageVolumeMountsProperty names. It is not part of the claim's readiness: a
-	// machine whose mount failed still joins.
-	NodeClaimConditionTypeStorageMounted = "StorageMounted"
+	// NodeClaimConditionTypeNVLinkPartitionJoined reports whether every GPU of the claim joined its NVLink partition.
+	NodeClaimConditionTypeNVLinkPartitionJoined = "NVLinkPartitionJoined"
 )
 
 var (
@@ -197,6 +195,17 @@ type NodeClaimStatus struct {
 	// Power describes the observed power state of the machine.
 	// +optional
 	Power *NodeClaimPower `json:"power,omitempty"`
+
+	// NVLink describes the NVLink state of the machine backing the claim.
+	// +optional
+	NVLink *NodeClaimNVLinkStatus `json:"nvLink,omitempty"`
+}
+
+// NodeClaimNVLinkStatus is the observed NVLink state of a claimed machine.
+type NodeClaimNVLinkStatus struct {
+	// DomainUUID is the NVLink domain UUID the provider reports for the machine's GPUs.
+	// +optional
+	DomainUUID string `json:"domainUUID,omitempty"`
 }
 
 // NodeClaimPowerState is the power state of a machine.
@@ -211,17 +220,17 @@ const (
 // controller removes the annotation once the reboot has been initiated.
 const NodeClaimRebootAnnotation = "machines.vcluster.com/reboot"
 
-// NodeClaimHostValidationTierLabel marks the NodeClaim that joins the machine it
+// NodeClaimValidationTierLabel marks the NodeClaim that joins the machine it
 // pins (spec.machineRef) to the validation tenant cluster of its provider, and
 // names the tier, such as ValidationTierPreIngestion. Only the platform sets it,
 // as it is what lets a claim pin a machine that has not passed validation.
-const NodeClaimHostValidationTierLabel = "machines.vcluster.com/host-validation-tier"
+const NodeClaimValidationTierLabel = "machines.vcluster.com/validation-tier"
 
-// NodeClaimHostValidationTaintKey taints, with NoSchedule, the node a validation
+// NodeClaimValidationTaintKey taints, with NoSchedule, the node a validation
 // NodeClaim joins: the platform takes that node away whenever a tenant takes
 // its machine, so only the tests and what the customer deployment of the
 // validation cluster tolerates may run there.
-const NodeClaimHostValidationTaintKey = "machines.vcluster.com/host-validation"
+const NodeClaimValidationTaintKey = "machines.vcluster.com/validation"
 
 // ClaimMachineIDAnnotation, on a NodeClaim, records the provider-side id of the
 // machine backing the claim. Machine mirrors are named "<provider>.<machine id>",
@@ -233,6 +242,17 @@ const NodeClaimHostValidationTaintKey = "machines.vcluster.com/host-validation"
 // per-provider keys written before this one are read as a fallback through
 // provider.Descriptor.LegacyClaimMachineIDAnnotation.
 const ClaimMachineIDAnnotation = "machines.vcluster.com/machine-id"
+
+// NodeClaimPlacementGroupLabel, on a NodeClaim, makes it a member of a placement
+// group: the claims in one namespace with the same value are placed all or
+// nothing. NodeClaimPlacementGroupSizeAnnotation says how many claims the group
+// holds. Providers that do not support placement groups place each claim alone.
+const NodeClaimPlacementGroupLabel = "machines.vcluster.com/placement-group"
+
+// NodeClaimPlacementGroupSizeAnnotation, on a member of a placement group, is the
+// number of claims in the group. No member is placed until that many exist and
+// all of them fit.
+const NodeClaimPlacementGroupSizeAnnotation = "machines.vcluster.com/placement-group-size"
 
 type NodeClaimPower struct {
 	// State is the power state.

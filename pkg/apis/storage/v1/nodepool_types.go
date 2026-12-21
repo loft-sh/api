@@ -57,6 +57,9 @@ const (
 	// NodePoolReasonNetworkEnvironmentNotFound marks a pool whose network environment does not
 	// exist or is not available to the project's tenant.
 	NodePoolReasonNetworkEnvironmentNotFound = "NetworkEnvironmentNotFound"
+	// NodePoolReasonNetworkEnvironmentRequired marks a pool that binds no network environment
+	// while its node provider requires one.
+	NodePoolReasonNetworkEnvironmentRequired = "NetworkEnvironmentRequired"
 	// NodePoolReasonNetworkEnvironmentNotAvailable marks a pool whose network environment is
 	// still being provisioned, has failed or is being deleted.
 	NodePoolReasonNetworkEnvironmentNotAvailable = "NetworkEnvironmentNotAvailable"

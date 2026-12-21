@@ -9,11 +9,12 @@ import (
 	licenseapi "github.com/loft-sh/admin-apis/pkg/licenseapi"
 	v1 "github.com/loft-sh/agentapi/v5/pkg/apis/loft/cluster/v1"
 	storagev1 "github.com/loft-sh/agentapi/v5/pkg/apis/loft/storage/v1"
+	v1alpha1 "github.com/loft-sh/agentapi/v5/pkg/apis/nico/v1alpha1"
 	auditv1 "github.com/loft-sh/api/v5/pkg/apis/audit/v1"
 	managementv1 "github.com/loft-sh/api/v5/pkg/apis/management/v1"
 	apisstoragev1 "github.com/loft-sh/api/v5/pkg/apis/storage/v1"
 	uiv1 "github.com/loft-sh/api/v5/pkg/apis/ui/v1"
-	v1alpha1 "github.com/loft-sh/external-types/argoproj/argo-cd/v2/pkg/apis/application/v1alpha1"
+	applicationv1alpha1 "github.com/loft-sh/external-types/argoproj/argo-cd/v2/pkg/apis/application/v1alpha1"
 	admissionregistrationv1 "k8s.io/api/admissionregistration/v1"
 	v1beta1 "k8s.io/api/admissionregistration/v1beta1"
 	appsv1 "k8s.io/api/apps/v1"
@@ -138,6 +139,12 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		storagev1.ClusterQuotaStatus{}.OpenAPIModelName():                                    schema_apis_loft_storage_v1_ClusterQuotaStatus(ref),
 		storagev1.ClusterQuotaStatusByNamespace{}.OpenAPIModelName():                         schema_apis_loft_storage_v1_ClusterQuotaStatusByNamespace(ref),
 		storagev1.Condition{}.OpenAPIModelName():                                             schema_apis_loft_storage_v1_Condition(ref),
+		v1alpha1.NICoExpectedMachine{}.OpenAPIModelName():                                    schema_pkg_apis_nico_v1alpha1_NICoExpectedMachine(ref),
+		v1alpha1.NICoExpectedMachineBMC{}.OpenAPIModelName():                                 schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineBMC(ref),
+		v1alpha1.NICoExpectedMachineInterface{}.OpenAPIModelName():                           schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineInterface(ref),
+		v1alpha1.NICoExpectedMachineList{}.OpenAPIModelName():                                schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineList(ref),
+		v1alpha1.NICoExpectedMachineSpec{}.OpenAPIModelName():                                schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineSpec(ref),
+		v1alpha1.NICoExpectedMachineStatus{}.OpenAPIModelName():                              schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineStatus(ref),
 		auditv1.Event{}.OpenAPIModelName():                                                   schema_pkg_apis_audit_v1_Event(ref),
 		auditv1.EventList{}.OpenAPIModelName():                                               schema_pkg_apis_audit_v1_EventList(ref),
 		auditv1.ObjectReference{}.OpenAPIModelName():                                         schema_pkg_apis_audit_v1_ObjectReference(ref),
@@ -233,7 +240,10 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.ConnectorSpec{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_ConnectorSpec(ref),
 		managementv1.ConnectorStatus{}.OpenAPIModelName():                                    schema_pkg_apis_management_v1_ConnectorStatus(ref),
 		managementv1.ConnectorStorageSpec{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_ConnectorStorageSpec(ref),
+		managementv1.ConnectorStorageVastSpec{}.OpenAPIModelName():                           schema_pkg_apis_management_v1_ConnectorStorageVastSpec(ref),
+		managementv1.ConnectorStorageWekaClientSpec{}.OpenAPIModelName():                     schema_pkg_apis_management_v1_ConnectorStorageWekaClientSpec(ref),
 		managementv1.ConnectorStorageWekaSpec{}.OpenAPIModelName():                           schema_pkg_apis_management_v1_ConnectorStorageWekaSpec(ref),
+		managementv1.ConsoleOptions{}.OpenAPIModelName():                                     schema_pkg_apis_management_v1_ConsoleOptions(ref),
 		managementv1.ConvertVirtualClusterConfig{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_ConvertVirtualClusterConfig(ref),
 		managementv1.ConvertVirtualClusterConfigList{}.OpenAPIModelName():                    schema_pkg_apis_management_v1_ConvertVirtualClusterConfigList(ref),
 		managementv1.ConvertVirtualClusterConfigSpec{}.OpenAPIModelName():                    schema_pkg_apis_management_v1_ConvertVirtualClusterConfigSpec(ref),
@@ -257,10 +267,6 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.FeatureStatus{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_FeatureStatus(ref),
 		managementv1.GPUTypeUsage{}.OpenAPIModelName():                                       schema_pkg_apis_management_v1_GPUTypeUsage(ref),
 		managementv1.GroupResources{}.OpenAPIModelName():                                     schema_pkg_apis_management_v1_GroupResources(ref),
-		managementv1.HostValidationProfile{}.OpenAPIModelName():                              schema_pkg_apis_management_v1_HostValidationProfile(ref),
-		managementv1.HostValidationProfileList{}.OpenAPIModelName():                          schema_pkg_apis_management_v1_HostValidationProfileList(ref),
-		managementv1.HostValidationProfileSpec{}.OpenAPIModelName():                          schema_pkg_apis_management_v1_HostValidationProfileSpec(ref),
-		managementv1.HostValidationProfileStatus{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_HostValidationProfileStatus(ref),
 		managementv1.ImageBuilder{}.OpenAPIModelName():                                       schema_pkg_apis_management_v1_ImageBuilder(ref),
 		managementv1.IngressAuthToken{}.OpenAPIModelName():                                   schema_pkg_apis_management_v1_IngressAuthToken(ref),
 		managementv1.IngressAuthTokenList{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_IngressAuthTokenList(ref),
@@ -287,9 +293,25 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.MachineConfigTemplateList{}.OpenAPIModelName():                          schema_pkg_apis_management_v1_MachineConfigTemplateList(ref),
 		managementv1.MachineConfigTemplateSpec{}.OpenAPIModelName():                          schema_pkg_apis_management_v1_MachineConfigTemplateSpec(ref),
 		managementv1.MachineConfigTemplateStatus{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_MachineConfigTemplateStatus(ref),
+		managementv1.MachineConsole{}.OpenAPIModelName():                                     schema_pkg_apis_management_v1_MachineConsole(ref),
+		managementv1.MachineConsoleList{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_MachineConsoleList(ref),
+		managementv1.MachineHealth{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_MachineHealth(ref),
+		managementv1.MachineHealthEvent{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_MachineHealthEvent(ref),
+		managementv1.MachineHealthList{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_MachineHealthList(ref),
+		managementv1.MachineHealthStatus{}.OpenAPIModelName():                                schema_pkg_apis_management_v1_MachineHealthStatus(ref),
 		managementv1.MachineList{}.OpenAPIModelName():                                        schema_pkg_apis_management_v1_MachineList(ref),
+		managementv1.MachineNetworkMetrics{}.OpenAPIModelName():                              schema_pkg_apis_management_v1_MachineNetworkMetrics(ref),
+		managementv1.MachineNetworkMetricsList{}.OpenAPIModelName():                          schema_pkg_apis_management_v1_MachineNetworkMetricsList(ref),
+		managementv1.MachineNetworkMetricsOptions{}.OpenAPIModelName():                       schema_pkg_apis_management_v1_MachineNetworkMetricsOptions(ref),
+		managementv1.MachineNetworkMetricsStatus{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_MachineNetworkMetricsStatus(ref),
+		managementv1.MachineNetworkSample{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_MachineNetworkSample(ref),
+		managementv1.MachineNetworkSeries{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_MachineNetworkSeries(ref),
 		managementv1.MachineSpec{}.OpenAPIModelName():                                        schema_pkg_apis_management_v1_MachineSpec(ref),
 		managementv1.MachineStatus{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_MachineStatus(ref),
+		managementv1.MachineValidationProfile{}.OpenAPIModelName():                           schema_pkg_apis_management_v1_MachineValidationProfile(ref),
+		managementv1.MachineValidationProfileList{}.OpenAPIModelName():                       schema_pkg_apis_management_v1_MachineValidationProfileList(ref),
+		managementv1.MachineValidationProfileSpec{}.OpenAPIModelName():                       schema_pkg_apis_management_v1_MachineValidationProfileSpec(ref),
+		managementv1.MachineValidationProfileStatus{}.OpenAPIModelName():                     schema_pkg_apis_management_v1_MachineValidationProfileStatus(ref),
 		managementv1.MaintenanceWindow{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_MaintenanceWindow(ref),
 		managementv1.ManagementRole{}.OpenAPIModelName():                                     schema_pkg_apis_management_v1_ManagementRole(ref),
 		managementv1.NamespacedNameArgs{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_NamespacedNameArgs(ref),
@@ -306,6 +328,8 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.NetworkPeerSpec{}.OpenAPIModelName():                                    schema_pkg_apis_management_v1_NetworkPeerSpec(ref),
 		managementv1.NetworkPeerStatus{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_NetworkPeerStatus(ref),
 		managementv1.NodeClaim{}.OpenAPIModelName():                                          schema_pkg_apis_management_v1_NodeClaim(ref),
+		managementv1.NodeClaimConsole{}.OpenAPIModelName():                                   schema_pkg_apis_management_v1_NodeClaimConsole(ref),
+		managementv1.NodeClaimConsoleList{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_NodeClaimConsoleList(ref),
 		managementv1.NodeClaimData{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_NodeClaimData(ref),
 		managementv1.NodeClaimList{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_NodeClaimList(ref),
 		managementv1.NodeClaimSpec{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_NodeClaimSpec(ref),
@@ -412,6 +436,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.SSHKeySpec{}.OpenAPIModelName():                                         schema_pkg_apis_management_v1_SSHKeySpec(ref),
 		managementv1.SSHKeyStatus{}.OpenAPIModelName():                                       schema_pkg_apis_management_v1_SSHKeyStatus(ref),
 		managementv1.Self{}.OpenAPIModelName():                                               schema_pkg_apis_management_v1_Self(ref),
+		managementv1.SelfLinuxUser{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_SelfLinuxUser(ref),
 		managementv1.SelfList{}.OpenAPIModelName():                                           schema_pkg_apis_management_v1_SelfList(ref),
 		managementv1.SelfSpec{}.OpenAPIModelName():                                           schema_pkg_apis_management_v1_SelfSpec(ref),
 		managementv1.SelfStatus{}.OpenAPIModelName():                                         schema_pkg_apis_management_v1_SelfStatus(ref),
@@ -419,6 +444,26 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.SelfSubjectAccessReviewList{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_SelfSubjectAccessReviewList(ref),
 		managementv1.SelfSubjectAccessReviewSpec{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_SelfSubjectAccessReviewSpec(ref),
 		managementv1.SelfSubjectAccessReviewStatus{}.OpenAPIModelName():                      schema_pkg_apis_management_v1_SelfSubjectAccessReviewStatus(ref),
+		managementv1.SlurmCluster{}.OpenAPIModelName():                                       schema_pkg_apis_management_v1_SlurmCluster(ref),
+		managementv1.SlurmClusterList{}.OpenAPIModelName():                                   schema_pkg_apis_management_v1_SlurmClusterList(ref),
+		managementv1.SlurmClusterMemberTeam{}.OpenAPIModelName():                             schema_pkg_apis_management_v1_SlurmClusterMemberTeam(ref),
+		managementv1.SlurmClusterMemberUser{}.OpenAPIModelName():                             schema_pkg_apis_management_v1_SlurmClusterMemberUser(ref),
+		managementv1.SlurmClusterMembers{}.OpenAPIModelName():                                schema_pkg_apis_management_v1_SlurmClusterMembers(ref),
+		managementv1.SlurmClusterMembersList{}.OpenAPIModelName():                            schema_pkg_apis_management_v1_SlurmClusterMembersList(ref),
+		managementv1.SlurmClusterSpec{}.OpenAPIModelName():                                   schema_pkg_apis_management_v1_SlurmClusterSpec(ref),
+		managementv1.SlurmClusterStatus{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_SlurmClusterStatus(ref),
+		managementv1.SlurmNodeSet{}.OpenAPIModelName():                                       schema_pkg_apis_management_v1_SlurmNodeSet(ref),
+		managementv1.SlurmNodeSetList{}.OpenAPIModelName():                                   schema_pkg_apis_management_v1_SlurmNodeSetList(ref),
+		managementv1.SlurmNodeSetSpec{}.OpenAPIModelName():                                   schema_pkg_apis_management_v1_SlurmNodeSetSpec(ref),
+		managementv1.SlurmNodeSetStatus{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_SlurmNodeSetStatus(ref),
+		managementv1.SlurmPartition{}.OpenAPIModelName():                                     schema_pkg_apis_management_v1_SlurmPartition(ref),
+		managementv1.SlurmPartitionList{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_SlurmPartitionList(ref),
+		managementv1.SlurmPartitionSpec{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_SlurmPartitionSpec(ref),
+		managementv1.SlurmPartitionStatus{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_SlurmPartitionStatus(ref),
+		managementv1.SlurmTemplate{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_SlurmTemplate(ref),
+		managementv1.SlurmTemplateList{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_SlurmTemplateList(ref),
+		managementv1.SlurmTemplateSpec{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_SlurmTemplateSpec(ref),
+		managementv1.SlurmTemplateStatus{}.OpenAPIModelName():                                schema_pkg_apis_management_v1_SlurmTemplateStatus(ref),
 		managementv1.SnapshotRequest{}.OpenAPIModelName():                                    schema_pkg_apis_management_v1_SnapshotRequest(ref),
 		managementv1.SnapshotRequestError{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_SnapshotRequestError(ref),
 		managementv1.SnapshotRequestMetadata{}.OpenAPIModelName():                            schema_pkg_apis_management_v1_SnapshotRequestMetadata(ref),
@@ -439,25 +484,10 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.StackInstanceOutputsList{}.OpenAPIModelName():                           schema_pkg_apis_management_v1_StackInstanceOutputsList(ref),
 		managementv1.StackInstanceSpec{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_StackInstanceSpec(ref),
 		managementv1.StackInstanceStatus{}.OpenAPIModelName():                                schema_pkg_apis_management_v1_StackInstanceStatus(ref),
-		managementv1.StackInstanceView{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_StackInstanceView(ref),
-		managementv1.StackInstanceViewList{}.OpenAPIModelName():                              schema_pkg_apis_management_v1_StackInstanceViewList(ref),
-		managementv1.StackInstanceViewSpec{}.OpenAPIModelName():                              schema_pkg_apis_management_v1_StackInstanceViewSpec(ref),
-		managementv1.StackInstanceViewStatus{}.OpenAPIModelName():                            schema_pkg_apis_management_v1_StackInstanceViewStatus(ref),
 		managementv1.StackTemplate{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_StackTemplate(ref),
 		managementv1.StackTemplateList{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_StackTemplateList(ref),
 		managementv1.StackTemplateSpec{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_StackTemplateSpec(ref),
 		managementv1.StackTemplateStatus{}.OpenAPIModelName():                                schema_pkg_apis_management_v1_StackTemplateStatus(ref),
-		managementv1.StackViewAction{}.OpenAPIModelName():                                    schema_pkg_apis_management_v1_StackViewAction(ref),
-		managementv1.StackViewApp{}.OpenAPIModelName():                                       schema_pkg_apis_management_v1_StackViewApp(ref),
-		managementv1.StackViewCard{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_StackViewCard(ref),
-		managementv1.StackViewCondition{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_StackViewCondition(ref),
-		managementv1.StackViewEvent{}.OpenAPIModelName():                                     schema_pkg_apis_management_v1_StackViewEvent(ref),
-		managementv1.StackViewForm{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_StackViewForm(ref),
-		managementv1.StackViewItem{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_StackViewItem(ref),
-		managementv1.StackViewLogs{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_StackViewLogs(ref),
-		managementv1.StackViewParameter{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_StackViewParameter(ref),
-		managementv1.StackViewResource{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_StackViewResource(ref),
-		managementv1.StackViewRow{}.OpenAPIModelName():                                       schema_pkg_apis_management_v1_StackViewRow(ref),
 		managementv1.StandaloneEtcdPeer{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_StandaloneEtcdPeer(ref),
 		managementv1.StandaloneEtcdPeerCoordinator{}.OpenAPIModelName():                      schema_pkg_apis_management_v1_StandaloneEtcdPeerCoordinator(ref),
 		managementv1.StandalonePKI{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_StandalonePKI(ref),
@@ -612,6 +642,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.AccessKeyVirtualCluster{}.OpenAPIModelName():                           schema_pkg_apis_storage_v1_AccessKeyVirtualCluster(ref),
 		apisstoragev1.AllowedCluster{}.OpenAPIModelName():                                    schema_pkg_apis_storage_v1_AllowedCluster(ref),
 		apisstoragev1.AllowedClusterAccountTemplate{}.OpenAPIModelName():                     schema_pkg_apis_storage_v1_AllowedClusterAccountTemplate(ref),
+		apisstoragev1.AllowedMachine{}.OpenAPIModelName():                                    schema_pkg_apis_storage_v1_AllowedMachine(ref),
 		apisstoragev1.AllowedNetworkEnvironment{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_AllowedNetworkEnvironment(ref),
 		apisstoragev1.AllowedNodeProfile{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_AllowedNodeProfile(ref),
 		apisstoragev1.AllowedNodeType{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_AllowedNodeType(ref),
@@ -692,13 +723,6 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.HelmChartRepository{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_HelmChartRepository(ref),
 		apisstoragev1.HelmConfiguration{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_HelmConfiguration(ref),
 		apisstoragev1.HelmReleaseConfig{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_HelmReleaseConfig(ref),
-		apisstoragev1.HostValidationGroup{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_HostValidationGroup(ref),
-		apisstoragev1.HostValidationProfile{}.OpenAPIModelName():                             schema_pkg_apis_storage_v1_HostValidationProfile(ref),
-		apisstoragev1.HostValidationProfileList{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_HostValidationProfileList(ref),
-		apisstoragev1.HostValidationProfileSpec{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_HostValidationProfileSpec(ref),
-		apisstoragev1.HostValidationProfileStatus{}.OpenAPIModelName():                       schema_pkg_apis_storage_v1_HostValidationProfileStatus(ref),
-		apisstoragev1.HostValidationRedfish{}.OpenAPIModelName():                             schema_pkg_apis_storage_v1_HostValidationRedfish(ref),
-		apisstoragev1.HostValidationSetting{}.OpenAPIModelName():                             schema_pkg_apis_storage_v1_HostValidationSetting(ref),
 		apisstoragev1.InstanceAccess{}.OpenAPIModelName():                                    schema_pkg_apis_storage_v1_InstanceAccess(ref),
 		apisstoragev1.InstanceAccessRule{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_InstanceAccessRule(ref),
 		apisstoragev1.InstanceDeployedAppStatus{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_InstanceDeployedAppStatus(ref),
@@ -715,23 +739,37 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.MachineConfigTemplateList{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_MachineConfigTemplateList(ref),
 		apisstoragev1.MachineConfigTemplateSpec{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_MachineConfigTemplateSpec(ref),
 		apisstoragev1.MachineConfigTemplateStatus{}.OpenAPIModelName():                       schema_pkg_apis_storage_v1_MachineConfigTemplateStatus(ref),
+		apisstoragev1.MachineConsoleStatus{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_MachineConsoleStatus(ref),
 		apisstoragev1.MachineHardware{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_MachineHardware(ref),
-		apisstoragev1.MachineHostValidationGroupResult{}.OpenAPIModelName():                  schema_pkg_apis_storage_v1_MachineHostValidationGroupResult(ref),
-		apisstoragev1.MachineHostValidationProfileResult{}.OpenAPIModelName():                schema_pkg_apis_storage_v1_MachineHostValidationProfileResult(ref),
-		apisstoragev1.MachineHostValidationSettingResult{}.OpenAPIModelName():                schema_pkg_apis_storage_v1_MachineHostValidationSettingResult(ref),
-		apisstoragev1.MachineHostValidationStatus{}.OpenAPIModelName():                       schema_pkg_apis_storage_v1_MachineHostValidationStatus(ref),
+		apisstoragev1.MachineInBandValidationCategoryResult{}.OpenAPIModelName():             schema_pkg_apis_storage_v1_MachineInBandValidationCategoryResult(ref),
+		apisstoragev1.MachineInBandValidationProfileResult{}.OpenAPIModelName():              schema_pkg_apis_storage_v1_MachineInBandValidationProfileResult(ref),
 		apisstoragev1.MachineInBandValidationStatus{}.OpenAPIModelName():                     schema_pkg_apis_storage_v1_MachineInBandValidationStatus(ref),
 		apisstoragev1.MachineList{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_MachineList(ref),
 		apisstoragev1.MachineNetwork{}.OpenAPIModelName():                                    schema_pkg_apis_storage_v1_MachineNetwork(ref),
 		apisstoragev1.MachineNetworkInterface{}.OpenAPIModelName():                           schema_pkg_apis_storage_v1_MachineNetworkInterface(ref),
 		apisstoragev1.MachineNodeTypeSpec{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_MachineNodeTypeSpec(ref),
 		apisstoragev1.MachineOutOfBandValidationStatus{}.OpenAPIModelName():                  schema_pkg_apis_storage_v1_MachineOutOfBandValidationStatus(ref),
+		apisstoragev1.MachineSelection{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_MachineSelection(ref),
 		apisstoragev1.MachineSpec{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_MachineSpec(ref),
 		apisstoragev1.MachineStatus{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_MachineStatus(ref),
 		apisstoragev1.MachineSystem{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_MachineSystem(ref),
 		apisstoragev1.MachineValidationArtifact{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_MachineValidationArtifact(ref),
 		apisstoragev1.MachineValidationCertification{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_MachineValidationCertification(ref),
+		apisstoragev1.MachineValidationConfigMapRef{}.OpenAPIModelName():                     schema_pkg_apis_storage_v1_MachineValidationConfigMapRef(ref),
+		apisstoragev1.MachineValidationGroup{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_MachineValidationGroup(ref),
+		apisstoragev1.MachineValidationGroupResult{}.OpenAPIModelName():                      schema_pkg_apis_storage_v1_MachineValidationGroupResult(ref),
+		apisstoragev1.MachineValidationInBand{}.OpenAPIModelName():                           schema_pkg_apis_storage_v1_MachineValidationInBand(ref),
+		apisstoragev1.MachineValidationInBandCertification{}.OpenAPIModelName():              schema_pkg_apis_storage_v1_MachineValidationInBandCertification(ref),
+		apisstoragev1.MachineValidationProfile{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_MachineValidationProfile(ref),
+		apisstoragev1.MachineValidationProfileList{}.OpenAPIModelName():                      schema_pkg_apis_storage_v1_MachineValidationProfileList(ref),
+		apisstoragev1.MachineValidationProfileResult{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_MachineValidationProfileResult(ref),
+		apisstoragev1.MachineValidationProfileSpec{}.OpenAPIModelName():                      schema_pkg_apis_storage_v1_MachineValidationProfileSpec(ref),
+		apisstoragev1.MachineValidationProfileStatus{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_MachineValidationProfileStatus(ref),
+		apisstoragev1.MachineValidationRedfish{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_MachineValidationRedfish(ref),
 		apisstoragev1.MachineValidationRejoin{}.OpenAPIModelName():                           schema_pkg_apis_storage_v1_MachineValidationRejoin(ref),
+		apisstoragev1.MachineValidationSetting{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_MachineValidationSetting(ref),
+		apisstoragev1.MachineValidationSettingResult{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_MachineValidationSettingResult(ref),
+		apisstoragev1.MachineValidationStatus{}.OpenAPIModelName():                           schema_pkg_apis_storage_v1_MachineValidationStatus(ref),
 		apisstoragev1.Maintainer{}.OpenAPIModelName():                                        schema_pkg_apis_storage_v1_Maintainer(ref),
 		apisstoragev1.ManagedNodeTypeObjectMeta{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_ManagedNodeTypeObjectMeta(ref),
 		apisstoragev1.Member{}.OpenAPIModelName():                                            schema_pkg_apis_storage_v1_Member(ref),
@@ -744,6 +782,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.NICoEndpoints{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_NICoEndpoints(ref),
 		apisstoragev1.NICoIdentity{}.OpenAPIModelName():                                      schema_pkg_apis_storage_v1_NICoIdentity(ref),
 		apisstoragev1.NICoPlatformIssued{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_NICoPlatformIssued(ref),
+		apisstoragev1.NICoSSHConsoleEndpoint{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_NICoSSHConsoleEndpoint(ref),
 		apisstoragev1.NamedNodeTypeSpec{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_NamedNodeTypeSpec(ref),
 		apisstoragev1.NamespacePattern{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_NamespacePattern(ref),
 		apisstoragev1.NamespacedRef{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_NamespacedRef(ref),
@@ -757,6 +796,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.NetworkPeerStatus{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_NetworkPeerStatus(ref),
 		apisstoragev1.NodeClaim{}.OpenAPIModelName():                                         schema_pkg_apis_storage_v1_NodeClaim(ref),
 		apisstoragev1.NodeClaimList{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_NodeClaimList(ref),
+		apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName():                             schema_pkg_apis_storage_v1_NodeClaimNVLinkStatus(ref),
 		apisstoragev1.NodeClaimNestedInstances{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_NodeClaimNestedInstances(ref),
 		apisstoragev1.NodeClaimNestedNodeTypes{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_NodeClaimNestedNodeTypes(ref),
 		apisstoragev1.NodeClaimNestedNodeTypesAllow{}.OpenAPIModelName():                     schema_pkg_apis_storage_v1_NodeClaimNestedNodeTypesAllow(ref),
@@ -792,6 +832,8 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.NodeProviderMetal3Netris{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_NodeProviderMetal3Netris(ref),
 		apisstoragev1.NodeProviderNICo{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_NodeProviderNICo(ref),
 		apisstoragev1.NodeProviderNICoBMCProxyStatus{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_NodeProviderNICoBMCProxyStatus(ref),
+		apisstoragev1.NodeProviderNICoNVLinkDomain{}.OpenAPIModelName():                      schema_pkg_apis_storage_v1_NodeProviderNICoNVLinkDomain(ref),
+		apisstoragev1.NodeProviderNICoSSHConsoleStatus{}.OpenAPIModelName():                  schema_pkg_apis_storage_v1_NodeProviderNICoSSHConsoleStatus(ref),
 		apisstoragev1.NodeProviderNICoStatus{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_NodeProviderNICoStatus(ref),
 		apisstoragev1.NodeProviderSpec{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_NodeProviderSpec(ref),
 		apisstoragev1.NodeProviderStatus{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_NodeProviderStatus(ref),
@@ -801,14 +843,14 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.NodeProviderValidationVirtualClusterRef{}.OpenAPIModelName():           schema_pkg_apis_storage_v1_NodeProviderValidationVirtualClusterRef(ref),
 		apisstoragev1.NodeType{}.OpenAPIModelName():                                          schema_pkg_apis_storage_v1_NodeType(ref),
 		apisstoragev1.NodeTypeCapacity{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_NodeTypeCapacity(ref),
-		apisstoragev1.NodeTypeHostValidationProfiles{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_NodeTypeHostValidationProfiles(ref),
 		apisstoragev1.NodeTypeList{}.OpenAPIModelName():                                      schema_pkg_apis_storage_v1_NodeTypeList(ref),
-		apisstoragev1.NodeTypeMachines{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_NodeTypeMachines(ref),
 		apisstoragev1.NodeTypeOverhead{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_NodeTypeOverhead(ref),
 		apisstoragev1.NodeTypeSpec{}.OpenAPIModelName():                                      schema_pkg_apis_storage_v1_NodeTypeSpec(ref),
 		apisstoragev1.NodeTypeStatus{}.OpenAPIModelName():                                    schema_pkg_apis_storage_v1_NodeTypeStatus(ref),
 		apisstoragev1.OSImage{}.OpenAPIModelName():                                           schema_pkg_apis_storage_v1_OSImage(ref),
+		apisstoragev1.OSImageHashes{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_OSImageHashes(ref),
 		apisstoragev1.OSImageList{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_OSImageList(ref),
+		apisstoragev1.OSImageSource{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_OSImageSource(ref),
 		apisstoragev1.OSImageSpec{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_OSImageSpec(ref),
 		apisstoragev1.OSImageStatus{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_OSImageStatus(ref),
 		apisstoragev1.OSImageStoreStatus{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_OSImageStoreStatus(ref),
@@ -836,6 +878,59 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.SSOIdentity{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_SSOIdentity(ref),
 		apisstoragev1.SecretRef{}.OpenAPIModelName():                                         schema_pkg_apis_storage_v1_SecretRef(ref),
 		apisstoragev1.ServiceEndpoint{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_ServiceEndpoint(ref),
+		apisstoragev1.SlurmAccounting{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_SlurmAccounting(ref),
+		apisstoragev1.SlurmAccountingDeploy{}.OpenAPIModelName():                             schema_pkg_apis_storage_v1_SlurmAccountingDeploy(ref),
+		apisstoragev1.SlurmAccountingStorage{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_SlurmAccountingStorage(ref),
+		apisstoragev1.SlurmCluster{}.OpenAPIModelName():                                      schema_pkg_apis_storage_v1_SlurmCluster(ref),
+		apisstoragev1.SlurmClusterList{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_SlurmClusterList(ref),
+		apisstoragev1.SlurmClusterNodeSetStatus{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_SlurmClusterNodeSetStatus(ref),
+		apisstoragev1.SlurmClusterPartitionStatus{}.OpenAPIModelName():                       schema_pkg_apis_storage_v1_SlurmClusterPartitionStatus(ref),
+		apisstoragev1.SlurmClusterRef{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_SlurmClusterRef(ref),
+		apisstoragev1.SlurmClusterSpec{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_SlurmClusterSpec(ref),
+		apisstoragev1.SlurmClusterStatus{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_SlurmClusterStatus(ref),
+		apisstoragev1.SlurmClusterTemplateDefinition{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_SlurmClusterTemplateDefinition(ref),
+		apisstoragev1.SlurmContainerFile{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_SlurmContainerFile(ref),
+		apisstoragev1.SlurmContainers{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_SlurmContainers(ref),
+		apisstoragev1.SlurmDefaults{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_SlurmDefaults(ref),
+		apisstoragev1.SlurmFile{}.OpenAPIModelName():                                         schema_pkg_apis_storage_v1_SlurmFile(ref),
+		apisstoragev1.SlurmHealth{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_SlurmHealth(ref),
+		apisstoragev1.SlurmHealthCheck{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_SlurmHealthCheck(ref),
+		apisstoragev1.SlurmHooks{}.OpenAPIModelName():                                        schema_pkg_apis_storage_v1_SlurmHooks(ref),
+		apisstoragev1.SlurmImage{}.OpenAPIModelName():                                        schema_pkg_apis_storage_v1_SlurmImage(ref),
+		apisstoragev1.SlurmImages{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_SlurmImages(ref),
+		apisstoragev1.SlurmKubernetes{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_SlurmKubernetes(ref),
+		apisstoragev1.SlurmLogin{}.OpenAPIModelName():                                        schema_pkg_apis_storage_v1_SlurmLogin(ref),
+		apisstoragev1.SlurmLoginAddress{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_SlurmLoginAddress(ref),
+		apisstoragev1.SlurmLoginService{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_SlurmLoginService(ref),
+		apisstoragev1.SlurmNHC{}.OpenAPIModelName():                                          schema_pkg_apis_storage_v1_SlurmNHC(ref),
+		apisstoragev1.SlurmNodeSet{}.OpenAPIModelName():                                      schema_pkg_apis_storage_v1_SlurmNodeSet(ref),
+		apisstoragev1.SlurmNodeSetDefinition{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_SlurmNodeSetDefinition(ref),
+		apisstoragev1.SlurmNodeSetList{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_SlurmNodeSetList(ref),
+		apisstoragev1.SlurmNodeSetNodePool{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_SlurmNodeSetNodePool(ref),
+		apisstoragev1.SlurmNodeSetRollingUpdate{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_SlurmNodeSetRollingUpdate(ref),
+		apisstoragev1.SlurmNodeSetSpec{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_SlurmNodeSetSpec(ref),
+		apisstoragev1.SlurmNodeSetStatus{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_SlurmNodeSetStatus(ref),
+		apisstoragev1.SlurmNodeSetUpdateStrategy{}.OpenAPIModelName():                        schema_pkg_apis_storage_v1_SlurmNodeSetUpdateStrategy(ref),
+		apisstoragev1.SlurmPartition{}.OpenAPIModelName():                                    schema_pkg_apis_storage_v1_SlurmPartition(ref),
+		apisstoragev1.SlurmPartitionDefinition{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_SlurmPartitionDefinition(ref),
+		apisstoragev1.SlurmPartitionList{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_SlurmPartitionList(ref),
+		apisstoragev1.SlurmPartitionSpec{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_SlurmPartitionSpec(ref),
+		apisstoragev1.SlurmPartitionStatus{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_SlurmPartitionStatus(ref),
+		apisstoragev1.SlurmStorage{}.OpenAPIModelName():                                      schema_pkg_apis_storage_v1_SlurmStorage(ref),
+		apisstoragev1.SlurmSystem{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_SlurmSystem(ref),
+		apisstoragev1.SlurmTemplate{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_SlurmTemplate(ref),
+		apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName():                           schema_pkg_apis_storage_v1_SlurmTemplateDefinition(ref),
+		apisstoragev1.SlurmTemplateList{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_SlurmTemplateList(ref),
+		apisstoragev1.SlurmTemplateSpec{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_SlurmTemplateSpec(ref),
+		apisstoragev1.SlurmTemplateStatus{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_SlurmTemplateStatus(ref),
+		apisstoragev1.SlurmTemplateVersion{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_SlurmTemplateVersion(ref),
+		apisstoragev1.SlurmVirtualClusterInstanceRef{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_SlurmVirtualClusterInstanceRef(ref),
+		apisstoragev1.SlurmVirtualClusterTemplateRef{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_SlurmVirtualClusterTemplateRef(ref),
+		apisstoragev1.SlurmVirtualClusterTemplateStatus{}.OpenAPIModelName():                 schema_pkg_apis_storage_v1_SlurmVirtualClusterTemplateStatus(ref),
+		apisstoragev1.SlurmVolume{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_SlurmVolume(ref),
+		apisstoragev1.SlurmVolumeClaim{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_SlurmVolumeClaim(ref),
+		apisstoragev1.SlurmVolumeEphemeral{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_SlurmVolumeEphemeral(ref),
+		apisstoragev1.SlurmWorker{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_SlurmWorker(ref),
 		apisstoragev1.SpaceInstance{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_SpaceInstance(ref),
 		apisstoragev1.SpaceInstanceList{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_SpaceInstanceList(ref),
 		apisstoragev1.SpaceInstanceSpec{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_SpaceInstanceSpec(ref),
@@ -873,22 +968,6 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.StackTemplateRef{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_StackTemplateRef(ref),
 		apisstoragev1.StackTemplateSpec{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_StackTemplateSpec(ref),
 		apisstoragev1.StackTemplateStatus{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_StackTemplateStatus(ref),
-		apisstoragev1.StackUI{}.OpenAPIModelName():                                           schema_pkg_apis_storage_v1_StackUI(ref),
-		apisstoragev1.StackUIAction{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_StackUIAction(ref),
-		apisstoragev1.StackUIActionParameter{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_StackUIActionParameter(ref),
-		apisstoragev1.StackUIActionTarget{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_StackUIActionTarget(ref),
-		apisstoragev1.StackUICard{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_StackUICard(ref),
-		apisstoragev1.StackUICreateAction{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_StackUICreateAction(ref),
-		apisstoragev1.StackUIDetail{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_StackUIDetail(ref),
-		apisstoragev1.StackUIForm{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_StackUIForm(ref),
-		apisstoragev1.StackUIFormGroup{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_StackUIFormGroup(ref),
-		apisstoragev1.StackUILabelRelation{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_StackUILabelRelation(ref),
-		apisstoragev1.StackUILogs{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_StackUILogs(ref),
-		apisstoragev1.StackUIPatchAction{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_StackUIPatchAction(ref),
-		apisstoragev1.StackUIRelation{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_StackUIRelation(ref),
-		apisstoragev1.StackUIResource{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_StackUIResource(ref),
-		apisstoragev1.StackUIRow{}.OpenAPIModelName():                                        schema_pkg_apis_storage_v1_StackUIRow(ref),
-		apisstoragev1.StackUITimeline{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_StackUITimeline(ref),
 		apisstoragev1.StorageAccount{}.OpenAPIModelName():                                    schema_pkg_apis_storage_v1_StorageAccount(ref),
 		apisstoragev1.StorageAccountIdentities{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_StorageAccountIdentities(ref),
 		apisstoragev1.StorageAccountList{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_StorageAccountList(ref),
@@ -906,6 +985,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.StorageVolumeList{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_StorageVolumeList(ref),
 		apisstoragev1.StorageVolumeSpec{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_StorageVolumeSpec(ref),
 		apisstoragev1.StorageVolumeStatus{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_StorageVolumeStatus(ref),
+		apisstoragev1.StorageVolumeUser{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_StorageVolumeUser(ref),
 		apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_StorageVolumeVendor(ref),
 		apisstoragev1.StreamContainer{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_StreamContainer(ref),
 		apisstoragev1.Target{}.OpenAPIModelName():                                            schema_pkg_apis_storage_v1_Target(ref),
@@ -939,6 +1019,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.TenantResourceBoundary{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_TenantResourceBoundary(ref),
 		apisstoragev1.TenantSSHKeyAllow{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_TenantSSHKeyAllow(ref),
 		apisstoragev1.TenantSSHKeys{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_TenantSSHKeys(ref),
+		apisstoragev1.TenantSlurm{}.OpenAPIModelName():                                       schema_pkg_apis_storage_v1_TenantSlurm(ref),
 		apisstoragev1.TenantSpec{}.OpenAPIModelName():                                        schema_pkg_apis_storage_v1_TenantSpec(ref),
 		apisstoragev1.TenantStatus{}.OpenAPIModelName():                                      schema_pkg_apis_storage_v1_TenantStatus(ref),
 		apisstoragev1.TenantTemplateAllow{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_TenantTemplateAllow(ref),
@@ -956,6 +1037,10 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.UserSpec{}.OpenAPIModelName():                                          schema_pkg_apis_storage_v1_UserSpec(ref),
 		apisstoragev1.UserStatus{}.OpenAPIModelName():                                        schema_pkg_apis_storage_v1_UserStatus(ref),
 		apisstoragev1.VClusterDeviceOperatorDeployment{}.OpenAPIModelName():                  schema_pkg_apis_storage_v1_VClusterDeviceOperatorDeployment(ref),
+		apisstoragev1.VastStorageMount{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_VastStorageMount(ref),
+		apisstoragev1.VastStorageSection{}.OpenAPIModelName():                                schema_pkg_apis_storage_v1_VastStorageSection(ref),
+		apisstoragev1.VastTenantSection{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_VastTenantSection(ref),
+		apisstoragev1.VastVolumeSection{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_VastVolumeSection(ref),
 		apisstoragev1.VaultAuthSpec{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_VaultAuthSpec(ref),
 		apisstoragev1.VaultIntegrationSpec{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_VaultIntegrationSpec(ref),
 		apisstoragev1.VirtualClusterAccessPoint{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_VirtualClusterAccessPoint(ref),
@@ -993,74 +1078,74 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		uiv1.UISettingsSpec{}.OpenAPIModelName():                                             schema_pkg_apis_ui_v1_UISettingsSpec(ref),
 		uiv1.UISettingsStatus{}.OpenAPIModelName():                                           schema_pkg_apis_ui_v1_UISettingsStatus(ref),
 		uiv1.VClusterVersion{}.OpenAPIModelName():                                            schema_pkg_apis_ui_v1_VClusterVersion(ref),
-		v1alpha1.AppHealthStatus{}.OpenAPIModelName():                                        schema_pkg_apis_application_v1alpha1_AppHealthStatus(ref),
-		v1alpha1.AppProject{}.OpenAPIModelName():                                             schema_pkg_apis_application_v1alpha1_AppProject(ref),
-		v1alpha1.AppProjectList{}.OpenAPIModelName():                                         schema_pkg_apis_application_v1alpha1_AppProjectList(ref),
-		v1alpha1.AppProjectSpec{}.OpenAPIModelName():                                         schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref),
-		v1alpha1.AppProjectStatus{}.OpenAPIModelName():                                       schema_pkg_apis_application_v1alpha1_AppProjectStatus(ref),
-		v1alpha1.Application{}.OpenAPIModelName():                                            schema_pkg_apis_application_v1alpha1_Application(ref),
-		v1alpha1.ApplicationCondition{}.OpenAPIModelName():                                   schema_pkg_apis_application_v1alpha1_ApplicationCondition(ref),
-		v1alpha1.ApplicationDestination{}.OpenAPIModelName():                                 schema_pkg_apis_application_v1alpha1_ApplicationDestination(ref),
-		v1alpha1.ApplicationDestinationServiceAccount{}.OpenAPIModelName():                   schema_pkg_apis_application_v1alpha1_ApplicationDestinationServiceAccount(ref),
-		v1alpha1.ApplicationList{}.OpenAPIModelName():                                        schema_pkg_apis_application_v1alpha1_ApplicationList(ref),
-		v1alpha1.ApplicationSource{}.OpenAPIModelName():                                      schema_pkg_apis_application_v1alpha1_ApplicationSource(ref),
-		v1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName():                             schema_pkg_apis_application_v1alpha1_ApplicationSourceDirectory(ref),
-		v1alpha1.ApplicationSourceHelm{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_ApplicationSourceHelm(ref),
-		v1alpha1.ApplicationSourceJsonnet{}.OpenAPIModelName():                               schema_pkg_apis_application_v1alpha1_ApplicationSourceJsonnet(ref),
-		v1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName():                             schema_pkg_apis_application_v1alpha1_ApplicationSourceKustomize(ref),
-		v1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName():                                schema_pkg_apis_application_v1alpha1_ApplicationSourcePlugin(ref),
-		v1alpha1.ApplicationSourcePluginParameter{}.OpenAPIModelName():                       schema_pkg_apis_application_v1alpha1_ApplicationSourcePluginParameter(ref),
-		v1alpha1.ApplicationSpec{}.OpenAPIModelName():                                        schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref),
-		v1alpha1.ApplicationStatus{}.OpenAPIModelName():                                      schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref),
-		v1alpha1.ApplicationSummary{}.OpenAPIModelName():                                     schema_pkg_apis_application_v1alpha1_ApplicationSummary(ref),
-		v1alpha1.Backoff{}.OpenAPIModelName():                                                schema_pkg_apis_application_v1alpha1_Backoff(ref),
-		v1alpha1.ClusterResourceRestrictionItem{}.OpenAPIModelName():                         schema_pkg_apis_application_v1alpha1_ClusterResourceRestrictionItem(ref),
-		v1alpha1.ComparedTo{}.OpenAPIModelName():                                             schema_pkg_apis_application_v1alpha1_ComparedTo(ref),
-		v1alpha1.DrySource{}.OpenAPIModelName():                                              schema_pkg_apis_application_v1alpha1_DrySource(ref),
-		v1alpha1.EnvEntry{}.OpenAPIModelName():                                               schema_pkg_apis_application_v1alpha1_EnvEntry(ref),
-		v1alpha1.HealthStatus{}.OpenAPIModelName():                                           schema_pkg_apis_application_v1alpha1_HealthStatus(ref),
-		v1alpha1.HelmFileParameter{}.OpenAPIModelName():                                      schema_pkg_apis_application_v1alpha1_HelmFileParameter(ref),
-		v1alpha1.HelmParameter{}.OpenAPIModelName():                                          schema_pkg_apis_application_v1alpha1_HelmParameter(ref),
-		v1alpha1.HydrateOperation{}.OpenAPIModelName():                                       schema_pkg_apis_application_v1alpha1_HydrateOperation(ref),
-		v1alpha1.HydrateTo{}.OpenAPIModelName():                                              schema_pkg_apis_application_v1alpha1_HydrateTo(ref),
-		v1alpha1.Info{}.OpenAPIModelName():                                                   schema_pkg_apis_application_v1alpha1_Info(ref),
-		v1alpha1.JWTToken{}.OpenAPIModelName():                                               schema_pkg_apis_application_v1alpha1_JWTToken(ref),
-		v1alpha1.JWTTokens{}.OpenAPIModelName():                                              schema_pkg_apis_application_v1alpha1_JWTTokens(ref),
-		v1alpha1.JsonnetVar{}.OpenAPIModelName():                                             schema_pkg_apis_application_v1alpha1_JsonnetVar(ref),
-		v1alpha1.KustomizeGvk{}.OpenAPIModelName():                                           schema_pkg_apis_application_v1alpha1_KustomizeGvk(ref),
-		v1alpha1.KustomizePatch{}.OpenAPIModelName():                                         schema_pkg_apis_application_v1alpha1_KustomizePatch(ref),
-		v1alpha1.KustomizeReplica{}.OpenAPIModelName():                                       schema_pkg_apis_application_v1alpha1_KustomizeReplica(ref),
-		v1alpha1.KustomizeResId{}.OpenAPIModelName():                                         schema_pkg_apis_application_v1alpha1_KustomizeResId(ref),
-		v1alpha1.KustomizeSelector{}.OpenAPIModelName():                                      schema_pkg_apis_application_v1alpha1_KustomizeSelector(ref),
-		v1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName():                               schema_pkg_apis_application_v1alpha1_ManagedNamespaceMetadata(ref),
-		v1alpha1.Operation{}.OpenAPIModelName():                                              schema_pkg_apis_application_v1alpha1_Operation(ref),
-		v1alpha1.OperationInitiator{}.OpenAPIModelName():                                     schema_pkg_apis_application_v1alpha1_OperationInitiator(ref),
-		v1alpha1.OperationState{}.OpenAPIModelName():                                         schema_pkg_apis_application_v1alpha1_OperationState(ref),
-		v1alpha1.OptionalArray{}.OpenAPIModelName():                                          schema_pkg_apis_application_v1alpha1_OptionalArray(ref),
-		v1alpha1.OptionalMap{}.OpenAPIModelName():                                            schema_pkg_apis_application_v1alpha1_OptionalMap(ref),
-		v1alpha1.OrphanedResourceKey{}.OpenAPIModelName():                                    schema_pkg_apis_application_v1alpha1_OrphanedResourceKey(ref),
-		v1alpha1.OrphanedResourcesMonitorSettings{}.OpenAPIModelName():                       schema_pkg_apis_application_v1alpha1_OrphanedResourcesMonitorSettings(ref),
-		v1alpha1.ProjectRole{}.OpenAPIModelName():                                            schema_pkg_apis_application_v1alpha1_ProjectRole(ref),
-		v1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_ResourceIgnoreDifferences(ref),
-		v1alpha1.ResourceResult{}.OpenAPIModelName():                                         schema_pkg_apis_application_v1alpha1_ResourceResult(ref),
-		v1alpha1.ResourceStatus{}.OpenAPIModelName():                                         schema_pkg_apis_application_v1alpha1_ResourceStatus(ref),
-		v1alpha1.RetryStrategy{}.OpenAPIModelName():                                          schema_pkg_apis_application_v1alpha1_RetryStrategy(ref),
-		v1alpha1.RevisionHistory{}.OpenAPIModelName():                                        schema_pkg_apis_application_v1alpha1_RevisionHistory(ref),
-		v1alpha1.SignatureKey{}.OpenAPIModelName():                                           schema_pkg_apis_application_v1alpha1_SignatureKey(ref),
-		v1alpha1.SourceHydrator{}.OpenAPIModelName():                                         schema_pkg_apis_application_v1alpha1_SourceHydrator(ref),
-		v1alpha1.SourceHydratorStatus{}.OpenAPIModelName():                                   schema_pkg_apis_application_v1alpha1_SourceHydratorStatus(ref),
-		v1alpha1.SuccessfulHydrateOperation{}.OpenAPIModelName():                             schema_pkg_apis_application_v1alpha1_SuccessfulHydrateOperation(ref),
-		v1alpha1.SyncOperation{}.OpenAPIModelName():                                          schema_pkg_apis_application_v1alpha1_SyncOperation(ref),
-		v1alpha1.SyncOperationResource{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_SyncOperationResource(ref),
-		v1alpha1.SyncOperationResult{}.OpenAPIModelName():                                    schema_pkg_apis_application_v1alpha1_SyncOperationResult(ref),
-		v1alpha1.SyncPolicy{}.OpenAPIModelName():                                             schema_pkg_apis_application_v1alpha1_SyncPolicy(ref),
-		v1alpha1.SyncPolicyAutomated{}.OpenAPIModelName():                                    schema_pkg_apis_application_v1alpha1_SyncPolicyAutomated(ref),
-		v1alpha1.SyncSource{}.OpenAPIModelName():                                             schema_pkg_apis_application_v1alpha1_SyncSource(ref),
-		v1alpha1.SyncStatus{}.OpenAPIModelName():                                             schema_pkg_apis_application_v1alpha1_SyncStatus(ref),
-		v1alpha1.SyncStrategy{}.OpenAPIModelName():                                           schema_pkg_apis_application_v1alpha1_SyncStrategy(ref),
-		v1alpha1.SyncStrategyApply{}.OpenAPIModelName():                                      schema_pkg_apis_application_v1alpha1_SyncStrategyApply(ref),
-		v1alpha1.SyncStrategyHook{}.OpenAPIModelName():                                       schema_pkg_apis_application_v1alpha1_SyncStrategyHook(ref),
-		v1alpha1.SyncWindow{}.OpenAPIModelName():                                             schema_pkg_apis_application_v1alpha1_SyncWindow(ref),
+		applicationv1alpha1.AppHealthStatus{}.OpenAPIModelName():                             schema_pkg_apis_application_v1alpha1_AppHealthStatus(ref),
+		applicationv1alpha1.AppProject{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_AppProject(ref),
+		applicationv1alpha1.AppProjectList{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_AppProjectList(ref),
+		applicationv1alpha1.AppProjectSpec{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref),
+		applicationv1alpha1.AppProjectStatus{}.OpenAPIModelName():                            schema_pkg_apis_application_v1alpha1_AppProjectStatus(ref),
+		applicationv1alpha1.Application{}.OpenAPIModelName():                                 schema_pkg_apis_application_v1alpha1_Application(ref),
+		applicationv1alpha1.ApplicationCondition{}.OpenAPIModelName():                        schema_pkg_apis_application_v1alpha1_ApplicationCondition(ref),
+		applicationv1alpha1.ApplicationDestination{}.OpenAPIModelName():                      schema_pkg_apis_application_v1alpha1_ApplicationDestination(ref),
+		applicationv1alpha1.ApplicationDestinationServiceAccount{}.OpenAPIModelName():        schema_pkg_apis_application_v1alpha1_ApplicationDestinationServiceAccount(ref),
+		applicationv1alpha1.ApplicationList{}.OpenAPIModelName():                             schema_pkg_apis_application_v1alpha1_ApplicationList(ref),
+		applicationv1alpha1.ApplicationSource{}.OpenAPIModelName():                           schema_pkg_apis_application_v1alpha1_ApplicationSource(ref),
+		applicationv1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName():                  schema_pkg_apis_application_v1alpha1_ApplicationSourceDirectory(ref),
+		applicationv1alpha1.ApplicationSourceHelm{}.OpenAPIModelName():                       schema_pkg_apis_application_v1alpha1_ApplicationSourceHelm(ref),
+		applicationv1alpha1.ApplicationSourceJsonnet{}.OpenAPIModelName():                    schema_pkg_apis_application_v1alpha1_ApplicationSourceJsonnet(ref),
+		applicationv1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName():                  schema_pkg_apis_application_v1alpha1_ApplicationSourceKustomize(ref),
+		applicationv1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName():                     schema_pkg_apis_application_v1alpha1_ApplicationSourcePlugin(ref),
+		applicationv1alpha1.ApplicationSourcePluginParameter{}.OpenAPIModelName():            schema_pkg_apis_application_v1alpha1_ApplicationSourcePluginParameter(ref),
+		applicationv1alpha1.ApplicationSpec{}.OpenAPIModelName():                             schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref),
+		applicationv1alpha1.ApplicationStatus{}.OpenAPIModelName():                           schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref),
+		applicationv1alpha1.ApplicationSummary{}.OpenAPIModelName():                          schema_pkg_apis_application_v1alpha1_ApplicationSummary(ref),
+		applicationv1alpha1.Backoff{}.OpenAPIModelName():                                     schema_pkg_apis_application_v1alpha1_Backoff(ref),
+		applicationv1alpha1.ClusterResourceRestrictionItem{}.OpenAPIModelName():              schema_pkg_apis_application_v1alpha1_ClusterResourceRestrictionItem(ref),
+		applicationv1alpha1.ComparedTo{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_ComparedTo(ref),
+		applicationv1alpha1.DrySource{}.OpenAPIModelName():                                   schema_pkg_apis_application_v1alpha1_DrySource(ref),
+		applicationv1alpha1.EnvEntry{}.OpenAPIModelName():                                    schema_pkg_apis_application_v1alpha1_EnvEntry(ref),
+		applicationv1alpha1.HealthStatus{}.OpenAPIModelName():                                schema_pkg_apis_application_v1alpha1_HealthStatus(ref),
+		applicationv1alpha1.HelmFileParameter{}.OpenAPIModelName():                           schema_pkg_apis_application_v1alpha1_HelmFileParameter(ref),
+		applicationv1alpha1.HelmParameter{}.OpenAPIModelName():                               schema_pkg_apis_application_v1alpha1_HelmParameter(ref),
+		applicationv1alpha1.HydrateOperation{}.OpenAPIModelName():                            schema_pkg_apis_application_v1alpha1_HydrateOperation(ref),
+		applicationv1alpha1.HydrateTo{}.OpenAPIModelName():                                   schema_pkg_apis_application_v1alpha1_HydrateTo(ref),
+		applicationv1alpha1.Info{}.OpenAPIModelName():                                        schema_pkg_apis_application_v1alpha1_Info(ref),
+		applicationv1alpha1.JWTToken{}.OpenAPIModelName():                                    schema_pkg_apis_application_v1alpha1_JWTToken(ref),
+		applicationv1alpha1.JWTTokens{}.OpenAPIModelName():                                   schema_pkg_apis_application_v1alpha1_JWTTokens(ref),
+		applicationv1alpha1.JsonnetVar{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_JsonnetVar(ref),
+		applicationv1alpha1.KustomizeGvk{}.OpenAPIModelName():                                schema_pkg_apis_application_v1alpha1_KustomizeGvk(ref),
+		applicationv1alpha1.KustomizePatch{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_KustomizePatch(ref),
+		applicationv1alpha1.KustomizeReplica{}.OpenAPIModelName():                            schema_pkg_apis_application_v1alpha1_KustomizeReplica(ref),
+		applicationv1alpha1.KustomizeResId{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_KustomizeResId(ref),
+		applicationv1alpha1.KustomizeSelector{}.OpenAPIModelName():                           schema_pkg_apis_application_v1alpha1_KustomizeSelector(ref),
+		applicationv1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName():                    schema_pkg_apis_application_v1alpha1_ManagedNamespaceMetadata(ref),
+		applicationv1alpha1.Operation{}.OpenAPIModelName():                                   schema_pkg_apis_application_v1alpha1_Operation(ref),
+		applicationv1alpha1.OperationInitiator{}.OpenAPIModelName():                          schema_pkg_apis_application_v1alpha1_OperationInitiator(ref),
+		applicationv1alpha1.OperationState{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_OperationState(ref),
+		applicationv1alpha1.OptionalArray{}.OpenAPIModelName():                               schema_pkg_apis_application_v1alpha1_OptionalArray(ref),
+		applicationv1alpha1.OptionalMap{}.OpenAPIModelName():                                 schema_pkg_apis_application_v1alpha1_OptionalMap(ref),
+		applicationv1alpha1.OrphanedResourceKey{}.OpenAPIModelName():                         schema_pkg_apis_application_v1alpha1_OrphanedResourceKey(ref),
+		applicationv1alpha1.OrphanedResourcesMonitorSettings{}.OpenAPIModelName():            schema_pkg_apis_application_v1alpha1_OrphanedResourcesMonitorSettings(ref),
+		applicationv1alpha1.ProjectRole{}.OpenAPIModelName():                                 schema_pkg_apis_application_v1alpha1_ProjectRole(ref),
+		applicationv1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName():                   schema_pkg_apis_application_v1alpha1_ResourceIgnoreDifferences(ref),
+		applicationv1alpha1.ResourceResult{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_ResourceResult(ref),
+		applicationv1alpha1.ResourceStatus{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_ResourceStatus(ref),
+		applicationv1alpha1.RetryStrategy{}.OpenAPIModelName():                               schema_pkg_apis_application_v1alpha1_RetryStrategy(ref),
+		applicationv1alpha1.RevisionHistory{}.OpenAPIModelName():                             schema_pkg_apis_application_v1alpha1_RevisionHistory(ref),
+		applicationv1alpha1.SignatureKey{}.OpenAPIModelName():                                schema_pkg_apis_application_v1alpha1_SignatureKey(ref),
+		applicationv1alpha1.SourceHydrator{}.OpenAPIModelName():                              schema_pkg_apis_application_v1alpha1_SourceHydrator(ref),
+		applicationv1alpha1.SourceHydratorStatus{}.OpenAPIModelName():                        schema_pkg_apis_application_v1alpha1_SourceHydratorStatus(ref),
+		applicationv1alpha1.SuccessfulHydrateOperation{}.OpenAPIModelName():                  schema_pkg_apis_application_v1alpha1_SuccessfulHydrateOperation(ref),
+		applicationv1alpha1.SyncOperation{}.OpenAPIModelName():                               schema_pkg_apis_application_v1alpha1_SyncOperation(ref),
+		applicationv1alpha1.SyncOperationResource{}.OpenAPIModelName():                       schema_pkg_apis_application_v1alpha1_SyncOperationResource(ref),
+		applicationv1alpha1.SyncOperationResult{}.OpenAPIModelName():                         schema_pkg_apis_application_v1alpha1_SyncOperationResult(ref),
+		applicationv1alpha1.SyncPolicy{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_SyncPolicy(ref),
+		applicationv1alpha1.SyncPolicyAutomated{}.OpenAPIModelName():                         schema_pkg_apis_application_v1alpha1_SyncPolicyAutomated(ref),
+		applicationv1alpha1.SyncSource{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_SyncSource(ref),
+		applicationv1alpha1.SyncStatus{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_SyncStatus(ref),
+		applicationv1alpha1.SyncStrategy{}.OpenAPIModelName():                                schema_pkg_apis_application_v1alpha1_SyncStrategy(ref),
+		applicationv1alpha1.SyncStrategyApply{}.OpenAPIModelName():                           schema_pkg_apis_application_v1alpha1_SyncStrategyApply(ref),
+		applicationv1alpha1.SyncStrategyHook{}.OpenAPIModelName():                            schema_pkg_apis_application_v1alpha1_SyncStrategyHook(ref),
+		applicationv1alpha1.SyncWindow{}.OpenAPIModelName():                                  schema_pkg_apis_application_v1alpha1_SyncWindow(ref),
 		admissionregistrationv1.ApplyConfiguration{}.OpenAPIModelName():                      schema_k8sio_api_admissionregistration_v1_ApplyConfiguration(ref),
 		admissionregistrationv1.AuditAnnotation{}.OpenAPIModelName():                         schema_k8sio_api_admissionregistration_v1_AuditAnnotation(ref),
 		admissionregistrationv1.ExpressionWarning{}.OpenAPIModelName():                       schema_k8sio_api_admissionregistration_v1_ExpressionWarning(ref),
@@ -4927,14 +5012,21 @@ func schema_apis_loft_cluster_v1_Metal3BMCConsoleOptions(ref common.ReferenceCal
 					},
 					"method": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Method is the BMC console transport: \"ssh\" or \"ipmi\" (Serial-over-LAN).",
+							Description: "Method is the BMC console transport: \"ssh\" or \"ipmi\" (Serial-over-LAN). Without one, the agent picks the transport that reaches the host serial console: the SSH serial console it finds as for ssh, else Serial-over-LAN unless Redfish reports it as disabled. It never opens the BMC CLI, and takes no port or encryption.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"target": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Target is what an ssh session opens: \"serial\" (the default) for the host serial console, or \"cli\" for the BMC's own command-line interface. For the serial console, the agent reads the system's SerialConsole over Redfish: it dials a dedicated console port, or types the entry command into the BMC CLI. Without one, it types the default of the BMC's vendor, and failing that opens the BMC CLI. ipmi always opens the serial console.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
 					"port": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Port on the BMC. Defaults to 22 for ssh and 623 for ipmi.",
+							Description: "Port on the BMC. Defaults to 623 for ipmi. For ssh it defaults to 22, or to the port of the serial console Redfish reports; a port that is set wins.",
 							Type:        []string{"integer"},
 							Format:      "int32",
 						},
@@ -4942,6 +5034,13 @@ func schema_apis_loft_cluster_v1_Metal3BMCConsoleOptions(ref common.ReferenceCal
 					"encryption": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Encryption activates the IPMI Serial-over-LAN payload with encryption and authentication, negotiating an AES cipher suite. Only valid for ipmi.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"consoleOnly": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ConsoleOnly opens the host serial console and nothing whose keys can lead to the BMC CLI: the SSH console port Redfish reports as not shared with the CLI, or else IPMI Serial-over-LAN, where the agent is the SOL client. The agent picks the transport, so method, target, port and encryption must be empty. A BMC with neither is refused. The platform sets it for every session a platform admin did not open.",
 							Type:        []string{"boolean"},
 							Format:      "",
 						},
@@ -5714,6 +5813,329 @@ func schema_apis_loft_storage_v1_Condition(ref common.ReferenceCallback) common.
 		},
 		Dependencies: []string{
 			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_nico_v1alpha1_NICoExpectedMachine(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NICoExpectedMachine registers a NICo server.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(v1alpha1.NICoExpectedMachineSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(v1alpha1.NICoExpectedMachineStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			v1alpha1.NICoExpectedMachineSpec{}.OpenAPIModelName(), v1alpha1.NICoExpectedMachineStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineBMC(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NICoExpectedMachineBMC describes the host BMC.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"macAddress": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MACAddress identifies the server; immutable.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"address": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Address pins the BMC IP.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"credentialsName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CredentialsName names the login Secret.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"retainCredentials": {
+						SchemaProps: spec.SchemaProps{
+							Description: "RetainCredentials stops BMC password rotation.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"macAddress", "credentialsName"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineInterface(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NICoExpectedMachineInterface is an expected interface.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"macAddress": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MACAddress is the interface MAC.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"role": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Role is the NICo role.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"networkSegmentType": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NetworkSegmentType is the segment type.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"fixedIp": {
+						SchemaProps: spec.SchemaProps{
+							Description: "FixedIP pins the interface address.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"fixedMask": {
+						SchemaProps: spec.SchemaProps{
+							Description: "FixedMask is the FixedIP netmask.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"primary": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Primary marks the boot interface.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"macAddress", "role"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NICoExpectedMachineList lists NICoExpectedMachine objects.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(v1alpha1.NICoExpectedMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			v1alpha1.NICoExpectedMachine{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NICoExpectedMachineSpec describes the server.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"bmc": {
+						SchemaProps: spec.SchemaProps{
+							Description: "BMC is the host BMC.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(v1alpha1.NICoExpectedMachineBMC{}.OpenAPIModelName()),
+						},
+					},
+					"chassisSerialNumber": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ChassisSerialNumber is the chassis serial.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"dpuSerialNumbers": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DPUSerialNumbers lists the DPU serials.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"dpfEnabled": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DPFEnabled overrides NICo's DPF default.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"interfaces": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Interfaces NICo should expect.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(v1alpha1.NICoExpectedMachineInterface{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"bmc", "chassisSerialNumber"},
+			},
+		},
+		Dependencies: []string{
+			v1alpha1.NICoExpectedMachineBMC{}.OpenAPIModelName(), v1alpha1.NICoExpectedMachineInterface{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_nico_v1alpha1_NICoExpectedMachineStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NICoExpectedMachineStatus links NICo records.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"expectedMachineId": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExpectedMachineID is NICo's expected machine.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"machineId": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MachineID is NICo's machine.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"labelKeys": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LabelKeys lists labels sent.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"conditions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Conditions report the registration.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(storagev1.Condition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			storagev1.Condition{}.OpenAPIModelName()},
 	}
 }
 
@@ -7378,14 +7800,14 @@ func schema_pkg_apis_management_v1_ArgoCDApplicationStatus(ref common.ReferenceC
 					"application": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Application holds the status of the Argo CD application",
-							Ref:         ref(v1alpha1.ApplicationStatus{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationStatus{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), v1alpha1.ApplicationStatus{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), applicationv1alpha1.ApplicationStatus{}.OpenAPIModelName()},
 	}
 }
 
@@ -10170,6 +10592,13 @@ func schema_pkg_apis_management_v1_ConnectorArgoCDSelfHostedSpec(ref common.Refe
 							Format:      "",
 						},
 					},
+					"virtualClusterNamingMode": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VirtualClusterNamingMode selects generated (the default) or legacy cluster names. Legacy uses loft-{project}-vcluster-{name} without truncation or a Platform hash. Names must be unique across Platforms sharing Argo CD. Changing the mode renames existing registrations on their next sync. Control plane cluster names are unaffected. Data key \"virtualClusterNamingMode\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
 				},
 				Required: []string{"server"},
 			},
@@ -10807,16 +11236,16 @@ func schema_pkg_apis_management_v1_ConnectorStorageSpec(ref common.ReferenceCall
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "ConnectorStorageSpec configures the storage system StorageProfiles provision storage volume on. A StorageProfile names the connector through spec.connectorRef and the storage volume controller logs in with these credentials to create vendor tenants, identities and volumes.\n\nOne field is a credential under the Connector type's view rule: weka.password is served to a caller who could update this connector and empty for every other caller, and on update an empty value keeps the stored one, so a redacted read written back never clears the password.",
+				Description: "ConnectorStorageSpec configures the storage system StorageProfiles provision storage volume on. A StorageProfile names the connector through spec.connectorRef and the storage volume controller logs in with these credentials to create vendor tenants, identities and volumes.\n\nOne field per block is a credential under the Connector type's view rule: weka.password and vast.password are served to a caller who could update this connector and empty for every other caller, and on update an empty value keeps the stored one, so a redacted read written back never clears the password.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
 					"provider": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Provider selects the storage system and which block below applies. Required; only weka is supported. Data key \"provider\".\n\nPossible enum values:\n - `\"weka\"` is a WEKA cluster reached through its REST API v2 (Tenancy 2.0).",
+							Description: "Provider selects the storage system and which block below applies. Required; weka or vast. Data key \"provider\".\n\nPossible enum values:\n - `\"vast\"` is a VAST cluster reached through its VMS REST API.\n - `\"weka\"` is a WEKA cluster reached through its REST API v2 (Tenancy 2.0).",
 							Default:     "",
 							Type:        []string{"string"},
 							Format:      "",
-							Enum:        []interface{}{"weka"},
+							Enum:        []interface{}{"vast", "weka"},
 						},
 					},
 					"weka": {
@@ -10825,12 +11254,205 @@ func schema_pkg_apis_management_v1_ConnectorStorageSpec(ref common.ReferenceCall
 							Ref:         ref(managementv1.ConnectorStorageWekaSpec{}.OpenAPIModelName()),
 						},
 					},
+					"vast": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Vast carries the settings of a VAST cluster. Required when provider is vast.",
+							Ref:         ref(managementv1.ConnectorStorageVastSpec{}.OpenAPIModelName()),
+						},
+					},
 				},
 				Required: []string{"provider"},
 			},
 		},
 		Dependencies: []string{
-			managementv1.ConnectorStorageWekaSpec{}.OpenAPIModelName()},
+			managementv1.ConnectorStorageVastSpec{}.OpenAPIModelName(), managementv1.ConnectorStorageWekaSpec{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_ConnectorStorageVastSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ConnectorStorageVastSpec is the vast block of a storage connector. Every field maps to one Data key of the backing Secret (given in each field comment); the keys shared with the weka block hold the same thing.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"endpoint": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Endpoint is the VMS management URL, https://host. Data key \"endpoints\". Required.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"username": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Username is the super admin manager the platform logs in with. Data key \"username\". Required.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"password": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Password is its password. Data key \"password\". Required on create. A credential (see the type comment): an empty value on update keeps the stored one.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"insecureSkipTLSVerify": {
+						SchemaProps: spec.SchemaProps{
+							Description: "InsecureSkipTLSVerify accepts a management certificate the platform cannot verify, as a lab with a self-signed certificate needs. Data key \"insecureSkipTLSVerify\", always stamped as \"true\" or \"false\".",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"caData": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CAData is the PEM bundle that verifies the management endpoint. Data key \"caData\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"tenantPrefix": {
+						SchemaProps: spec.SchemaProps{
+							Description: "TenantPrefix is prepended to platform tenant names on the VAST side, so several platforms can share one cluster. It cannot be changed in place while any storage account uses the connector, and the connector cannot be deleted while storage refers to it, so it is not recreated with another one either. Data key \"tenantPrefix\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"vipRange": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VIPRange is the IPv4 range the platform allocates tenant-bound VIP pools from, written as first-last, for example 11.0.0.200-11.0.0.239. Several platforms sharing one cluster need disjoint ranges. Data key \"vipRange\". Required.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"vipSubnetCIDR": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VIPSubnetCIDR is the prefix length of the subnet the VIPs live in, for example 24. Data key \"vipSubnetCIDR\". Required.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"vipsPerPool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VIPsPerPool is how many addresses each tenant's VIP pool gets. Unset, a new pool gets four per active CNode the cluster reports when the platform connects, and at least two, as VAST advises. A change applies to pools created after it; existing pools keep their addresses. The range must hold one pool per expected tenant: a tenant whose pool no longer fits is refused. Data key \"vipsPerPool\".",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+				},
+				Required: []string{"endpoint", "username", "vipRange", "vipSubnetCIDR"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_ConnectorStorageWekaClientSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ConnectorStorageWekaClientSpec is the operator's say over the WEKA client of one storage system. It lives on the connector because a tenant cluster runs one client per storage system, and the client release follows the storage system's release. A change recreates the client on every tenant cluster that attaches storage from the connector.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"operatorChartRepo": {
+						SchemaProps: spec.SchemaProps{
+							Description: "OperatorChartRepo replaces the WEKA operator chart repository, oci://quay.io/weka.io/helm, for a mirror. Data key \"clientOperatorChartRepo\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"operatorChartVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "OperatorChartVersion replaces the WEKA operator chart version the platform pins. Data key \"clientOperatorChartVersion\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"image": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Image is the client image as a full reference, quay.io/weka.io/weka-in-container:<version>. It must match the storage system's WEKA version. Data key \"clientImage\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodeSelector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSelector picks the nodes that run the client, weka.io/supports-clients=true by default. Data key \"clientNodeSelector\", stored as key=value pairs, comma separated.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"cores": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Cores is the number of client cores per node, 1 by default. Data key \"clientCores\".",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"cpuPolicy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CPUPolicy is the operator's cpuPolicy for the client: auto, shared, dedicated, dedicated_ht or manual. Empty leaves the operator's default. Data key \"clientCpuPolicy\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"dataInterface": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DataInterface is the network device of the data NIC the client takes over for DPDK, such as ens5. Data key \"clientDataInterface\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"dataSubnet": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DataSubnet selects the data NIC by the subnet it holds an address in, CIDR notation, instead of DataInterface. Data key \"clientDataSubnet\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"udpMode": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UDPMode runs the client over UDP on the node's primary NIC. It is the fallback without a data NIC, and the mode used when neither DataInterface nor DataSubnet is set. Data key \"clientUdpMode\".",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"driversDistService": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DriversDistService is where the client downloads its kernel drivers, https://drivers.weka.io by default. Data key \"clientDriversDistService\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"driversBuildId": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DriversBuildID is the kernel build id the drivers are published under for the nodes' OS, such as ubuntu26.04 or rocky9. Empty lets the drivers loader decide, which only works where it detects one. Data key \"clientDriversBuildId\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"overrides": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Overrides is YAML merged into the WekaClient spec the platform renders, for settings the connector does not model, such as network.gateway, network.netmask or network.managementIpsSelectors on hosts that need them. The platform owns wekaSecretRef, imagePullSecret and csiConfig.csiGroup and overwrites those keys. Data key \"clientOverrides\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
 	}
 }
 
@@ -10880,13 +11502,76 @@ func schema_pkg_apis_management_v1_ConnectorStorageWekaSpec(ref common.Reference
 					},
 					"tenantPrefix": {
 						SchemaProps: spec.SchemaProps{
-							Description: "TenantPrefix is prepended to platform tenant names on the WEKA side, so several platforms can share one cluster. Data key \"tenantPrefix\".",
+							Description: "TenantPrefix is prepended to platform tenant names on the WEKA side, so several platforms can share one cluster. It cannot be changed in place while any storage account uses the connector, and the connector cannot be deleted while storage refers to it, so it is not recreated with another one either. Data key \"tenantPrefix\".",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
+					"client": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Client configures the WEKA client the platform runs, through the WEKA operator, on the storage nodes of the tenant clusters that attach storage from this connector. Every field is optional and falls back to the platform's pinned default.",
+							Ref:         ref(managementv1.ConnectorStorageWekaClientSpec{}.OpenAPIModelName()),
+						},
+					},
 				},
 				Required: []string{"endpoints", "username"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.ConnectorStorageWekaClientSpec{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_ConsoleOptions(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ConsoleOptions are the connection options of machines/console and nodeclaims/console. They are for platform admins: a tenant's session refuses them. Empty values use the provider's defaults.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"method": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Method is how the provider reaches the console, for providers that offer more than one. Metal3: \"ssh\" (the default) or \"ipmi\" (Serial-over-LAN).",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"target": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Target is what the session opens: \"serial\" (the default) for the host serial console, or \"cli\" for the BMC's own command-line interface. Metal3 with method ssh only.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"port": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Port overrides the port the provider dials. Metal3 only.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"encryption": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Encryption activates IPMI Serial-over-LAN with encryption and authentication. Metal3 with method ipmi only.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
 			},
 		},
 	}
@@ -11943,153 +12628,6 @@ func schema_pkg_apis_management_v1_GroupResources(ref common.ReferenceCallback) 
 	}
 }
 
-func schema_pkg_apis_management_v1_HostValidationProfile(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "HostValidationProfile exposes the settings a kind of host has to have to platform admins.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"metadata": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
-						},
-					},
-					"spec": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(managementv1.HostValidationProfileSpec{}.OpenAPIModelName()),
-						},
-					},
-					"status": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(managementv1.HostValidationProfileStatus{}.OpenAPIModelName()),
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			managementv1.HostValidationProfileSpec{}.OpenAPIModelName(), managementv1.HostValidationProfileStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_HostValidationProfileList(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Type: []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"metadata": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
-						},
-					},
-					"items": {
-						SchemaProps: spec.SchemaProps{
-							Type: []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.HostValidationProfile{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"items"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.HostValidationProfile{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_HostValidationProfileSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Type: []string{"object"},
-				Properties: map[string]spec.Schema{
-					"displayName": {
-						SchemaProps: spec.SchemaProps{
-							Description: "DisplayName is the name that should be displayed in the UI.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"description": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Description describes what the profile is intended for.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"outOfBand": {
-						SchemaProps: spec.SchemaProps{
-							Description: "OutOfBand holds the checks the controller reads from a BMC without running anything on the machine, such as firmware settings.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.HostValidationGroup{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.HostValidationGroup{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_HostValidationProfileStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Type: []string{"object"},
-			},
-		},
-	}
-}
-
 func schema_pkg_apis_management_v1_ImageBuilder(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -13081,6 +13619,317 @@ func schema_pkg_apis_management_v1_MachineConfigTemplateStatus(ref common.Refere
 	}
 }
 
+func schema_pkg_apis_management_v1_MachineConsole(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineConsole is the serial console of a machine. Connect to it with a WebSocket (v4.channel.k8s.io) to open the console.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineConsoleList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.MachineConsole{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineConsole{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineHealth(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineHealth is what the machine's node provider reports of its health: the faults in effect now and the changes of state it recorded. A tenant reads it for the machines its tenant holds. Read-only; the platform asks the provider on every get.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.MachineHealthStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineHealthStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineHealthEvent(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineHealthEvent is one fault or change of state of a machine.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"source": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Source names the system that reported the event, such as NICo.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"time": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Time is when the fault began or the state changed. Unset when the source does not say.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"type": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Type is Alert for a fault in effect now, or StatusChange for a recorded change of state.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"severity": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Severity is Critical, Warning or Info. Critical takes the machine out of service or keeps it from being used.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"machine": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machine is the name of the Machine the event is about.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"reason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Reason is the source's short name for the event: a health probe, such as HeartbeatTimeout, or a machine status, such as Error.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"component": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Component is the part of the machine the event is about, such as BMC or an agent on the DPU. Empty when it is the machine as a whole.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message says what happened.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"classifications": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Classifications are the source's own categories of the event, such as PreventAllocations.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"source", "type", "severity", "machine"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineHealthList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.MachineHealth{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineHealth{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineHealthStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineHealthStatus is the machine's health report.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"source": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Source names the system that reported the health, such as NICo.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"observedAt": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ObservedAt is when the source last assessed the machine. Unset when the source does not say.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"retrievedAt": {
+						SchemaProps: spec.SchemaProps{
+							Description: "RetrievedAt is when the platform read the report from the source.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"events": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Events are the faults in effect now (type Alert), then the recorded changes of state (type StatusChange), newest first. Empty when the source reports neither.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.MachineHealthEvent{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"retrievedAt"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineHealthEvent{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
 func schema_pkg_apis_management_v1_MachineList(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -13126,6 +13975,324 @@ func schema_pkg_apis_management_v1_MachineList(ref common.ReferenceCallback) com
 		},
 		Dependencies: []string{
 			managementv1.Machine{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineNetworkMetrics(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineNetworkMetrics are recent network samples of a machine's DPUs: the latency and loss of their pings to the other DPUs, and the packets and drops of their ports. A tenant reads them for the machines its tenant holds. Read-only; the platform reads the metrics store on every get.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.MachineNetworkMetricsStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineNetworkMetricsStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineNetworkMetricsList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.MachineNetworkMetrics{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineNetworkMetrics{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineNetworkMetricsOptions(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineNetworkMetricsOptions are the query parameters of machines/network-metrics: how far back the samples go and how far apart they are. Zero values take the defaults.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"windowSeconds": {
+						SchemaProps: spec.SchemaProps{
+							Description: "WindowSeconds is how far back from now the samples go: 900 when unset, at least 60 and at most 21600 (6 hours).",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"stepSeconds": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StepSeconds is the time between two samples: 30 when unset, at least 10 and at most the window. A step that would give more than 1000 samples per series is raised to fit.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineNetworkMetricsStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineNetworkMetricsStatus holds the series of the machine's DPUs over the requested window.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"source": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Source names the system the samples come from, such as NICo DPU telemetry.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"telemetryNamespace": {
+						SchemaProps: spec.SchemaProps{
+							Description: "TelemetryNamespace names the family of the series, such as NICo/DPU.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"retrievedAt": {
+						SchemaProps: spec.SchemaProps{
+							Description: "RetrievedAt is when the platform read the samples.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"windowSeconds": {
+						SchemaProps: spec.SchemaProps{
+							Description: "WindowSeconds is how far back from RetrievedAt the samples go.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"stepSeconds": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StepSeconds is the time between two samples of a series.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"dpus": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DPUs are the source's IDs of the machine's DPUs.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"series": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Series are the samples per DPU, and per port for the packet series. A DPU that reported nothing in the window has none.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.MachineNetworkSeries{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"retrievedAt", "windowSeconds", "stepSeconds"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineNetworkSeries{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineNetworkSample(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineNetworkSample is one value of a series.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"time": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Time of the sample.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"value": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Value is a decimal number in the series' unit.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"time", "value"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineNetworkSeries(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineNetworkSeries is one metric of one DPU over the window.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is latency, packet-loss, rx-packets, tx-packets, rx-drops or tx-drops.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"category": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Category is Performance (latency, packet-loss) or Packet (packets and drops of a port).",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"unit": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Unit of the values: ms, percent or packets/s.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"source": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Source is the metric the series is computed from.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"dpu": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DPU is the source's ID of the DPU the series is about.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"device": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Device is the DPU port of a packet series, such as p0. Empty for the others.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"samples": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Samples are the values over the window, oldest first.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.MachineNetworkSample{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"name", "category", "unit", "source", "dpu"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineNetworkSample{}.OpenAPIModelName()},
 	}
 }
 
@@ -13217,23 +14384,188 @@ func schema_pkg_apis_management_v1_MachineStatus(ref common.ReferenceCallback) c
 							Format:      "",
 						},
 					},
+					"console": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Console says whether the platform can open the machine's serial console through machines/console. The provider fills it during inventory sync. Empty when the provider does not offer serial consoles.",
+							Ref:         ref(apisstoragev1.MachineConsoleStatus{}.OpenAPIModelName()),
+						},
+					},
 					"lastSyncTime": {
 						SchemaProps: spec.SchemaProps{
 							Description: "LastSyncTime is when this state was last confirmed against the provider.",
 							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
 						},
 					},
-					"hostValidation": {
+					"validation": {
 						SchemaProps: spec.SchemaProps{
-							Description: "HostValidation records the checks the platform ran on the machine, which the HostValidated condition was decided from. The inventory sync keeps it, as the provider knows nothing of it, but a machine the sync recreates because its identity changed starts without it.",
-							Ref:         ref(apisstoragev1.MachineHostValidationStatus{}.OpenAPIModelName()),
+							Description: "Validation records the checks the platform ran on the machine, which the Validated condition was decided from. The inventory sync keeps it, as the provider knows nothing of it, but a machine the sync recreates because its identity changed starts without it.",
+							Ref:         ref(apisstoragev1.MachineValidationStatus{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.MachineHardware{}.OpenAPIModelName(), apisstoragev1.MachineHostValidationStatus{}.OpenAPIModelName(), apisstoragev1.MachineSystem{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.MachineConsoleStatus{}.OpenAPIModelName(), apisstoragev1.MachineHardware{}.OpenAPIModelName(), apisstoragev1.MachineSystem{}.OpenAPIModelName(), apisstoragev1.MachineValidationStatus{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineValidationProfile(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationProfile exposes the settings a kind of machine has to have to platform admins.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.MachineValidationProfileSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.MachineValidationProfileStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineValidationProfileSpec{}.OpenAPIModelName(), managementv1.MachineValidationProfileStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineValidationProfileList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.MachineValidationProfile{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.MachineValidationProfile{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineValidationProfileSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DisplayName is the name that should be displayed in the UI.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"description": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Description describes what the profile is intended for.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"machines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machines are the machines the profile applies to across all node providers. Unset selects no machine, and an empty selector selects every machine.",
+							Ref:         ref(apisstoragev1.MachineSelection{}.OpenAPIModelName()),
+						},
+					},
+					"outOfBand": {
+						SchemaProps: spec.SchemaProps{
+							Description: "OutOfBand holds the checks the controller reads from a BMC without running anything on the machine, such as firmware settings.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineValidationGroup{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"inBand": {
+						SchemaProps: spec.SchemaProps{
+							Description: "InBand is the check that runs a workload on the machine, such as a burn-in test. It runs on the machines of a node provider with a validation tier, in that tier's validation cluster. A machine of a node provider without a validation tier does not run it.",
+							Ref:         ref(apisstoragev1.MachineValidationInBand{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineSelection{}.OpenAPIModelName(), apisstoragev1.MachineValidationGroup{}.OpenAPIModelName(), apisstoragev1.MachineValidationInBand{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineValidationProfileStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+			},
+		},
 	}
 }
 
@@ -13952,6 +15284,89 @@ func schema_pkg_apis_management_v1_NodeClaim(ref common.ReferenceCallback) commo
 	}
 }
 
+func schema_pkg_apis_management_v1_NodeClaimConsole(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NodeClaimConsole is the serial console of the machine or virtual machine behind a node claim. Connect to it with a WebSocket (v4.channel.k8s.io) to open the console.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeClaimConsoleList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeClaimConsole{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeClaimConsole{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
 func schema_pkg_apis_management_v1_NodeClaimData(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -14290,11 +15705,17 @@ func schema_pkg_apis_management_v1_NodeClaimStatus(ref common.ReferenceCallback)
 							Ref:         ref(apisstoragev1.NodeClaimPower{}.OpenAPIModelName()),
 						},
 					},
+					"nvLink": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NVLink describes the NVLink state of the machine backing the claim.",
+							Ref:         ref(apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.NodeClaimPower{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName(), apisstoragev1.NodeClaimPower{}.OpenAPIModelName()},
 	}
 }
 
@@ -15958,11 +17379,17 @@ func schema_pkg_apis_management_v1_OSImageSpec(ref common.ReferenceCallback) com
 							Format:      "",
 						},
 					},
+					"source": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Source is where every provider fetches the image from. It wins over the image source properties and is mutually exclusive with ConnectorRef. Immutable once set.",
+							Ref:         ref(apisstoragev1.OSImageSource{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.OSImageSource{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
 	}
 }
 
@@ -17967,6 +19394,20 @@ func schema_pkg_apis_management_v1_ProjectSpec(ref common.ReferenceCallback) com
 							},
 						},
 					},
+					"allowedMachines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "AllowedMachines restricts which Machines the NodeClaims of this project are placed on. An entry is an exact Machine name (\"metal3.bare-metal-1\") or a provider wildcard (\"metal3.*\"). It only narrows the machines the project's tenant may use, and it reserves nothing: a project without the list can still take a listed machine. If unset (nil), all Machines are allowed; an empty list disallows all Machines.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.AllowedMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
 					"defaultNodeProfile": {
 						SchemaProps: spec.SchemaProps{
 							Description: "DefaultNodeProfile is the default NodeProfile applied to nodes in this project when none is selected explicitly. It is overridden by the vCluster-level privateNodes.defaultProfile and by per-node/per-pool selection, and is validated against allowedNodeProfiles.",
@@ -18038,7 +19479,7 @@ func schema_pkg_apis_management_v1_ProjectSpec(ref common.ReferenceCallback) com
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.AllowedCluster{}.OpenAPIModelName(), apisstoragev1.AllowedNetworkEnvironment{}.OpenAPIModelName(), apisstoragev1.AllowedNodeProfile{}.OpenAPIModelName(), apisstoragev1.AllowedNodeType{}.OpenAPIModelName(), apisstoragev1.AllowedRunner{}.OpenAPIModelName(), apisstoragev1.AllowedTemplate{}.OpenAPIModelName(), apisstoragev1.Member{}.OpenAPIModelName(), apisstoragev1.NamespacePattern{}.OpenAPIModelName(), apisstoragev1.ProjectNamespaceTemplate{}.OpenAPIModelName(), apisstoragev1.Quotas{}.OpenAPIModelName(), apisstoragev1.RequirePreset{}.OpenAPIModelName(), apisstoragev1.RequireTemplate{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VaultIntegrationSpec{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.AllowedCluster{}.OpenAPIModelName(), apisstoragev1.AllowedMachine{}.OpenAPIModelName(), apisstoragev1.AllowedNetworkEnvironment{}.OpenAPIModelName(), apisstoragev1.AllowedNodeProfile{}.OpenAPIModelName(), apisstoragev1.AllowedNodeType{}.OpenAPIModelName(), apisstoragev1.AllowedRunner{}.OpenAPIModelName(), apisstoragev1.AllowedTemplate{}.OpenAPIModelName(), apisstoragev1.Member{}.OpenAPIModelName(), apisstoragev1.NamespacePattern{}.OpenAPIModelName(), apisstoragev1.ProjectNamespaceTemplate{}.OpenAPIModelName(), apisstoragev1.Quotas{}.OpenAPIModelName(), apisstoragev1.RequirePreset{}.OpenAPIModelName(), apisstoragev1.RequireTemplate{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VaultIntegrationSpec{}.OpenAPIModelName()},
 	}
 }
 
@@ -18145,11 +19586,32 @@ func schema_pkg_apis_management_v1_ProjectTemplates(ref common.ReferenceCallback
 							},
 						},
 					},
+					"defaultSlurmTemplate": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DefaultSlurmTemplate is the default Slurm template for the project",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"slurmTemplates": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmTemplates holds all the allowed Slurm templates",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.SlurmTemplate{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			managementv1.SpaceTemplate{}.OpenAPIModelName(), managementv1.VirtualClusterTemplate{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+			managementv1.SlurmTemplate{}.OpenAPIModelName(), managementv1.SpaceTemplate{}.OpenAPIModelName(), managementv1.VirtualClusterTemplate{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
 	}
 }
 
@@ -19217,6 +20679,35 @@ func schema_pkg_apis_management_v1_Self(ref common.ReferenceCallback) common.Ope
 	}
 }
 
+func schema_pkg_apis_management_v1_SelfLinuxUser(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the Linux user name, the same on every Slurm instance of the tenant.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"uid": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UID is the Linux user ID, also the GID of the user's private group.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+				},
+				Required: []string{"name", "uid"},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_management_v1_SelfList(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -19294,6 +20785,12 @@ func schema_pkg_apis_management_v1_SelfStatus(ref common.ReferenceCallback) comm
 						SchemaProps: spec.SchemaProps{
 							Description: "The name of the currently logged in user",
 							Ref:         ref(managementv1.UserInfo{}.OpenAPIModelName()),
+						},
+					},
+					"linuxUser": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LinuxUser is the Linux account of the user on the Slurm instances of its tenant. Unset for team sessions and when the Linux name or ID of the user is unusable.",
+							Ref:         ref(managementv1.SelfLinuxUser{}.OpenAPIModelName()),
 						},
 					},
 					"team": {
@@ -19390,7 +20887,7 @@ func schema_pkg_apis_management_v1_SelfStatus(ref common.ReferenceCallback) comm
 			},
 		},
 		Dependencies: []string{
-			managementv1.UserInfo{}.OpenAPIModelName(), apisstoragev1.AccessKeyScope{}.OpenAPIModelName(), apisstoragev1.EntityInfo{}.OpenAPIModelName()},
+			managementv1.SelfLinuxUser{}.OpenAPIModelName(), managementv1.UserInfo{}.OpenAPIModelName(), apisstoragev1.AccessKeyScope{}.OpenAPIModelName(), apisstoragev1.EntityInfo{}.OpenAPIModelName()},
 	}
 }
 
@@ -19584,6 +21081,1278 @@ func schema_pkg_apis_management_v1_SelfSubjectAccessReviewStatus(ref common.Refe
 		},
 		Dependencies: []string{
 			authorizationv1.SubjectAccessReviewStatus{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmCluster(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmCluster holds the SlurmCluster information",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.SlurmClusterSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.SlurmClusterStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmClusterSpec{}.OpenAPIModelName(), managementv1.SlurmClusterStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmClusterList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.SlurmCluster{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmCluster{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmClusterMemberTeam(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the Team object name.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"uid": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UID is the Team metadata.uid.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"linuxName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LinuxName is the Linux group name, set when the team is rendered.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"linuxGID": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LinuxGID is the tenant-wide Linux GID, set when the team is rendered.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"skipReason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SkipReason says why the team gets no Linux group.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name", "uid"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmClusterMemberUser(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the User object name.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"uid": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UID is the User metadata.uid.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"teams": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Teams the user is in among the owner team and the spec.access teams, sorted.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"sudo": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Sudo is true when the user may create slurmclusters/sudo.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"sshKeys": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SSHKeys are the keys the user owns, never team-owned keys, normalized, deduplicated, sorted.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"linuxName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LinuxName is the Linux account name, set when the user is rendered or its only skip reason is NoSSHKey.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"linuxUID": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LinuxUID is the tenant-wide Linux UID, set when the user is rendered or its only skip reason is NoSSHKey.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"skipReason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SkipReason says why the user gets no Linux account.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name", "uid"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmClusterMembers(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmClusterMembers lists the users who may log in to a slurm cluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"users": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Users who may log in, sorted by name. Users without an SSH key have skipReason NoSSHKey.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.SlurmClusterMemberUser{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"teams": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Teams are the union of users[].teams of users with an SSH key, sorted by name.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.SlurmClusterMemberTeam{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmClusterMemberTeam{}.OpenAPIModelName(), managementv1.SlurmClusterMemberUser{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmClusterMembersList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.SlurmClusterMembers{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmClusterMembers{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmClusterSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmClusterSpec holds the specification",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DisplayName is the name that should be displayed in the UI",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"description": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Description describes a slurm cluster",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"owner": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Owner holds the owner of this object",
+							Ref:         ref(apisstoragev1.UserOrTeam{}.OpenAPIModelName()),
+						},
+					},
+					"access": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Access grants users and teams rights on the slurm cluster; create on the ssh subresource lets them log in. Users [\"*\"] means every user the tenant can see. SSH goes to the owner, Project Admins and these grantees.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.Access{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"templateRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "TemplateRef holds the slurm template reference",
+							Ref:         ref(apisstoragev1.TemplateRef{}.OpenAPIModelName()),
+						},
+					},
+					"slurmConf": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmConf sets allowlisted cluster-level slurm.conf keys, key by key over the template's defaults.slurmConf.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.TemplateRef{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmClusterStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmClusterStatus holds the status",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"phase": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Phase describes the current phase the slurm cluster is in",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"reason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Reason describes the reason in machine-readable form why the cluster is in the current phase",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message describes the reason in human-readable form why the cluster is in the current phase",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"conditions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Conditions holds several conditions the slurm cluster might be in",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(storagev1.Condition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"slurm": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Slurm is the resolved template definition, without the SlurmNodeSets and SlurmPartitions.",
+							Ref:         ref(apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName()),
+						},
+					},
+					"slurmVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmVersion is the Slurm version of the resolved template.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"templateVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "TemplateVersion is the SlurmTemplate version of the last Slurm stack that deployed. It moves once the stack rendered from that version is ready. Empty for a template without versions.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"clusterName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ClusterName is the Slurm ClusterName, set once on first reconcile and never changed.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"virtualClusterTemplate": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VirtualClusterTemplate is the VirtualClusterTemplate the tenant cluster was created from.",
+							Ref:         ref(apisstoragev1.SlurmVirtualClusterTemplateStatus{}.OpenAPIModelName()),
+						},
+					},
+					"virtualClusterInstanceRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VirtualClusterInstanceRef is the tenant cluster instance backing this slurm cluster.",
+							Ref:         ref(apisstoragev1.SlurmVirtualClusterInstanceRef{}.OpenAPIModelName()),
+						},
+					},
+					"stackInstanceRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StackInstanceRef is the name of the internal stack instance deploying the slurm-operator and slurm charts.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"hostingCluster": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostingCluster is the control plane cluster that hosts the tenant cluster.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"kubeDNSIP": {
+						SchemaProps: spec.SchemaProps{
+							Description: "KubeDNSIP is the ClusterIP of kube-system/kube-dns in the tenant cluster, the nameserver of the Slurm worker and login pods. Written by the agent.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"loginAddress": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LoginAddress is where users reach the login node with ssh. Written by the agent.",
+							Ref:         ref(apisstoragev1.SlurmLoginAddress{}.OpenAPIModelName()),
+						},
+					},
+					"nodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSets mirror the SlurmNodeSets of the cluster, sorted by name.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmClusterNodeSetStatus{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"partitions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Partitions are the partitions rendered into slurm.conf, sorted by name.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmClusterPartitionStatus{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"ignoreReconciliation": {
+						SchemaProps: spec.SchemaProps{
+							Description: "IgnoreReconciliation tells the controller to ignore reconciliation for this cluster.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"canUse": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CanUse specifies if the requester can use the cluster",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"canUpdate": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CanUpdate specifies if the requester can update the cluster",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"canSSH": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CanSSH specifies if the requester may create slurmclusters/ssh, i.e. log in to the cluster",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"canSudo": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CanSudo specifies if the requester may create slurmclusters/sudo",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.SlurmClusterNodeSetStatus{}.OpenAPIModelName(), apisstoragev1.SlurmClusterPartitionStatus{}.OpenAPIModelName(), apisstoragev1.SlurmLoginAddress{}.OpenAPIModelName(), apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName(), apisstoragev1.SlurmVirtualClusterInstanceRef{}.OpenAPIModelName(), apisstoragev1.SlurmVirtualClusterTemplateStatus{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmNodeSet(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSet holds the SlurmNodeSet information",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.SlurmNodeSetSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.SlurmNodeSetStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmNodeSetSpec{}.OpenAPIModelName(), managementv1.SlurmNodeSetStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmNodeSetList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.SlurmNodeSet{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmNodeSet{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmNodeSetSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSetSpec holds the specification",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"clusterRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ClusterRef is the SlurmCluster the NodeSet belongs to. Immutable.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmClusterRef{}.OpenAPIModelName()),
+						},
+					},
+					"owner": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Owner holds the owner of this object. Defaulted to the creator, immutable.",
+							Ref:         ref(apisstoragev1.UserOrTeam{}.OpenAPIModelName()),
+						},
+					},
+					"access": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Access to the slurm node set object itself",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.Access{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"slurmName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmName is the NodeSet name in Slurm, a DNS-1123 label of at most 40 characters, unique per cluster. Empty uses metadata.name. Immutable.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodePool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodePool brings the NodeSet its own nodes: the platform creates a static node pool for the cluster's tenant cluster and selects its nodes. Mutually exclusive with nodeSelector.",
+							Ref:         ref(apisstoragev1.SlurmNodeSetNodePool{}.OpenAPIModelName()),
+						},
+					},
+					"nodeSelector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSelector selects nodes the tenant cluster brings itself. Mutually exclusive with nodePool.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"features": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Features are Slurm node Features, e.g. for sbatch --constraint. A feature may not name another NodeSet, ALL or all-gpus.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"weight": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Weight is the Slurm node Weight: among nodes that fit a job, the lowest weight is used first. At least 1.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"partition": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Partition renders the per-NodeSet partition named like the NodeSet. Defaults to true.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"clusterRef"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.SlurmClusterRef{}.OpenAPIModelName(), apisstoragev1.SlurmNodeSetNodePool{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmNodeSetStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSetStatus holds the status",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"conditions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Conditions holds several conditions the slurm node set might be in",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(storagev1.Condition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"hostingCluster": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostingCluster is the control plane cluster that hosts the cluster's tenant cluster.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodePool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodePool is the name of the NodePool the platform created for the NodeSet.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodeTypes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeTypes are the NodeTypes the pool's nodes may land on, sorted.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"gpusPerNode": {
+						SchemaProps: spec.SchemaProps{
+							Description: "GpusPerNode is the resolved GPU count per node. The agent writes it for nodeSelector NodeSets.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"readyReplicas": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ReadyReplicas is the number of ready slurmd pods. Written by the agent.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"renderedHash": {
+						SchemaProps: spec.SchemaProps{
+							Description: "RenderedHash is the hash of the NodeSet values last handed to the stack.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"stackGeneration": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StackGeneration is the StackInstance generation that carries RenderedHash.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"renderedGeneration": {
+						SchemaProps: spec.SchemaProps{
+							Description: "RenderedGeneration is the NodeSet generation RenderedHash was rendered from.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			storagev1.Condition{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmPartition(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmPartition holds the SlurmPartition information",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.SlurmPartitionSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.SlurmPartitionStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmPartitionSpec{}.OpenAPIModelName(), managementv1.SlurmPartitionStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmPartitionList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.SlurmPartition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmPartition{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmPartitionSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmPartitionSpec holds the specification",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"clusterRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ClusterRef is the SlurmCluster the partition belongs to. Immutable.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmClusterRef{}.OpenAPIModelName()),
+						},
+					},
+					"slurmName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmName is the partition name in Slurm. Empty uses metadata.name. A name of an implicit partition (all, all-gpus, a NodeSet name) only overrides its config and needs empty nodeSets.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSets are the Slurm names of the NodeSets in the partition. Empty selects every node.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"default": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Default makes this the default partition. At most one per cluster.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"config": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Config holds allowlisted partition keys, e.g. MaxTime: \"01:00:00\".",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"clusterRef"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmClusterRef{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmPartitionStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmPartitionStatus holds the status",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"conditions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Conditions holds several conditions the slurm partition might be in",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(storagev1.Condition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"hostingCluster": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostingCluster is the control plane cluster that hosts the cluster's tenant cluster.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"missingNodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MissingNodeSets are referenced NodeSets that do not exist; the partition renders without them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			storagev1.Condition{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmTemplate(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmTemplate holds the information",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.SlurmTemplateSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.SlurmTemplateStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmTemplateSpec{}.OpenAPIModelName(), managementv1.SlurmTemplateStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmTemplateList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.SlurmTemplate{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.SlurmTemplate{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmTemplateSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmTemplateSpec holds the specification",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DisplayName is the name that is shown in the UI",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"description": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Description describes the slurm template",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"owner": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Owner holds the owner of this object",
+							Ref:         ref(apisstoragev1.UserOrTeam{}.OpenAPIModelName()),
+						},
+					},
+					"template": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Template holds the slurm template",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName()),
+						},
+					},
+					"versions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Versions are different versions of the template that can be referenced as well",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmTemplateVersion{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"access": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Access holds the access rights for users and teams",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.Access{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName(), apisstoragev1.SlurmTemplateVersion{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_SlurmTemplateStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmTemplateStatus holds the status",
+				Type:        []string{"object"},
+			},
+		},
 	}
 }
 
@@ -20636,263 +23405,6 @@ func schema_pkg_apis_management_v1_StackInstanceStatus(ref common.ReferenceCallb
 	}
 }
 
-func schema_pkg_apis_management_v1_StackInstanceView(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackInstanceView renders the detail page of one object that a stack declares in spec.ui. The caller posts the object to show; the platform reads it and its relations on the destination as the caller, and returns the declared cards with their values filled in.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"metadata": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
-						},
-					},
-					"spec": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(managementv1.StackInstanceViewSpec{}.OpenAPIModelName()),
-						},
-					},
-					"status": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(managementv1.StackInstanceViewStatus{}.OpenAPIModelName()),
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			managementv1.StackInstanceViewSpec{}.OpenAPIModelName(), managementv1.StackInstanceViewStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackInstanceViewList(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Type: []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"metadata": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
-						},
-					},
-					"items": {
-						SchemaProps: spec.SchemaProps{
-							Type: []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackInstanceView{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"items"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.StackInstanceView{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackInstanceViewSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackInstanceViewSpec names what to show. Without a resource, the view lists the resources the stack declares, so a client can build its navigation. With a resource and no name, it lists the objects of a resource that declares columns. With both, it renders one object's detail page.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"resource": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Resource is the name of a resource in the stack's spec.ui.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"namespace": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Namespace is the namespace of the object on the destination. In a list, it limits the list to that namespace.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name is the name of the object.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"action": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Action names an action of the resource to run on the object.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"parameters": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Parameters are the values for the action's parameters, as text. The platform converts them to the declared types and rejects a value that does not convert.",
-							Type:        []string{"object"},
-							AdditionalProperties: &spec.SchemaOrBool{
-								Allows: true,
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-									},
-								},
-							},
-						},
-					},
-					"form": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Form asks for the create or edit form of the resource. With Object, it creates the object named by namespace and name, or replaces the spec of that object.\n\nPossible enum values:\n - `\"Create\"`\n - `\"Edit\"`",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Create", "Edit"},
-						},
-					},
-					"object": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Object is the submitted spec as JSON.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackInstanceViewStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackInstanceViewStatus holds the declared resources, or the rendered detail page.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"resources": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Resources are the resources the stack declares, as the destination serves them.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewResource{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"cards": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Cards are the declared cards whose condition holds, in order, with their values.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewCard{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"items": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Items are the listed objects, each with one cell per declared column.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewItem{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"actions": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Actions are the actions offered on the shown object, with their parameter defaults.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewAction{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"result": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Result says what a run action or a submitted form changed.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"form": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Form is the requested form.",
-							Ref:         ref(managementv1.StackViewForm{}.OpenAPIModelName()),
-						},
-					},
-					"app": {
-						SchemaProps: spec.SchemaProps{
-							Description: "App describes the stack as an app of the platform UI. The view sets it with Resources.",
-							Ref:         ref(managementv1.StackViewApp{}.OpenAPIModelName()),
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			managementv1.StackViewAction{}.OpenAPIModelName(), managementv1.StackViewApp{}.OpenAPIModelName(), managementv1.StackViewCard{}.OpenAPIModelName(), managementv1.StackViewForm{}.OpenAPIModelName(), managementv1.StackViewItem{}.OpenAPIModelName(), managementv1.StackViewResource{}.OpenAPIModelName()},
-	}
-}
-
 func schema_pkg_apis_management_v1_StackTemplate(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -21058,12 +23570,6 @@ func schema_pkg_apis_management_v1_StackTemplateSpec(ref common.ReferenceCallbac
 							},
 						},
 					},
-					"ui": {
-						SchemaProps: spec.SchemaProps{
-							Description: "UI declares the resources the stack adds to the platform UI on its destination.",
-							Ref:         ref(apisstoragev1.StackUI{}.OpenAPIModelName()),
-						},
-					},
 					"owner": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Owner holds the owner of this object",
@@ -21088,7 +23594,7 @@ func schema_pkg_apis_management_v1_StackTemplateSpec(ref common.ReferenceCallbac
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.AppParameter{}.OpenAPIModelName(), apisstoragev1.StackPublishedOutput{}.OpenAPIModelName(), apisstoragev1.StackTask{}.OpenAPIModelName(), apisstoragev1.StackUI{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.AppParameter{}.OpenAPIModelName(), apisstoragev1.StackPublishedOutput{}.OpenAPIModelName(), apisstoragev1.StackTask{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
 	}
 }
 
@@ -21100,660 +23606,6 @@ func schema_pkg_apis_management_v1_StackTemplateStatus(ref common.ReferenceCallb
 				Type:        []string{"object"},
 			},
 		},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewAction(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewAction is one action offered on the shown object.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"confirm": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-					"destructive": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Destructive marks a delete, so a client can style it.",
-							Default:     false,
-							Type:        []string{"boolean"},
-							Format:      "",
-						},
-					},
-					"primary": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Primary marks the main action of the page.",
-							Default:     false,
-							Type:        []string{"boolean"},
-							Format:      "",
-						},
-					},
-					"parameters": {
-						SchemaProps: spec.SchemaProps{
-							Type: []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewParameter{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"name", "label", "destructive", "primary"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.StackViewParameter{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewApp(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewApp is what a client needs to show a stack as an app: its identity across installations, its name and icon, and where it appears.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"template": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Template is the StackTemplate the stack uses. Installations of the same template are one app in a project. Empty for a stack with an inline template.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"displayName": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"description": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-					"icon": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-					"placements": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Placements are the declared placements, or Cluster when the stack declares none.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-										Enum:    []interface{}{"Cluster", "Project"},
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"displayName", "placements"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewCard(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewCard is one rendered card: rows, a timeline or a log.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"title": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"type": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Possible enum values:\n - `\"Logs\"`\n - `\"Rows\"`\n - `\"Timeline\"`",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Logs", "Rows", "Timeline"},
-						},
-					},
-					"rows": {
-						SchemaProps: spec.SchemaProps{
-							Type: []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewRow{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"events": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Events are the timeline entries, newest first.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewEvent{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"logs": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Logs is the log of a logs card.",
-							Ref:         ref(managementv1.StackViewLogs{}.OpenAPIModelName()),
-						},
-					},
-					"error": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Error says why a timeline or a log could not be read.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"title", "type"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.StackViewEvent{}.OpenAPIModelName(), managementv1.StackViewLogs{}.OpenAPIModelName(), managementv1.StackViewRow{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewCondition(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewCondition is one Kubernetes condition of the shown object.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"type": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"status": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"reason": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-					"message": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-				},
-				Required: []string{"type", "status"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewEvent(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewEvent is one Kubernetes event on a timeline.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"type": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Type is Normal or Warning.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"reason": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"message": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-					"object": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Object is the kind and name the event is about, for example \"Pod/python-pool-7xk2p\".",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"time": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Time is when the event last happened, in RFC 3339.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"count": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Count is how often the event happened.",
-							Default:     0,
-							Type:        []string{"integer"},
-							Format:      "int32",
-						},
-					},
-				},
-				Required: []string{"type", "reason", "object", "time", "count"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewForm(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewForm is a spec form: the schema, the declared groups and the data to start from.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"schema": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Schema is the JSON Schema of the spec, as JSON.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"groups": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Groups are the declared groups. Without them, a client shows every field in schema order.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUIFormGroup{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"data": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Data is the current spec for an edit, as JSON.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"schema"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.StackUIFormGroup{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewItem(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewItem is one listed object.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"namespace": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"cells": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Cells follow the order of the declared columns.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewRow{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"name"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.StackViewRow{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewLogs(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewLogs is the end of one container log.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"pod": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"container": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"lines": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-				},
-				Required: []string{"pod", "container"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewParameter(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewParameter is one input of an offered action.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"type": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Possible enum values:\n - `\"Boolean\"`\n - `\"Number\"`\n - `\"String\"`",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Boolean", "Number", "String"},
-						},
-					},
-					"required": {
-						SchemaProps: spec.SchemaProps{
-							Default: false,
-							Type:    []string{"boolean"},
-							Format:  "",
-						},
-					},
-					"value": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Value is the initial value as text, from the declared default.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"name", "label", "type", "required"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewResource(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewResource is a declared resource with the kind and scope the destination reports.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"icon": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-					"group": {
-						SchemaProps: spec.SchemaProps{
-							Type:   []string{"string"},
-							Format: "",
-						},
-					},
-					"version": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"resource": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is empty when the destination does not serve the resource.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"namespaced": {
-						SchemaProps: spec.SchemaProps{
-							Default: false,
-							Type:    []string{"boolean"},
-							Format:  "",
-						},
-					},
-					"columns": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Columns are the labels of the declared columns. Without them, a client lists the resource with the printer columns of its kind.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-									},
-								},
-							},
-						},
-					},
-					"hasForm": {
-						SchemaProps: spec.SchemaProps{
-							Description: "HasForm says the resource declares create and edit forms.",
-							Default:     false,
-							Type:        []string{"boolean"},
-							Format:      "",
-						},
-					},
-					"error": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Error says why the destination does not serve the resource, for example a missing CRD.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"name", "label", "version", "resource", "namespaced", "hasForm"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_management_v1_StackViewRow(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackViewRow is one rendered row. Values holds one entry per matched object; it is empty when the path selects nothing.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Default: "",
-							Type:    []string{"string"},
-							Format:  "",
-						},
-					},
-					"widget": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Possible enum values:\n - `\"Badge\"` shows the value as a status badge.\n - `\"Conditions\"` shows a list of Kubernetes conditions as chips.\n - `\"Link\"` shows the value as a link to an object of the LinkTo resource.\n - `\"Mono\"` shows the value in a monospace font.\n - `\"Text\"` shows the value as text.\n - `\"Time\"` shows an RFC 3339 time as a relative time.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Badge", "Conditions", "Link", "Mono", "Text", "Time"},
-						},
-					},
-					"values": {
-						SchemaProps: spec.SchemaProps{
-							Type: []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-									},
-								},
-							},
-						},
-					},
-					"tones": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Tones holds the declared tone of each shown value that has one.",
-							Type:        []string{"object"},
-							AdditionalProperties: &spec.SchemaOrBool{
-								Allows: true,
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-										Enum:    []interface{}{"Danger", "Info", "Neutral", "Success", "Warning"},
-									},
-								},
-							},
-						},
-					},
-					"linkTo": {
-						SchemaProps: spec.SchemaProps{
-							Description: "LinkTo is the stack resource that Link values point to.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"conditions": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Conditions holds the conditions for the Conditions widget.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.StackViewCondition{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"error": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Error says why the row has no value, for example a relation the caller may not read.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"label", "widget"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.StackViewCondition{}.OpenAPIModelName()},
 	}
 }
 
@@ -22004,7 +23856,7 @@ func schema_pkg_apis_management_v1_StorageAccountSpec(ref common.ReferenceCallba
 					},
 					"profile": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Profile names the StorageProfile whose tenant-level documents seed Weka at creation when Weka is empty. Informational afterwards.",
+							Description: "Profile names the StorageProfile whose tenant-level documents seed Weka or Vast at creation when both are empty. Informational afterwards.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -22013,6 +23865,12 @@ func schema_pkg_apis_management_v1_StorageAccountSpec(ref common.ReferenceCallba
 						SchemaProps: spec.SchemaProps{
 							Description: "Weka is this tenant's copy of the tenant-level WEKA documents, filled from the profile when the StorageAccount is created and editable per customer from then on.",
 							Ref:         ref(apisstoragev1.WekaTenantSection{}.OpenAPIModelName()),
+						},
+					},
+					"vast": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Vast is this tenant's copy of the tenant-level VAST documents, filled from the profile when the StorageAccount is created and editable per customer from then on.",
+							Ref:         ref(apisstoragev1.VastTenantSection{}.OpenAPIModelName()),
 						},
 					},
 					"deletionPolicy": {
@@ -22034,7 +23892,7 @@ func schema_pkg_apis_management_v1_StorageAccountSpec(ref common.ReferenceCallba
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.WekaTenantSection{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VastTenantSection{}.OpenAPIModelName(), apisstoragev1.WekaTenantSection{}.OpenAPIModelName()},
 	}
 }
 
@@ -22234,6 +24092,13 @@ func schema_pkg_apis_management_v1_StorageProfileSpec(ref common.ReferenceCallba
 							Format:      "",
 						},
 					},
+					"description": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Description is a short summary of the tier, shown next to the display name in the admin profile picker and list. Keep the storage vendor out of it, as out of the profile name.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
 					"owner": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Owner holds the owner of this object",
@@ -22264,7 +24129,7 @@ func schema_pkg_apis_management_v1_StorageProfileSpec(ref common.ReferenceCallba
 					},
 					"protocols": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs, smb, s3 or block, one or several for the same data. WEKA serves posix today.",
+							Description: "Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs, smb, s3 or block, one or several for the same data. WEKA serves posix today, VAST nfs.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
@@ -22283,12 +24148,18 @@ func schema_pkg_apis_management_v1_StorageProfileSpec(ref common.ReferenceCallba
 							Ref:         ref(apisstoragev1.WekaStorageSection{}.OpenAPIModelName()),
 						},
 					},
+					"vast": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Vast is the VAST object model for this tier. Set when the connector's provider is vast.",
+							Ref:         ref(apisstoragev1.VastStorageSection{}.OpenAPIModelName()),
+						},
+					},
 				},
 				Required: []string{"connectorRef"},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.WekaStorageSection{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VastStorageSection{}.OpenAPIModelName(), apisstoragev1.WekaStorageSection{}.OpenAPIModelName()},
 	}
 }
 
@@ -22469,9 +24340,22 @@ func schema_pkg_apis_management_v1_StorageVolumeSpec(ref common.ReferenceCallbac
 							Ref:         ref(apisstoragev1.WekaVolumeSection{}.OpenAPIModelName()),
 						},
 					},
+					"vast": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Vast is this storage's copy of the profile's volume-level VAST documents, filled and edited like Weka.",
+							Ref:         ref(apisstoragev1.VastVolumeSection{}.OpenAPIModelName()),
+						},
+					},
 					"import": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Import adopts a volume that exists already instead of creating it, and creates the tenant's StorageAccount in import mode when it does not exist yet. The platform never deletes what it did not create.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"encrypted": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Encrypted creates the volume encrypted at rest. On WEKA the client encrypts on the host and a KMS has to wrap the key; a storage the platform creates is refused without one. On VAST encryption is the cluster's, for every view, and a storage the platform creates is refused unless the cluster encrypts with an external key manager. It wins over an encrypted key in the vendor section, and the two have to agree at creation. Set at creation only, and a later change is never applied: on WEKA the Synced condition reports it; on VAST Synced does not, and the EncryptionMatched condition reports only whether the storage system's encryption differs from this field. An imported storage keeps the encryption the storage system reports, unchecked against the KMS, and the EncryptionMatched condition reports where that differs from this field.",
 							Type:        []string{"boolean"},
 							Format:      "",
 						},
@@ -22481,7 +24365,7 @@ func schema_pkg_apis_management_v1_StorageVolumeSpec(ref common.ReferenceCallbac
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.WekaVolumeSection{}.OpenAPIModelName(), resource.Quantity{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VastVolumeSection{}.OpenAPIModelName(), apisstoragev1.WekaVolumeSection{}.OpenAPIModelName(), resource.Quantity{}.OpenAPIModelName()},
 	}
 }
 
@@ -22572,11 +24456,39 @@ func schema_pkg_apis_management_v1_StorageVolumeStatus(ref common.ReferenceCallb
 							Format:      "",
 						},
 					},
+					"encrypted": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Encrypted is whether the vendor reports the volume as encrypted at rest.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"usedBy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UsedBy lists the clusters the storage is delivered to, written by the platform from what each cluster's storage stack delivers. A tenant reads only the clusters it can see, and at most the first 100 of them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.StorageVolumeUser{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"usedByCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UsedByCount is how many consumers usedBy holds before it is cut to 100 entries.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName(), apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName(), apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName(), apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName(), apisstoragev1.StorageVolumeUser{}.OpenAPIModelName(), apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName()},
 	}
 }
 
@@ -23756,11 +25668,17 @@ func schema_pkg_apis_management_v1_TenantSpec(ref common.ReferenceCallback) comm
 							Ref:         ref(apisstoragev1.TenantExternalClusters{}.OpenAPIModelName()),
 						},
 					},
+					"slurm": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Slurm governs whether this tenant may create and see Slurm clusters.",
+							Ref:         ref(apisstoragev1.TenantSlurm{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.TenantConnectors{}.OpenAPIModelName(), apisstoragev1.TenantControlPlaneClusters{}.OpenAPIModelName(), apisstoragev1.TenantExternalClusters{}.OpenAPIModelName(), apisstoragev1.TenantNodeTypes{}.OpenAPIModelName(), apisstoragev1.TenantOSImages{}.OpenAPIModelName(), apisstoragev1.TenantPlatformConfig{}.OpenAPIModelName(), apisstoragev1.TenantSSHKeys{}.OpenAPIModelName(), apisstoragev1.TenantTemplates{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.TenantConnectors{}.OpenAPIModelName(), apisstoragev1.TenantControlPlaneClusters{}.OpenAPIModelName(), apisstoragev1.TenantExternalClusters{}.OpenAPIModelName(), apisstoragev1.TenantNodeTypes{}.OpenAPIModelName(), apisstoragev1.TenantOSImages{}.OpenAPIModelName(), apisstoragev1.TenantPlatformConfig{}.OpenAPIModelName(), apisstoragev1.TenantSSHKeys{}.OpenAPIModelName(), apisstoragev1.TenantSlurm{}.OpenAPIModelName(), apisstoragev1.TenantTemplates{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
 	}
 }
 
@@ -28992,6 +30910,26 @@ func schema_pkg_apis_storage_v1_AllowedClusterAccountTemplate(ref common.Referen
 	}
 }
 
+func schema_pkg_apis_storage_v1_AllowedMachine(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "AllowedMachine restricts which Machine a project's NodeClaims may be placed on.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name of the Machine, or \"<provider>.*\" to allow all Machines of the given provider.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_storage_v1_AllowedNetworkEnvironment(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -29078,7 +31016,7 @@ func schema_pkg_apis_storage_v1_AllowedTemplate(ref common.ReferenceCallback) co
 				Properties: map[string]spec.Schema{
 					"kind": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Kind of the template that is allowed. Supports DevPodWorkspaceTemplate, VirtualClusterTemplate, SpaceTemplate and StackTemplate.",
+							Description: "Kind of the template that is allowed. Supports DevPodWorkspaceTemplate, VirtualClusterTemplate, SpaceTemplate, StackTemplate and SlurmTemplate.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -30357,14 +32295,14 @@ func schema_pkg_apis_storage_v1_ArgoCDApplicationStatus(ref common.ReferenceCall
 					"application": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Application holds the status of the Argo CD application",
-							Ref:         ref(v1alpha1.ApplicationStatus{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationStatus{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), v1alpha1.ApplicationStatus{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), applicationv1alpha1.ApplicationStatus{}.OpenAPIModelName()},
 	}
 }
 
@@ -30432,14 +32370,14 @@ func schema_pkg_apis_storage_v1_ArgoCDApplicationTemplateDefinition(ref common.R
 						SchemaProps: spec.SchemaProps{
 							Description: "Spec is the spec of the Argo CD application",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationSpec{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSpec{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.TemplateMetadata{}.OpenAPIModelName(), v1alpha1.ApplicationSpec{}.OpenAPIModelName()},
+			apisstoragev1.TemplateMetadata{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSpec{}.OpenAPIModelName()},
 	}
 }
 
@@ -31301,7 +33239,7 @@ func schema_pkg_apis_storage_v1_AuthenticationOIDC(ref common.ReferenceCallback)
 					},
 					"type": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Type of the OIDC to show in the UI. Only for displaying purposes",
+							Description: "Type of the OIDC provider. Enables provider-specific behavior for supported providers, for example \"cognito\" for Amazon Cognito.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -32645,6 +34583,13 @@ func schema_pkg_apis_storage_v1_ConnectorWithName(ref common.ReferenceCallback) 
 							Format:      "",
 						},
 					},
+					"tenant": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tenant binds the connector to the named tenant, so that it signs users in to that tenant rather than to the platform. A user signing in through it for the first time is created in the tenant, and an identity that matches an existing user outside the tenant is refused. Group names in the reserved loft: and system: namespaces are dropped from what the identity provider sends, and the teams created for its groups belong to the tenant. Requires the Multi-Tenancy feature.\n\nThe users a connector creates stay in their tenant when this field changes or is removed, since a user's tenant cannot change after it is created. To sign them in elsewhere, delete them first.\n\nRead only from the platform configuration. A tenant's own authentication configuration shares this type and ignores the field.\n\nAlpha: the field may change in a later release.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
 					"oidc": {
 						SchemaProps: spec.SchemaProps{
 							Description: "OIDC holds oidc authentication configuration",
@@ -33064,285 +35009,6 @@ func schema_pkg_apis_storage_v1_HelmReleaseConfig(ref common.ReferenceCallback) 
 		},
 		Dependencies: []string{
 			apisstoragev1.Bash{}.OpenAPIModelName(), apisstoragev1.Chart{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_HostValidationGroup(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "HostValidationGroup says where a set of settings lives, and what each one has to be.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name identifies the group in the results. It is a DNS-1123 label, unique within the profile.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"target": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Target is the component whose BMC holds these settings.\n\nPossible enum values:\n - `\"Host\"` is the machine's own BMC, routed by status.hardware.serial.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Host"},
-						},
-					},
-					"type": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Type is the protocol the settings are read with, and names the block below that says where in it they live.\n\nPossible enum values:\n - `\"Redfish\"` reads the settings over Redfish, from the resource named in the group's redfish block.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Redfish"},
-						},
-					},
-					"redfish": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Redfish says where the settings live when Type is Redfish. Required then, refused otherwise.",
-							Ref:         ref(apisstoragev1.HostValidationRedfish{}.OpenAPIModelName()),
-						},
-					},
-					"settings": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Settings are the values this group requires. At least one.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.HostValidationSetting{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"name", "target", "type", "settings"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.HostValidationRedfish{}.OpenAPIModelName(), apisstoragev1.HostValidationSetting{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_HostValidationProfile(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "HostValidationProfile names the settings a kind of host has to have. Node types select profiles by label, and a machine is picked for a node type only once it matches every profile that node type selects. It names neither machines nor a node provider: the controller resolves the backend per machine. Only platform admins manage it.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"metadata": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
-						},
-					},
-					"spec": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(apisstoragev1.HostValidationProfileSpec{}.OpenAPIModelName()),
-						},
-					},
-					"status": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(apisstoragev1.HostValidationProfileStatus{}.OpenAPIModelName()),
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.HostValidationProfileSpec{}.OpenAPIModelName(), apisstoragev1.HostValidationProfileStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_HostValidationProfileList(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "HostValidationProfileList contains a list of HostValidationProfile.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"metadata": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
-						},
-					},
-					"items": {
-						SchemaProps: spec.SchemaProps{
-							Type: []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.HostValidationProfile{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"items"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.HostValidationProfile{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_HostValidationProfileSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "HostValidationProfileSpec is what a host has to satisfy, grouped by where the settings live.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"displayName": {
-						SchemaProps: spec.SchemaProps{
-							Description: "DisplayName is the name that should be displayed in the UI.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"description": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Description describes what the profile is intended for.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"outOfBand": {
-						SchemaProps: spec.SchemaProps{
-							Description: "OutOfBand holds the checks the controller reads from a BMC without running anything on the machine, such as firmware settings.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.HostValidationGroup{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.HostValidationGroup{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_HostValidationProfileStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Type: []string{"object"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_HostValidationRedfish(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "HostValidationRedfish locates a group's settings in Redfish.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"resource": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Resource is the location relative to the target's Redfish system.\n\nPossible enum values:\n - `\"Bios\"` is the system's Bios resource, whose Attributes hold the firmware settings and whose settings object holds the ones pending the next reboot.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Bios"},
-						},
-					},
-				},
-				Required: []string{"resource"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_HostValidationSetting(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "HostValidationSetting is one value a host has to have.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name identifies the setting in the results. It is a DNS-1123 label, unique within the group.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"attribute": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Attribute is the setting's name at the group's location. For a Redfish Bios group it is the name from the BMC's attribute registry.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"value": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Value is what the attribute has to be. The controller renders the BMC's value before it compares: a string as it is, a boolean as \"true\" or \"false\", a number in decimal. The comparison is exact and case-sensitive.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"purpose": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Purpose says why the setting is required, for whoever reads the result.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"name", "attribute", "value"},
-			},
-		},
 	}
 }
 
@@ -34110,6 +35776,35 @@ func schema_pkg_apis_storage_v1_MachineConfigTemplateStatus(ref common.Reference
 	}
 }
 
+func schema_pkg_apis_storage_v1_MachineConsoleStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineConsoleStatus says whether the platform can open a machine's serial console.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"supported": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Supported is true when the machine's provider can open its serial console.",
+							Default:     false,
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message says why the console is not supported, when it is not.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"supported"},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_storage_v1_MachineHardware(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -34178,79 +35873,24 @@ func schema_pkg_apis_storage_v1_MachineHardware(ref common.ReferenceCallback) co
 	}
 }
 
-func schema_pkg_apis_storage_v1_MachineHostValidationGroupResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+func schema_pkg_apis_storage_v1_MachineInBandValidationCategoryResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "MachineHostValidationGroupResult is the result of one group of a profile, and names the BMC it was read from.",
+				Description: "MachineInBandValidationCategoryResult is what one category of an attempt's Certification came to on the machine's node.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
-					"name": {
+					"domain": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Name is the group's name in the profile.",
+							Description: "Domain is the category's domain in the profile's template.",
 							Default:     "",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
-					"target": {
+					"variant": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Target is the component whose BMC was read.\n\nPossible enum values:\n - `\"Host\"` is the machine's own BMC, routed by status.hardware.serial.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Host"},
-						},
-					},
-					"serial": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Serial is the serial number the read was routed by. A group result exists only for a group the controller tried to read, and the serial it routed by is known before it sends anything, so this is always set. A machine with no serial at all cannot be routed to and fails the whole profile as ReadFailed with no group results.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"settings": {
-						VendorExtensible: spec.VendorExtensible{
-							Extensions: spec.Extensions{
-								"x-kubernetes-list-map-keys": []interface{}{
-									"name",
-								},
-								"x-kubernetes-list-type": "map",
-							},
-						},
-						SchemaProps: spec.SchemaProps{
-							Description: "Settings holds one result per setting of the group, in the order the group declares them.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.MachineHostValidationSettingResult{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"name", "target", "serial"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.MachineHostValidationSettingResult{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_MachineHostValidationProfileResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineHostValidationProfileResult is what one host validation profile decided for a machine.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name is the host validation profile this result is for.",
+							Description: "Variant is the category's variant in the profile's template.",
 							Default:     "",
 							Type:        []string{"string"},
 							Format:      "",
@@ -34258,142 +35898,103 @@ func schema_pkg_apis_storage_v1_MachineHostValidationProfileResult(ref common.Re
 					},
 					"result": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Result is the profile's result.\n\nPossible enum values:\n - `\"Matched\"` means every setting has the value the profile requires.\n - `\"Mismatched\"` means a setting has another value, or the BMC does not report it at all. The host is at fault, so it is not read again on its own: an admin fixes the setting and asks for a re-run.\n - `\"ReadFailed\"` means the proxy or the BMC returned an error, or the BMC reported another serial number. The setup is at fault, not the host. The controller reads again on its own.\n - `\"Reading\"` means the check was requested and has not finished. A result left at Reading by a restart is checked again.\n - `\"RebootRequired\"` means every setting that differs already has the required value staged, so the machine matches the profile once it reboots. The platform never reboots a machine, NICo or an admin does. The controller reads again on its own.\n - `\"Unsupported\"` means nothing can read this machine's settings: its node provider is not NICo, or it has no BMC proxy endpoint. The setup is at fault, not the host, and only a change to the node provider clears it.",
-							Default:     "",
+							Description: "Result is Passed, TestFailed when the category recorded the node as failed, or SetupFailed when it did not test the node: it ended without recording the node, left the node out, or did not run. Unset until the attempt's Certification ended.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
 							Type:        []string{"string"},
 							Format:      "",
-							Enum:        []interface{}{"Matched", "Mismatched", "ReadFailed", "Reading", "RebootRequired", "Unsupported"},
+							Enum:        []interface{}{"JoinFailed", "Joining", "Passed", "Running", "SetupFailed", "Starting", "TestFailed"},
 						},
 					},
 					"message": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Message says what the result means, naming the first setting that did not match and both of its values, or what went wrong with the read.",
+							Description: "Message is the reason recorded for the node, or why the category did not test it.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"domain", "variant"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineInBandValidationProfileResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineInBandValidationProfileResult is what the in-band check of one machine validation profile came to in an attempt.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the machine validation profile this result is for.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"uid": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UID is the UID of that profile when the attempt took it up.",
+							Default:     "",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
 					"specHash": {
 						SchemaProps: spec.SchemaProps{
-							Description: "SpecHash is the hash of the profile's spec this result was decided for. A profile that changed since reads differently from one that did not, without the result itself being touched before the next check.",
+							Description: "SpecHash is the hash of the profile's spec the check runs for. A profile that changed since reads differently from one that did not, without the result being touched.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
-					"groups": {
-						VendorExtensible: spec.VendorExtensible{
-							Extensions: spec.Extensions{
-								"x-kubernetes-list-map-keys": []interface{}{
-									"name",
-								},
-								"x-kubernetes-list-type": "map",
-							},
-						},
+					"templateHash": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Groups mirrors the profile's groups, one result each, in the order the profile declares them.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.MachineHostValidationGroupResult{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"name", "result"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.MachineHostValidationGroupResult{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_MachineHostValidationSettingResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineHostValidationSettingResult is what one setting of a group read as.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name is the setting's name in the profile.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"attribute": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Attribute is the setting's attribute in the profile, the name the BMC knows it by.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"expected": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Expected is the value the profile requires.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"current": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Current is the value the BMC reports, rendered as a string. Empty when the attribute is missing or nothing was read.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"staged": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Staged is the value the BMC holds for the next reboot, from the Redfish settings object of the resource the attribute lives in. Empty when the BMC stages nothing for it.",
+							Description: "TemplateHash is the hash of the certificationTemplate of the profile's ConfigMap that the attempt's Certification was created from. It hashes the template's content, so neither its formatting nor the rest of its ConfigMap changes it. A changed template does not invalidate a pass, so this says which template a pass was for. Unset for a check that was not set up.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
 					"result": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Result is the setting's result.\n\nPossible enum values:\n - `\"Matched\"` means the BMC reports the value the profile requires.\n - `\"Mismatched\"` means the BMC reports another value and has none staged, so the setting stays as it is until an admin changes it.\n - `\"Missing\"` means the BMC does not report the setting's attribute at all, which usually means the profile describes another class of hardware.\n - `\"Staged\"` means the BMC reports another value and the required one staged in the resource's settings object, which takes effect at the next reboot.",
-							Default:     "",
+							Description: "Result is where the profile's check stands: Starting while the attempt's Certification is set up, Running while it runs, and Passed, TestFailed or SetupFailed once it ended. A profile that runs alone in the Certification has its verdict. One of several is Passed when every category of the profile passed, TestFailed when one of them recorded the node as failed, and SetupFailed when none failed the node and one did not test it.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
 							Type:        []string{"string"},
 							Format:      "",
-							Enum:        []interface{}{"Matched", "Mismatched", "Missing", "Staged"},
+							Enum:        []interface{}{"JoinFailed", "Joining", "Passed", "Running", "SetupFailed", "Starting", "TestFailed"},
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message says what the check is doing, or why it ended as it did.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"categories": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-type": "atomic",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "Categories holds the categories of the attempt's Certification that are this profile's check, in the order the profile's template lists them, each with its result once the Certification ended. Empty for a check that was not set up.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineInBandValidationCategoryResult{}.OpenAPIModelName()),
+									},
+								},
+							},
 						},
 					},
 				},
-				Required: []string{"name", "expected", "result"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_MachineHostValidationStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineHostValidationStatus holds the results of a machine's validation: the in-band attempt, which runs a workload on the machine, and the last check against its host validation profiles, which reads its BMC without running anything on it.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"inBand": {
-						SchemaProps: spec.SchemaProps{
-							Description: "InBand is the machine's last in-band attempt, which runs the Certification of its NodeProvider's validation tier on it. It gates assigning the machine to a tenant and using it for an instance.",
-							Ref:         ref(apisstoragev1.MachineInBandValidationStatus{}.OpenAPIModelName()),
-						},
-					},
-					"outOfBand": {
-						SchemaProps: spec.SchemaProps{
-							Description: "OutOfBand is the machine's last check against its host validation profiles, which reads its BMC without running anything on it. It gates picking the machine for a node type.",
-							Ref:         ref(apisstoragev1.MachineOutOfBandValidationStatus{}.OpenAPIModelName()),
-						},
-					},
-				},
+				Required: []string{"name", "uid"},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.MachineInBandValidationStatus{}.OpenAPIModelName(), apisstoragev1.MachineOutOfBandValidationStatus{}.OpenAPIModelName()},
+			apisstoragev1.MachineInBandValidationCategoryResult{}.OpenAPIModelName()},
 	}
 }
 
@@ -34406,7 +36007,7 @@ func schema_pkg_apis_storage_v1_MachineInBandValidationStatus(ref common.Referen
 				Properties: map[string]spec.Schema{
 					"result": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Result is where the attempt stands. Only Passed lets the machine be assigned to a tenant or used for an instance on a provider with a validation tier.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
+							Description: "Result is where the attempt stands. Only Passed lets the machine be assigned to a tenant or used for an instance on a provider with a validation tier.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
 							Type:        []string{"string"},
 							Format:      "",
 							Enum:        []interface{}{"JoinFailed", "Joining", "Passed", "Running", "SetupFailed", "Starting", "TestFailed"},
@@ -34465,10 +36066,39 @@ func schema_pkg_apis_storage_v1_MachineInBandValidationStatus(ref common.Referen
 							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
 						},
 					},
+					"namespace": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Namespace is the namespace of the validation cluster the attempt's Certification runs in: the one the validation tier named when the attempt's profiles were fixed. It does not change while the attempt lasts. Unset until then.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
 					"certification": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Certification is the NVIDIA Cluster Readiness Engine Certification the attempt runs on the node, set once it is created. Its verdict is the attempt's result.",
+							Description: "Certification is the NVIDIA Cluster Readiness Engine Certification the attempt runs on the node, set once it is created. It runs the in-band checks of the profiles in Profiles that could be set up, one after the other. The attempt's result is the worst of its verdict and of every profile's result.",
 							Ref:         ref(apisstoragev1.MachineValidationCertification{}.OpenAPIModelName()),
+						},
+					},
+					"profiles": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"name",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "Profiles holds one result per machine validation profile whose in-band check the attempt runs, by profile name. They are the profiles that selected the machine when the attempt reached its setup. A later change to the profiles that select the machine neither changes them nor starts a new attempt. The attempt passes only if every one passed.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineInBandValidationProfileResult{}.OpenAPIModelName()),
+									},
+								},
+							},
 						},
 					},
 					"rejoin": {
@@ -34487,7 +36117,7 @@ func schema_pkg_apis_storage_v1_MachineInBandValidationStatus(ref common.Referen
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.MachineValidationCertification{}.OpenAPIModelName(), apisstoragev1.MachineValidationRejoin{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			apisstoragev1.MachineInBandValidationProfileResult{}.OpenAPIModelName(), apisstoragev1.MachineValidationCertification{}.OpenAPIModelName(), apisstoragev1.MachineValidationRejoin{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
 	}
 }
 
@@ -34706,15 +36336,9 @@ func schema_pkg_apis_storage_v1_MachineNodeTypeSpec(ref common.ReferenceCallback
 					},
 					"machines": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Machines selects the provider's Machines this NodeType draws from.",
+							Description: "Machines selects the provider's Machines this NodeType draws from. Unset or empty selects every Machine of the provider.",
 							Default:     map[string]interface{}{},
-							Ref:         ref(apisstoragev1.NodeTypeMachines{}.OpenAPIModelName()),
-						},
-					},
-					"hostValidationProfiles": {
-						SchemaProps: spec.SchemaProps{
-							Description: "HostValidationProfiles selects the HostValidationProfiles a Machine has to match before this NodeType picks it.",
-							Ref:         ref(apisstoragev1.NodeTypeHostValidationProfiles{}.OpenAPIModelName()),
+							Ref:         ref(apisstoragev1.MachineSelection{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -34722,7 +36346,7 @@ func schema_pkg_apis_storage_v1_MachineNodeTypeSpec(ref common.ReferenceCallback
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.ManagedNodeTypeObjectMeta{}.OpenAPIModelName(), apisstoragev1.NodeTypeHostValidationProfiles{}.OpenAPIModelName(), apisstoragev1.NodeTypeMachines{}.OpenAPIModelName(), apisstoragev1.NodeTypeOverhead{}.OpenAPIModelName(), resource.Quantity{}.OpenAPIModelName()},
+			apisstoragev1.MachineSelection{}.OpenAPIModelName(), apisstoragev1.ManagedNodeTypeObjectMeta{}.OpenAPIModelName(), apisstoragev1.NodeTypeOverhead{}.OpenAPIModelName(), resource.Quantity{}.OpenAPIModelName()},
 	}
 }
 
@@ -34730,7 +36354,7 @@ func schema_pkg_apis_storage_v1_MachineOutOfBandValidationStatus(ref common.Refe
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "MachineOutOfBandValidationStatus is a machine's last check against its host validation profiles.",
+				Description: "MachineOutOfBandValidationStatus is a machine's last check against its machine validation profiles.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
 					"readTime": {
@@ -34749,13 +36373,13 @@ func schema_pkg_apis_storage_v1_MachineOutOfBandValidationStatus(ref common.Refe
 							},
 						},
 						SchemaProps: spec.SchemaProps{
-							Description: "Profiles holds one result per host validation profile the machine was checked against, by profile name. A profile added to a node type after this check has no entry, and does not count as matched.",
+							Description: "Profiles holds one result per machine validation profile the machine was checked against, by profile name. A profile that started selecting the machine after this check has no entry, and does not count as matched.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.MachineHostValidationProfileResult{}.OpenAPIModelName()),
+										Ref:     ref(apisstoragev1.MachineValidationProfileResult{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -34765,7 +36389,28 @@ func schema_pkg_apis_storage_v1_MachineOutOfBandValidationStatus(ref common.Refe
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.MachineHostValidationProfileResult{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			apisstoragev1.MachineValidationProfileResult{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineSelection(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineSelection selects Machines by their labels.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"selector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Selector is matched against Machine labels. A Machine carries its provider record's labels (BareMetalHost, NICo machine) except platform keys, plus labels set on the Machine itself.",
+							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			metav1.LabelSelector{}.OpenAPIModelName()},
 	}
 }
 
@@ -34857,23 +36502,29 @@ func schema_pkg_apis_storage_v1_MachineStatus(ref common.ReferenceCallback) comm
 							Format:      "",
 						},
 					},
+					"console": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Console says whether the platform can open the machine's serial console through machines/console. The provider fills it during inventory sync. Empty when the provider does not offer serial consoles.",
+							Ref:         ref(apisstoragev1.MachineConsoleStatus{}.OpenAPIModelName()),
+						},
+					},
 					"lastSyncTime": {
 						SchemaProps: spec.SchemaProps{
 							Description: "LastSyncTime is when this state was last confirmed against the provider.",
 							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
 						},
 					},
-					"hostValidation": {
+					"validation": {
 						SchemaProps: spec.SchemaProps{
-							Description: "HostValidation records the checks the platform ran on the machine, which the HostValidated condition was decided from. The inventory sync keeps it, as the provider knows nothing of it, but a machine the sync recreates because its identity changed starts without it.",
-							Ref:         ref(apisstoragev1.MachineHostValidationStatus{}.OpenAPIModelName()),
+							Description: "Validation records the checks the platform ran on the machine, which the Validated condition was decided from. The inventory sync keeps it, as the provider knows nothing of it, but a machine the sync recreates because its identity changed starts without it.",
+							Ref:         ref(apisstoragev1.MachineValidationStatus{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.MachineHardware{}.OpenAPIModelName(), apisstoragev1.MachineHostValidationStatus{}.OpenAPIModelName(), apisstoragev1.MachineSystem{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.MachineConsoleStatus{}.OpenAPIModelName(), apisstoragev1.MachineHardware{}.OpenAPIModelName(), apisstoragev1.MachineSystem{}.OpenAPIModelName(), apisstoragev1.MachineValidationStatus{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
 	}
 }
 
@@ -34936,7 +36587,7 @@ func schema_pkg_apis_storage_v1_MachineValidationCertification(ref common.Refere
 				Properties: map[string]spec.Schema{
 					"name": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Name is the Certification, in the namespace of its ConfigMap. It is cleared once the Certification is deleted, a day after the attempt finished.",
+							Description: "Name is the Certification, in the attempt's namespace. It is cleared once the Certification is deleted, a day after the attempt finished.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -34945,13 +36596,6 @@ func schema_pkg_apis_storage_v1_MachineValidationCertification(ref common.Refere
 						SchemaProps: spec.SchemaProps{
 							Description: "StartTime is when the Certification was created.",
 							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
-						},
-					},
-					"templateHash": {
-						SchemaProps: spec.SchemaProps{
-							Description: "TemplateHash is the hash of the certificationTemplate the Certification was created from. It hashes the template's content, so neither its formatting nor the rest of its ConfigMap changes it. A changed template does not invalidate a pass, so this says which template a pass was for.",
-							Type:        []string{"string"},
-							Format:      "",
 						},
 					},
 					"report": {
@@ -34965,6 +36609,459 @@ func schema_pkg_apis_storage_v1_MachineValidationCertification(ref common.Refere
 		},
 		Dependencies: []string{
 			apisstoragev1.MachineValidationArtifact{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationConfigMapRef(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationConfigMapRef references a ConfigMap by name.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the name of the ConfigMap.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationGroup(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationGroup says where a set of settings lives, and what each one has to be.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name identifies the group in the results. It is a DNS-1123 label, unique within the profile.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"target": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Target is the component whose BMC holds these settings.\n\nPossible enum values:\n - `\"Host\"` is the machine's own BMC, routed by status.hardware.serial.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Host"},
+						},
+					},
+					"type": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Type is the protocol the settings are read with, and names the block below that says where in it they live.\n\nPossible enum values:\n - `\"Redfish\"` reads the settings over Redfish, from the resource named in the group's redfish block.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Redfish"},
+						},
+					},
+					"redfish": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Redfish says where the settings live when Type is Redfish. Required then, refused otherwise.",
+							Ref:         ref(apisstoragev1.MachineValidationRedfish{}.OpenAPIModelName()),
+						},
+					},
+					"settings": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Settings are the values this group requires. At least one.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineValidationSetting{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"name", "target", "type", "settings"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineValidationRedfish{}.OpenAPIModelName(), apisstoragev1.MachineValidationSetting{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationGroupResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationGroupResult is the result of one group of a profile, and names the BMC it was read from.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the group's name in the profile.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"target": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Target is the component whose BMC was read.\n\nPossible enum values:\n - `\"Host\"` is the machine's own BMC, routed by status.hardware.serial.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Host"},
+						},
+					},
+					"serial": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Serial is the serial number the read was routed by. A group result exists only for a group the controller tried to read, and the serial it routed by is known before it sends anything, so this is always set. A machine with no serial at all cannot be routed to and fails the whole profile as ReadFailed with no group results.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"settings": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"name",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "Settings holds one result per setting of the group, in the order the group declares them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineValidationSettingResult{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"name", "target", "serial"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineValidationSettingResult{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationInBand(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationInBand is a check that runs a workload on the machine.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"type": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Type is the kind of workload the check runs, and names the block below that configures it.\n\nPossible enum values:\n - `\"Certification\"` runs a Certification on the machine's node, configured by the check's certification block.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Certification"},
+						},
+					},
+					"certification": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Certification configures the check when Type is Certification. Required then, refused otherwise.",
+							Ref:         ref(apisstoragev1.MachineValidationInBandCertification{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"type"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineValidationInBandCertification{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationInBandCertification(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationInBandCertification says where the Certification of an in-band check comes from.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"configMapRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ConfigMapRef references the ConfigMap that holds the Certification's template and what the node has to report before it starts. It is read in the validation cluster of the machine's node provider, in the namespace that provider's validation tier names, when the attempt's Certification is set up. Every validation cluster the profile's machines join has to hold a ConfigMap of this name.",
+							Ref:         ref(apisstoragev1.MachineValidationConfigMapRef{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"configMapRef"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineValidationConfigMapRef{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationProfile(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationProfile names what a kind of machine has to satisfy before it is used, and selects the machines it applies to by label. A machine is picked for a node type only once it matches the out-of-band checks of every profile that selects it. An attempt of its node provider's validation tier runs the in-band checks of the profiles with such a check that select it, in one Certification, and passes only if every one passed. A change to the profiles that select a machine starts no new attempt. Profiles apply across node providers. Only platform admins manage it.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.MachineValidationProfileSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.MachineValidationProfileStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineValidationProfileSpec{}.OpenAPIModelName(), apisstoragev1.MachineValidationProfileStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationProfileList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationProfileList contains a list of MachineValidationProfile.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineValidationProfile{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineValidationProfile{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationProfileResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationProfileResult is what one machine validation profile decided for a machine.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the machine validation profile this result is for.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Result is the profile's result.\n\nPossible enum values:\n - `\"Matched\"` means every setting has the value the profile requires.\n - `\"Mismatched\"` means a setting has another value, or the BMC does not report it at all. The machine is at fault, so it is not read again on its own: an admin fixes the setting and asks for a re-run.\n - `\"ReadFailed\"` means the proxy or the BMC returned an error, or the BMC reported another serial number. The setup is at fault, not the machine. The controller reads again on its own.\n - `\"Reading\"` means the check was requested and has not finished. A result left at Reading by a restart is checked again.\n - `\"RebootRequired\"` means every setting that differs already has the required value staged, so the machine matches the profile once it reboots. The platform never reboots a machine, NICo or an admin does. The controller reads again on its own.\n - `\"Unsupported\"` means nothing can read this machine's settings: its node provider is not NICo, or it has no BMC proxy endpoint. The setup is at fault, not the machine, and only a change to the node provider clears it.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Matched", "Mismatched", "ReadFailed", "Reading", "RebootRequired", "Unsupported"},
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message says what the result means, naming the first setting that did not match and both of its values, or what went wrong with the read.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"specHash": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SpecHash is the hash of the profile's spec this result was decided for. A profile that changed since reads differently from one that did not, without the result itself being touched before the next check.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"groups": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"name",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "Groups mirrors the profile's groups, one result each, in the order the profile declares them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineValidationGroupResult{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"name", "result"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineValidationGroupResult{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationProfileSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationProfileSpec is what a machine has to satisfy, grouped by where the checks run.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DisplayName is the name that should be displayed in the UI.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"description": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Description describes what the profile is intended for.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"machines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machines are the machines the profile applies to across all node providers. Unset selects no machine, and an empty selector selects every machine.",
+							Ref:         ref(apisstoragev1.MachineSelection{}.OpenAPIModelName()),
+						},
+					},
+					"outOfBand": {
+						SchemaProps: spec.SchemaProps{
+							Description: "OutOfBand holds the checks the controller reads from a BMC without running anything on the machine, such as firmware settings.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineValidationGroup{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"inBand": {
+						SchemaProps: spec.SchemaProps{
+							Description: "InBand is the check that runs a workload on the machine, such as a burn-in test. It runs on the machines of a node provider with a validation tier, in that tier's validation cluster. A machine of a node provider without a validation tier does not run it.",
+							Ref:         ref(apisstoragev1.MachineValidationInBand{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineSelection{}.OpenAPIModelName(), apisstoragev1.MachineValidationGroup{}.OpenAPIModelName(), apisstoragev1.MachineValidationInBand{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationProfileStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationRedfish(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationRedfish locates a group's settings in Redfish.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"resource": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Resource is the location relative to the target's Redfish system.\n\nPossible enum values:\n - `\"Bios\"` is the system's Bios resource, whose Attributes hold the firmware settings and whose settings object holds the ones pending the next reboot.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Bios"},
+						},
+					},
+				},
+				Required: []string{"resource"},
+			},
+		},
 	}
 }
 
@@ -34999,6 +37096,138 @@ func schema_pkg_apis_storage_v1_MachineValidationRejoin(ref common.ReferenceCall
 		},
 		Dependencies: []string{
 			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationSetting(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationSetting is one value a machine has to have.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name identifies the setting in the results. It is a DNS-1123 label, unique within the group.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"attribute": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Attribute is the setting's name at the group's location. For a Redfish Bios group it is the name from the BMC's attribute registry.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"value": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Value is what the attribute has to be. The controller renders the BMC's value before it compares: a string as it is, a boolean as \"true\" or \"false\", a number in decimal. The comparison is exact and case-sensitive.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"purpose": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Purpose says why the setting is required, for whoever reads the result.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name", "attribute", "value"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationSettingResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationSettingResult is what one setting of a group read as.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the setting's name in the profile.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"attribute": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Attribute is the setting's attribute in the profile, the name the BMC knows it by.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"expected": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Expected is the value the profile requires.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"current": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Current is the value the BMC reports, rendered as a string. Empty when the attribute is missing or nothing was read.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"staged": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Staged is the value the BMC holds for the next reboot, from the Redfish settings object of the resource the attribute lives in. Empty when the BMC stages nothing for it.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Result is the setting's result.\n\nPossible enum values:\n - `\"Matched\"` means the BMC reports the value the profile requires.\n - `\"Mismatched\"` means the BMC reports another value and has none staged, so the setting stays as it is until an admin changes it.\n - `\"Missing\"` means the BMC does not report the setting's attribute at all, which usually means the profile describes another class of hardware.\n - `\"Staged\"` means the BMC reports another value and the required one staged in the resource's settings object, which takes effect at the next reboot.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Matched", "Mismatched", "Missing", "Staged"},
+						},
+					},
+				},
+				Required: []string{"name", "expected", "result"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationStatus holds the results of a machine's validation: the in-band attempt, which runs a workload on the machine, and the last check against its machine validation profiles, which reads its BMC without running anything on it.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"inBand": {
+						SchemaProps: spec.SchemaProps{
+							Description: "InBand is the machine's last in-band attempt, which runs on it the in-band checks of the machine validation profiles that select it, in the validation cluster of its NodeProvider's validation tier. It gates assigning the machine to a tenant and using it for an instance.",
+							Ref:         ref(apisstoragev1.MachineInBandValidationStatus{}.OpenAPIModelName()),
+						},
+					},
+					"outOfBand": {
+						SchemaProps: spec.SchemaProps{
+							Description: "OutOfBand is the machine's last check against its machine validation profiles, which reads its BMC without running anything on it. It gates picking the machine for a node type.",
+							Ref:         ref(apisstoragev1.MachineOutOfBandValidationStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineInBandValidationStatus{}.OpenAPIModelName(), apisstoragev1.MachineOutOfBandValidationStatus{}.OpenAPIModelName()},
 	}
 }
 
@@ -35451,15 +37680,9 @@ func schema_pkg_apis_storage_v1_Metal3NodeTypeSpec(ref common.ReferenceCallback)
 					},
 					"machines": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Machines selects the provider's Machines this NodeType draws from.",
+							Description: "Machines selects the provider's Machines this NodeType draws from. Unset or empty selects every Machine of the provider.",
 							Default:     map[string]interface{}{},
-							Ref:         ref(apisstoragev1.NodeTypeMachines{}.OpenAPIModelName()),
-						},
-					},
-					"hostValidationProfiles": {
-						SchemaProps: spec.SchemaProps{
-							Description: "HostValidationProfiles selects the HostValidationProfiles a Machine has to match before this NodeType picks it.",
-							Ref:         ref(apisstoragev1.NodeTypeHostValidationProfiles{}.OpenAPIModelName()),
+							Ref:         ref(apisstoragev1.MachineSelection{}.OpenAPIModelName()),
 						},
 					},
 					"bareMetalHosts": {
@@ -35474,7 +37697,7 @@ func schema_pkg_apis_storage_v1_Metal3NodeTypeSpec(ref common.ReferenceCallback)
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.ManagedNodeTypeObjectMeta{}.OpenAPIModelName(), apisstoragev1.Metal3BareMetalHosts{}.OpenAPIModelName(), apisstoragev1.NodeTypeHostValidationProfiles{}.OpenAPIModelName(), apisstoragev1.NodeTypeMachines{}.OpenAPIModelName(), apisstoragev1.NodeTypeOverhead{}.OpenAPIModelName(), resource.Quantity{}.OpenAPIModelName()},
+			apisstoragev1.MachineSelection{}.OpenAPIModelName(), apisstoragev1.ManagedNodeTypeObjectMeta{}.OpenAPIModelName(), apisstoragev1.Metal3BareMetalHosts{}.OpenAPIModelName(), apisstoragev1.NodeTypeOverhead{}.OpenAPIModelName(), resource.Quantity{}.OpenAPIModelName()},
 	}
 }
 
@@ -35557,8 +37780,14 @@ func schema_pkg_apis_storage_v1_NICoEndpoints(ref common.ReferenceCallback) comm
 					},
 					"bmcProxy": {
 						SchemaProps: spec.SchemaProps{
-							Description: "BMCProxy is the nico-bmc-proxy this provider's machines are read through. It authenticates the platform by client certificate and forwards Redfish reads to a machine's BMC, so the platform never holds a BMC credential itself. Without it, a machine of this provider whose node type selects a host validation profile fails that profile as Unsupported rather than silently passing it.",
+							Description: "BMCProxy is the nico-bmc-proxy this provider's machines are read through. It authenticates the platform by client certificate and forwards Redfish reads to a machine's BMC, so the platform never holds a BMC credential itself. Without it, a machine of this provider that a machine validation profile selects reports Unsupported.",
 							Ref:         ref(apisstoragev1.ServiceEndpoint{}.OpenAPIModelName()),
+						},
+					},
+					"sshConsole": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SSHConsole is NICo's SSH console service, nico-ssh-console-rs, which the platform opens the serial console of this provider's machines and nodes through. It authenticates the platform by an OpenSSH user certificate that status.nico.sshConsole names the CA of. Without it, this provider offers no serial consoles.",
+							Ref:         ref(apisstoragev1.NICoSSHConsoleEndpoint{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -35566,7 +37795,7 @@ func schema_pkg_apis_storage_v1_NICoEndpoints(ref common.ReferenceCallback) comm
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.ServiceEndpoint{}.OpenAPIModelName()},
+			apisstoragev1.NICoSSHConsoleEndpoint{}.OpenAPIModelName(), apisstoragev1.ServiceEndpoint{}.OpenAPIModelName()},
 	}
 }
 
@@ -35610,6 +37839,43 @@ func schema_pkg_apis_storage_v1_NICoPlatformIssued(ref common.ReferenceCallback)
 					},
 				},
 				Required: []string{"enabled"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_NICoSSHConsoleEndpoint(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NICoSSHConsoleEndpoint is how the platform reaches a site's nico-ssh-console-rs. Which host it dials comes from the provider's NICo Site, as for NICo's own console users: port 22 of the Site's serialConsoleHostname. A Site whose serial console NICo has turned off has no console here either.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"address": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Address overrides the host and port the platform dials, such as console.site-a.example.com:22, for a platform that reaches the site's console under another name than the Site names.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"hostKey": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostKey is the service's SSH host public key in authorized_keys format, such as the ssh_host_ed25519_key_pub of the site's ssh-host-key Secret. The platform accepts no other key.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"role": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Role is the site's admin_certificate_role, which the platform names in every certificate it signs. A certificate with it opens the console of every machine of the site, so the platform decides who may open which.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"hostKey", "role"},
 			},
 		},
 	}
@@ -36277,6 +38543,26 @@ func schema_pkg_apis_storage_v1_NodeClaimList(ref common.ReferenceCallback) comm
 	}
 }
 
+func schema_pkg_apis_storage_v1_NodeClaimNVLinkStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NodeClaimNVLinkStatus is the observed NVLink state of a claimed machine.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"domainUUID": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DomainUUID is the NVLink domain UUID the provider reports for the machine's GPUs.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_storage_v1_NodeClaimNestedInstances(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -36642,11 +38928,17 @@ func schema_pkg_apis_storage_v1_NodeClaimStatus(ref common.ReferenceCallback) co
 							Ref:         ref(apisstoragev1.NodeClaimPower{}.OpenAPIModelName()),
 						},
 					},
+					"nvLink": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NVLink describes the NVLink state of the machine backing the claim.",
+							Ref:         ref(apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.NodeClaimPower{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName(), apisstoragev1.NodeClaimPower{}.OpenAPIModelName()},
 	}
 }
 
@@ -37987,11 +40279,17 @@ func schema_pkg_apis_storage_v1_NodeProviderNICo(ref common.ReferenceCallback) c
 							Enum:        []interface{}{"flat", "fnn"},
 						},
 					},
+					"clusterRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ClusterRef holds the NICoExpectedMachine objects.",
+							Ref:         ref(apisstoragev1.NodeProviderClusterRef{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.MachineNodeTypeSpec{}.OpenAPIModelName(), apisstoragev1.NICoEndpoints{}.OpenAPIModelName(), apisstoragev1.NICoIdentity{}.OpenAPIModelName()},
+			apisstoragev1.MachineNodeTypeSpec{}.OpenAPIModelName(), apisstoragev1.NICoEndpoints{}.OpenAPIModelName(), apisstoragev1.NICoIdentity{}.OpenAPIModelName(), apisstoragev1.NodeProviderClusterRef{}.OpenAPIModelName()},
 	}
 }
 
@@ -38029,6 +40327,71 @@ func schema_pkg_apis_storage_v1_NodeProviderNICoBMCProxyStatus(ref common.Refere
 	}
 }
 
+func schema_pkg_apis_storage_v1_NodeProviderNICoNVLinkDomain(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NodeProviderNICoNVLinkDomain counts the machines of one NVLink domain.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"key": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Key is the opaque domain key that machines of this domain carry in the nico.vcluster.com/nvlink-domain label.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"machines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machines is the number of machines in the domain.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"free": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Free is the number of machines in the domain that no NodeClaim holds.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+				},
+				Required: []string{"key", "machines", "free"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_NodeProviderNICoSSHConsoleStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NodeProviderNICoSSHConsoleStatus is the SSH console configuration the site team copies from the platform.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"userCA": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UserCA is the public key of the CA the platform signs its SSH user certificates with, in authorized_keys format. The platform derives it from its license key and keeps it nowhere else, so a restart republishes the same key and a regenerated license key publishes a different one.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"userCAFingerprint": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UserCAFingerprint is the SHA256 fingerprint of UserCA, as ssh-keygen -l prints it. The site lists it in nico-ssh-console-rs's openssh_certificate_ca_fingerprints.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_storage_v1_NodeProviderNICoStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -38042,11 +40405,31 @@ func schema_pkg_apis_storage_v1_NodeProviderNICoStatus(ref common.ReferenceCallb
 							Ref:         ref(apisstoragev1.NodeProviderNICoBMCProxyStatus{}.OpenAPIModelName()),
 						},
 					},
+					"nvLinkDomains": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NVLinkDomains is the NVLink domain inventory of the provider's site, one entry per domain key. It is only published when the site reports NVLink partitioning and Flow.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.NodeProviderNICoNVLinkDomain{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"sshConsole": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SSHConsole is what the site has to trust before the platform can open serial consoles through nico-ssh-console-rs. It is published while spec.nico.endpoints.sshConsole is set and cleared when it is removed.",
+							Ref:         ref(apisstoragev1.NodeProviderNICoSSHConsoleStatus{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.NodeProviderNICoBMCProxyStatus{}.OpenAPIModelName()},
+			apisstoragev1.NodeProviderNICoBMCProxyStatus{}.OpenAPIModelName(), apisstoragev1.NodeProviderNICoNVLinkDomain{}.OpenAPIModelName(), apisstoragev1.NodeProviderNICoSSHConsoleStatus{}.OpenAPIModelName()},
 	}
 }
 
@@ -38283,16 +40666,9 @@ func schema_pkg_apis_storage_v1_NodeProviderValidationTier(ref common.ReferenceC
 							Format:      "",
 						},
 					},
-					"certificationConfigMapName": {
+					"namespace": {
 						SchemaProps: spec.SchemaProps{
-							Description: "CertificationConfigMapName is the ConfigMap in the validation cluster that configures the Certification a machine runs there. Defaults to \"pre-ingestion-host-validation\".",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"certificationConfigMapNamespace": {
-						SchemaProps: spec.SchemaProps{
-							Description: "CertificationConfigMapNamespace is the namespace of the Certification's ConfigMap in the validation cluster. The Certification runs in it too. Defaults to \"vcluster-platform\".",
+							Description: "Namespace is the namespace of the validation cluster the tier's in-band checks run in: the platform reads there the ConfigMaps the machine validation profiles name, and creates the Certifications there. An attempt keeps the namespace it started its checks in: a change applies to the attempts that come after. Defaults to \"vcluster-platform\".",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -38305,7 +40681,7 @@ func schema_pkg_apis_storage_v1_NodeProviderValidationTier(ref common.ReferenceC
 					},
 					"setupTimeout": {
 						SchemaProps: spec.SchemaProps{
-							Description: "SetupTimeout is how long the platform keeps trying to set up the Certification, from the join, or from the start of an attempt that did not join, before it fails the attempt as SetupFailed. A running Certification gets it on top of its own timeouts, set in its ConfigMap, for its workloads to schedule. Defaults to 45m.",
+							Description: "SetupTimeout is how long the platform keeps trying to set up the Certification, from the join, or from the start of an attempt that did not join, before it fails the attempt as SetupFailed. A running Certification gets it on top of its own timeouts, set in the profiles' ConfigMaps, for its workloads to schedule. Defaults to 45m.",
 							Ref:         ref(metav1.Duration{}.OpenAPIModelName()),
 						},
 					},
@@ -38432,27 +40808,6 @@ func schema_pkg_apis_storage_v1_NodeTypeCapacity(ref common.ReferenceCallback) c
 	}
 }
 
-func schema_pkg_apis_storage_v1_NodeTypeHostValidationProfiles(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "NodeTypeHostValidationProfiles selects the host validation profiles a node type requires.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"selector": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Selector is matched against the labels of the platform's HostValidationProfiles. Unset selects none, so the node type picks machines as it did before host validation existed; an empty selector selects every profile.",
-							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			metav1.LabelSelector{}.OpenAPIModelName()},
-	}
-}
-
 func schema_pkg_apis_storage_v1_NodeTypeList(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -38499,27 +40854,6 @@ func schema_pkg_apis_storage_v1_NodeTypeList(ref common.ReferenceCallback) commo
 		},
 		Dependencies: []string{
 			apisstoragev1.NodeType{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_NodeTypeMachines(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "NodeTypeMachines selects the machines a node type draws from.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"selector": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Selector is matched against the labels of this provider's Machines. A Machine carries its provider record's labels (BareMetalHost, NICo machine) except platform keys, plus labels set on the Machine itself. Unset or empty selects every Machine of the provider.",
-							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			metav1.LabelSelector{}.OpenAPIModelName()},
 	}
 }
 
@@ -38755,6 +41089,33 @@ func schema_pkg_apis_storage_v1_OSImage(ref common.ReferenceCallback) common.Ope
 	}
 }
 
+func schema_pkg_apis_storage_v1_OSImageHashes(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "OSImageHashes holds hashes of an image keyed by algorithm, as lowercase hex.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"sha256": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SHA256 is the sha256 as 64 lowercase hex characters.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"sha512": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SHA512 is the sha512 as 128 lowercase hex characters.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_storage_v1_OSImageList(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -38801,6 +41162,36 @@ func schema_pkg_apis_storage_v1_OSImageList(ref common.ReferenceCallback) common
 		},
 		Dependencies: []string{
 			apisstoragev1.OSImage{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_OSImageSource(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "OSImageSource is a provider-agnostic location of an image and the digest that verifies it.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"url": {
+						SchemaProps: spec.SchemaProps{
+							Description: "URL is the location of the image: http(s)://, docker://<repository> without tag or digest, or kubevirt+datasource://<namespace>/<name> of a CDI DataSource.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"digest": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Digest verifies the image with exactly one hash: the hash of the file for http(s), the manifest digest for docker. Not allowed for kubevirt+datasource.",
+							Ref:         ref(apisstoragev1.OSImageHashes{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"url"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.OSImageHashes{}.OpenAPIModelName()},
 	}
 }
 
@@ -38874,11 +41265,17 @@ func schema_pkg_apis_storage_v1_OSImageSpec(ref common.ReferenceCallback) common
 							Format:      "",
 						},
 					},
+					"source": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Source is where every provider fetches the image from. It wins over the image source properties and is mutually exclusive with ConnectorRef. Immutable once set.",
+							Ref:         ref(apisstoragev1.OSImageSource{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.OSImageSource{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
 	}
 }
 
@@ -38957,9 +41354,15 @@ func schema_pkg_apis_storage_v1_OSImageStoreStatus(ref common.ReferenceCallback)
 							Format:      "int64",
 						},
 					},
+					"checksums": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Checksums holds the hashes the client declared at finalize. They are recorded for consumers such as Ironic rather than verified, since S3 has no whole-file hash for a multipart object.",
+							Ref:         ref(apisstoragev1.OSImageHashes{}.OpenAPIModelName()),
+						},
+					},
 					"checksum": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Checksum is the sha256 the client declared at finalize. It is recorded for consumers such as Ironic rather than verified, since S3 has no whole-file hash for a multipart object.",
+							Description: "Checksum is the sha256 of images uploaded on 5.0. Deprecated: use Checksums.SHA256.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -38967,6 +41370,8 @@ func schema_pkg_apis_storage_v1_OSImageStoreStatus(ref common.ReferenceCallback)
 				},
 			},
 		},
+		Dependencies: []string{
+			apisstoragev1.OSImageHashes{}.OpenAPIModelName()},
 	}
 }
 
@@ -39315,6 +41720,20 @@ func schema_pkg_apis_storage_v1_ProjectSpec(ref common.ReferenceCallback) common
 							},
 						},
 					},
+					"allowedMachines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "AllowedMachines restricts which Machines the NodeClaims of this project are placed on. An entry is an exact Machine name (\"metal3.bare-metal-1\") or a provider wildcard (\"metal3.*\"). It only narrows the machines the project's tenant may use, and it reserves nothing: a project without the list can still take a listed machine. If unset (nil), all Machines are allowed; an empty list disallows all Machines.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.AllowedMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
 					"defaultNodeProfile": {
 						SchemaProps: spec.SchemaProps{
 							Description: "DefaultNodeProfile is the default NodeProfile applied to nodes in this project when none is selected explicitly. It is overridden by the vCluster-level privateNodes.defaultProfile and by per-node/per-pool selection, and is validated against allowedNodeProfiles.",
@@ -39386,7 +41805,7 @@ func schema_pkg_apis_storage_v1_ProjectSpec(ref common.ReferenceCallback) common
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.AllowedCluster{}.OpenAPIModelName(), apisstoragev1.AllowedNetworkEnvironment{}.OpenAPIModelName(), apisstoragev1.AllowedNodeProfile{}.OpenAPIModelName(), apisstoragev1.AllowedNodeType{}.OpenAPIModelName(), apisstoragev1.AllowedRunner{}.OpenAPIModelName(), apisstoragev1.AllowedTemplate{}.OpenAPIModelName(), apisstoragev1.Member{}.OpenAPIModelName(), apisstoragev1.NamespacePattern{}.OpenAPIModelName(), apisstoragev1.ProjectNamespaceTemplate{}.OpenAPIModelName(), apisstoragev1.Quotas{}.OpenAPIModelName(), apisstoragev1.RequirePreset{}.OpenAPIModelName(), apisstoragev1.RequireTemplate{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VaultIntegrationSpec{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.AllowedCluster{}.OpenAPIModelName(), apisstoragev1.AllowedMachine{}.OpenAPIModelName(), apisstoragev1.AllowedNetworkEnvironment{}.OpenAPIModelName(), apisstoragev1.AllowedNodeProfile{}.OpenAPIModelName(), apisstoragev1.AllowedNodeType{}.OpenAPIModelName(), apisstoragev1.AllowedRunner{}.OpenAPIModelName(), apisstoragev1.AllowedTemplate{}.OpenAPIModelName(), apisstoragev1.Member{}.OpenAPIModelName(), apisstoragev1.NamespacePattern{}.OpenAPIModelName(), apisstoragev1.ProjectNamespaceTemplate{}.OpenAPIModelName(), apisstoragev1.Quotas{}.OpenAPIModelName(), apisstoragev1.RequirePreset{}.OpenAPIModelName(), apisstoragev1.RequireTemplate{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VaultIntegrationSpec{}.OpenAPIModelName()},
 	}
 }
 
@@ -40099,6 +42518,2842 @@ func schema_pkg_apis_storage_v1_ServiceEndpoint(ref common.ReferenceCallback) co
 				Required: []string{"url"},
 			},
 		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmAccounting(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmAccounting configures Slurm accounting (slurmdbd).",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"enabled": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Enabled runs slurmdbd. Defaults to false. Immutable.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"deploy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Deploy deploys a MariaDB in the tenant cluster. Defaulted to {} while enabled.",
+							Ref:         ref(apisstoragev1.SlurmAccountingDeploy{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmAccountingDeploy{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmAccountingDeploy(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmAccountingDeploy is the MariaDB the platform deploys for slurmdbd.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"version": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Version is a MariaDB line from the supported table, e.g. \"11.8\". Defaults to the table default. Immutable.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"storage": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Storage is the MariaDB data volume.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmAccountingStorage{}.OpenAPIModelName()),
+						},
+					},
+					"resources": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Resources of the MariaDB container. Empty: requests cpu 250m, memory 1Gi. The InnoDB buffer pool is 50% of limits.memory (at least 5M), 512M without a limit.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(corev1.ResourceRequirements{}.OpenAPIModelName()),
+						},
+					},
+					"nodeSelector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSelector of the MariaDB, mariadb-operator and slurmdbd pods.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"tolerations": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tolerations of the MariaDB, mariadb-operator and slurmdbd pods.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.Toleration{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"labels": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Labels of the MariaDB pod.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"annotations": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Annotations of the MariaDB pod.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"securityContext": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SecurityContext of the MariaDB container.",
+							Ref:         ref(corev1.SecurityContext{}.OpenAPIModelName()),
+						},
+					},
+					"podSecurityContext": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PodSecurityContext of the MariaDB pod.",
+							Ref:         ref(corev1.PodSecurityContext{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmAccountingStorage{}.OpenAPIModelName(), corev1.PodSecurityContext{}.OpenAPIModelName(), corev1.ResourceRequirements{}.OpenAPIModelName(), corev1.SecurityContext{}.OpenAPIModelName(), corev1.Toleration{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmAccountingStorage(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmAccountingStorage is the MariaDB data PVC.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"size": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Size is a quantity. Defaults to 16Gi. May only grow.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"storageClassName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StorageClassName of the PVC. Empty selects the default class. Immutable.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmCluster(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmCluster is a Slurm cluster built from a SlurmTemplate and the SlurmNodeSet and SlurmPartition objects that reference it.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.SlurmClusterSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.SlurmClusterStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmClusterSpec{}.OpenAPIModelName(), apisstoragev1.SlurmClusterStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmClusterList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmClusterList contains a list of SlurmCluster objects",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmCluster{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmCluster{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmClusterNodeSetStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmClusterNodeSetStatus is one SlurmNodeSet of a cluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the Slurm name of the NodeSet.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"object": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Object is the name of the SlurmNodeSet object.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"ready": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Ready is true once the SlurmNodeSet is Ready.",
+							Default:     false,
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"replicas": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Replicas is the number of nodes the NodeSet asks for.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"readyReplicas": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ReadyReplicas is the number of ready slurmd pods.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"gpusPerNode": {
+						SchemaProps: spec.SchemaProps{
+							Description: "GpusPerNode is the GPU count per node the NodeSet renders with.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+				},
+				Required: []string{"name", "object", "ready"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmClusterPartitionStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmClusterPartitionStatus is one rendered partition.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name of the partition.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSets the partition selects; ALL for every node.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"default": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Default is true for the default partition.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"config": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Config is every rendered key except PartitionName, Nodes and Default.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"source": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Source is what the partition comes from: Template, SlurmPartition, NodeSet or All.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmClusterRef(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmClusterRef references a SlurmCluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name of the SlurmCluster.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"project": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Project of the SlurmCluster. Empty or the object's own project.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmClusterSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DisplayName is the name that should be displayed in the UI",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"description": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Description describes a slurm cluster",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"owner": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Owner holds the owner of this object",
+							Ref:         ref(apisstoragev1.UserOrTeam{}.OpenAPIModelName()),
+						},
+					},
+					"access": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Access grants users and teams rights on the slurm cluster; create on the ssh subresource lets them log in. Users [\"*\"] means every user the tenant can see. SSH goes to the owner, Project Admins and these grantees.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.Access{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"templateRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "TemplateRef holds the slurm template reference",
+							Ref:         ref(apisstoragev1.TemplateRef{}.OpenAPIModelName()),
+						},
+					},
+					"slurmConf": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmConf sets allowlisted cluster-level slurm.conf keys, key by key over the template's defaults.slurmConf.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.TemplateRef{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmClusterStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"phase": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Phase describes the current phase the slurm cluster is in",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"reason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Reason describes the reason in machine-readable form why the cluster is in the current phase",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message describes the reason in human-readable form why the cluster is in the current phase",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"conditions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Conditions holds several conditions the slurm cluster might be in",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(storagev1.Condition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"slurm": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Slurm is the resolved template definition, without the SlurmNodeSets and SlurmPartitions.",
+							Ref:         ref(apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName()),
+						},
+					},
+					"slurmVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmVersion is the Slurm version of the resolved template.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"templateVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "TemplateVersion is the SlurmTemplate version of the last Slurm stack that deployed. It moves once the stack rendered from that version is ready. Empty for a template without versions.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"clusterName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ClusterName is the Slurm ClusterName, set once on first reconcile and never changed.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"virtualClusterTemplate": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VirtualClusterTemplate is the VirtualClusterTemplate the tenant cluster was created from.",
+							Ref:         ref(apisstoragev1.SlurmVirtualClusterTemplateStatus{}.OpenAPIModelName()),
+						},
+					},
+					"virtualClusterInstanceRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VirtualClusterInstanceRef is the tenant cluster instance backing this slurm cluster.",
+							Ref:         ref(apisstoragev1.SlurmVirtualClusterInstanceRef{}.OpenAPIModelName()),
+						},
+					},
+					"stackInstanceRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StackInstanceRef is the name of the internal stack instance deploying the slurm-operator and slurm charts.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"hostingCluster": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostingCluster is the control plane cluster that hosts the tenant cluster.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"kubeDNSIP": {
+						SchemaProps: spec.SchemaProps{
+							Description: "KubeDNSIP is the ClusterIP of kube-system/kube-dns in the tenant cluster, the nameserver of the Slurm worker and login pods. Written by the agent.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"loginAddress": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LoginAddress is where users reach the login node with ssh. Written by the agent.",
+							Ref:         ref(apisstoragev1.SlurmLoginAddress{}.OpenAPIModelName()),
+						},
+					},
+					"nodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSets mirror the SlurmNodeSets of the cluster, sorted by name.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmClusterNodeSetStatus{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"partitions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Partitions are the partitions rendered into slurm.conf, sorted by name.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmClusterPartitionStatus{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"ignoreReconciliation": {
+						SchemaProps: spec.SchemaProps{
+							Description: "IgnoreReconciliation tells the controller to ignore reconciliation for this cluster.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.SlurmClusterNodeSetStatus{}.OpenAPIModelName(), apisstoragev1.SlurmClusterPartitionStatus{}.OpenAPIModelName(), apisstoragev1.SlurmLoginAddress{}.OpenAPIModelName(), apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName(), apisstoragev1.SlurmVirtualClusterInstanceRef{}.OpenAPIModelName(), apisstoragev1.SlurmVirtualClusterTemplateStatus{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmClusterTemplateDefinition(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmClusterTemplateDefinition holds the slurm cluster template",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "The slurm cluster metadata",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.TemplateMetadata{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.TemplateMetadata{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmContainerFile(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmContainerFile is a container runtime configuration file.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"path": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Path is the absolute file path in the pod.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"content": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Content is the file content.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"path", "content"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmContainers(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmContainers holds container runtime configuration files.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"files": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Files are mounted read-only on login and worker pods at Path and are readable by job users. Path is /etc/enroot/enroot.conf.d/<name>.conf or /usr/share/pyxis/pyxis.conf. Never put secrets here.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmContainerFile{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmContainerFile{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmDefaults(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmDefaults are the Slurm keys a SlurmCluster and its SlurmPartitions may override key by key.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"slurmConf": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmConf sets allowlisted cluster-level slurm.conf keys.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"partitions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Partitions set allowlisted partition keys per partition name.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmPartitionDefinition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmPartitionDefinition{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmFile(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmFile is a named file with inline content.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the file name: lowercase letters, digits, '.', '_', '-', at most 48 characters.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"content": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Content of the file. Scripts start with \"#!\".",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name", "content"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmHealth(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmHealth configures node health checks and how node health reaches Slurm.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"propagatedNodeConditions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PropagatedNodeConditions are Kubernetes node condition types the Slinky operator turns into Slurm drains while they are True. Unset: the NVSentinel GPU condition types. Types no node reports are ignored.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"files": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Files are mounted read-only on every slurmd pod at /etc/slurm-health/files/<name>, mode 0755. Files ending in .nhc are added to NHC's check directory next to the image's stock checks. Readable by job users: never put secrets here.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmFile{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"healthCheck": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HealthCheck renders HealthCheckProgram and its interval. Unset: no health check.",
+							Ref:         ref(apisstoragev1.SlurmHealthCheck{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmFile{}.OpenAPIModelName(), apisstoragev1.SlurmHealthCheck{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmHealthCheck(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmHealthCheck configures the slurmd health check.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"interval": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Interval is HealthCheckInterval in seconds, 30 to 65535.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"timeout": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Timeout is HealthCheckTimeout in seconds. Defaults to 60; must be below interval.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"nodeStates": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeStates is HealthCheckNodeState. Defaults to [ANY].",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"cycle": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Cycle adds CYCLE: spread runs across the interval instead of all nodes at once.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"nhc": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NHC runs the worker image's NHC. Exactly one of nhc or program.",
+							Ref:         ref(apisstoragev1.SlurmNHC{}.OpenAPIModelName()),
+						},
+					},
+					"program": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Program is an absolute path run instead of NHC: in the worker image, or /etc/slurm-health/files/<name>.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"interval"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmNHC{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmHooks(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmHooks are prolog and epilog scripts run as root by slurmd.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"prolog": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Prolog scripts run as root on every allocated node at allocation (PrologFlags=Contain implies Alloc), in list order. The first non-zero exit stops the rest, drains the node and requeues the job.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmFile{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"epilog": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Epilog scripts run as root on every node of the allocation at job end, in list order. Non-zero drains the node.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmFile{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"prologFlags": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PrologFlags are added to the platform's Contain.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"prologTimeout": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PrologTimeout in seconds, 5 to 300. Defaults to 30 while prolog scripts exist. Timeout drains and requeues.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"epilogTimeout": {
+						SchemaProps: spec.SchemaProps{
+							Description: "EpilogTimeout in seconds, 5 to 3600. Defaults to 120 while epilog scripts exist. Timeout drains.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmFile{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmImage(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmImage references a container image. Empty fields fall back to the defaults.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"registry": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Registry is the image registry, e.g. \"ghcr.io\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"repository": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Repository is the image repository without the registry, e.g. \"slinkyproject/slurmd\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"tag": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tag is the image tag. Empty selects the default tag of the Slurm version.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmImages(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmImages are the container images of a Slurm cluster. Empty fields fall back to the defaults.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"worker": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Worker is the slurmd image of NodeSets without GPUs.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmImage{}.OpenAPIModelName()),
+						},
+					},
+					"workerGPU": {
+						SchemaProps: spec.SchemaProps{
+							Description: "WorkerGPU is the slurmd image of NodeSets with GPUs.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmImage{}.OpenAPIModelName()),
+						},
+					},
+					"login": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Login is the login image.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmImage{}.OpenAPIModelName()),
+						},
+					},
+					"logfile": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Logfile is the image of the Slinky log sidecar.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmImage{}.OpenAPIModelName()),
+						},
+					},
+					"pullSecrets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PullSecrets are Secrets in the tenant cluster's slurm namespace used to pull the images.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmImage{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmKubernetes(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmKubernetes is the tenant cluster a Slurm cluster runs in.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"virtualClusterTemplateRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VirtualClusterTemplateRef is the VirtualClusterTemplate the tenant cluster is created from.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmVirtualClusterTemplateRef{}.OpenAPIModelName()),
+						},
+					},
+					"parameters": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Parameters are passed to the tenant cluster as given, encoded as YAML.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"virtualClusterTemplateRef"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmVirtualClusterTemplateRef{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmLogin(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmLogin configures the login nodes.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"replicas": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Replicas is the number of login pods. Defaults to 1.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"nodeSelector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSelector places the login pods. The chart always adds kubernetes.io/os: linux.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"service": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Service configures the login Service.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmLoginService{}.OpenAPIModelName()),
+						},
+					},
+					"podSecurityContext": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PodSecurityContext is the security context of the login pods.",
+							Ref:         ref(corev1.PodSecurityContext{}.OpenAPIModelName()),
+						},
+					},
+					"securityContext": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SecurityContext is the security context of the login container.",
+							Ref:         ref(corev1.SecurityContext{}.OpenAPIModelName()),
+						},
+					},
+					"tolerations": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tolerations of the login pods.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.Toleration{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"affinity": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Affinity of the login pods.",
+							Ref:         ref(corev1.Affinity{}.OpenAPIModelName()),
+						},
+					},
+					"resources": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Resources of the login container.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(corev1.ResourceRequirements{}.OpenAPIModelName()),
+						},
+					},
+					"extraVolumes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExtraVolumes of the login pods. hostPath is refused.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.Volume{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"extraVolumeMounts": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExtraVolumeMounts of the login container.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.VolumeMount{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmLoginService{}.OpenAPIModelName(), corev1.Affinity{}.OpenAPIModelName(), corev1.PodSecurityContext{}.OpenAPIModelName(), corev1.ResourceRequirements{}.OpenAPIModelName(), corev1.SecurityContext{}.OpenAPIModelName(), corev1.Toleration{}.OpenAPIModelName(), corev1.Volume{}.OpenAPIModelName(), corev1.VolumeMount{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmLoginAddress(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmLoginAddress is a host and port to ssh to.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"host": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Host is an IP address or DNS name.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"port": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Port is the TCP port, always set.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+				},
+				Required: []string{"host", "port"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmLoginService(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmLoginService configures the login Service.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"type": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Type of the login Service, passed to the chart as given. Defaults to LoadBalancer.\n\nPossible enum values:\n - `\"ClusterIP\"` means a service will only be accessible inside the cluster, via the cluster IP.\n - `\"ExternalName\"` means a service consists of only a reference to an external name that kubedns or equivalent will return as a CNAME record, with no exposing or proxying of any pods involved.\n - `\"LoadBalancer\"` means a service will be exposed via an external load balancer (if the cloud provider supports it), in addition to 'NodePort' type.\n - `\"NodePort\"` means a service will be exposed on one port of every node, in addition to 'ClusterIP' type.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"ClusterIP", "ExternalName", "LoadBalancer", "NodePort"},
+						},
+					},
+					"sessionAffinity": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SessionAffinity of the login Service: ClientIP (default) or None.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"labels": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Labels added to the login Service.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"annotations": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Annotations added to the login Service, e.g. load balancer provider settings.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNHC(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNHC runs NHC with a configuration from health.files.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"config": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Config is the name of the nhc.conf in health.files.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"config"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNodeSet(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSet is a group of worker nodes of a SlurmCluster, one slurmd pod per selected node.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.SlurmNodeSetSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.SlurmNodeSetStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmNodeSetSpec{}.OpenAPIModelName(), apisstoragev1.SlurmNodeSetStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNodeSetDefinition(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSetDefinition is one NodeSet in the merged definition the renderer consumes.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the Slurm name of the NodeSet, a DNS-1123 label of at most 40 characters.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodeSelector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSelector selects the nodes of this NodeSet. Mutually exclusive with nodePool.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"nodePool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodePool brings the NodeSet its own nodes. Mutually exclusive with nodeSelector.",
+							Ref:         ref(apisstoragev1.SlurmNodeSetNodePool{}.OpenAPIModelName()),
+						},
+					},
+					"gpusPerNode": {
+						SchemaProps: spec.SchemaProps{
+							Description: "GpusPerNode is the resolved number of GPUs per node.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"tolerations": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tolerations are the template worker tolerations plus the pool taints.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.Toleration{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"features": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Features are Slurm node Features added to the NodeSet name.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"weight": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Weight is the Slurm node Weight, at least 1.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"partition": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Partition renders the per-NodeSet partition. Defaults to true.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmNodeSetNodePool{}.OpenAPIModelName(), corev1.Toleration{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNodeSetList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSetList contains a list of SlurmNodeSet objects",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmNodeSet{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmNodeSet{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNodeSetNodePool(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSetNodePool is the static node pool a NodeSet brings.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"replicas": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Replicas is the number of nodes. Lowering it removes nodes without draining Slurm jobs.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"template": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Template is the NodePool template, used as written.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.NodePoolTemplate{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"replicas", "template"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.NodePoolTemplate{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNodeSetRollingUpdate(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSetRollingUpdate configures a rolling update.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"maxUnavailable": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MaxUnavailable is the number or percentage of slurmd pods that may be down during the update.",
+							Ref:         ref(intstr.IntOrString{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			intstr.IntOrString{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNodeSetSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"clusterRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ClusterRef is the SlurmCluster the NodeSet belongs to. Immutable.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmClusterRef{}.OpenAPIModelName()),
+						},
+					},
+					"owner": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Owner holds the owner of this object. Defaulted to the creator, immutable.",
+							Ref:         ref(apisstoragev1.UserOrTeam{}.OpenAPIModelName()),
+						},
+					},
+					"access": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Access to the slurm node set object itself",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.Access{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"slurmName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmName is the NodeSet name in Slurm, a DNS-1123 label of at most 40 characters, unique per cluster. Empty uses metadata.name. Immutable.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodePool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodePool brings the NodeSet its own nodes: the platform creates a static node pool for the cluster's tenant cluster and selects its nodes. Mutually exclusive with nodeSelector.",
+							Ref:         ref(apisstoragev1.SlurmNodeSetNodePool{}.OpenAPIModelName()),
+						},
+					},
+					"nodeSelector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSelector selects nodes the tenant cluster brings itself. Mutually exclusive with nodePool.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"features": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Features are Slurm node Features, e.g. for sbatch --constraint. A feature may not name another NodeSet, ALL or all-gpus.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"weight": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Weight is the Slurm node Weight: among nodes that fit a job, the lowest weight is used first. At least 1.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"partition": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Partition renders the per-NodeSet partition named like the NodeSet. Defaults to true.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"clusterRef"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.SlurmClusterRef{}.OpenAPIModelName(), apisstoragev1.SlurmNodeSetNodePool{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNodeSetStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"conditions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Conditions holds several conditions the slurm node set might be in",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(storagev1.Condition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"hostingCluster": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostingCluster is the control plane cluster that hosts the cluster's tenant cluster.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodePool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodePool is the name of the NodePool the platform created for the NodeSet.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodeTypes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeTypes are the NodeTypes the pool's nodes may land on, sorted.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"gpusPerNode": {
+						SchemaProps: spec.SchemaProps{
+							Description: "GpusPerNode is the resolved GPU count per node. The agent writes it for nodeSelector NodeSets.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"readyReplicas": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ReadyReplicas is the number of ready slurmd pods. Written by the agent.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"renderedHash": {
+						SchemaProps: spec.SchemaProps{
+							Description: "RenderedHash is the hash of the NodeSet values last handed to the stack.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"stackGeneration": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StackGeneration is the StackInstance generation that carries RenderedHash.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+					"renderedGeneration": {
+						SchemaProps: spec.SchemaProps{
+							Description: "RenderedGeneration is the NodeSet generation RenderedHash was rendered from.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			storagev1.Condition{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmNodeSetUpdateStrategy(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmNodeSetUpdateStrategy is the update strategy of a Slinky NodeSet.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"type": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Type is RollingUpdate or OnDelete.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"rollingUpdate": {
+						SchemaProps: spec.SchemaProps{
+							Description: "RollingUpdate configures the RollingUpdate type.",
+							Ref:         ref(apisstoragev1.SlurmNodeSetRollingUpdate{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmNodeSetRollingUpdate{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmPartition(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmPartition is a Slurm partition of a SlurmCluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.SlurmPartitionSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.SlurmPartitionStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmPartitionSpec{}.OpenAPIModelName(), apisstoragev1.SlurmPartitionStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmPartitionDefinition(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmPartitionDefinition is one partition in the merged definition the renderer consumes.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"nodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSets are the Slurm names of the NodeSets in the partition. Empty selects every node.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"default": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Default makes this the default partition.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"config": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Config holds allowlisted partition keys, e.g. MaxTime: \"01:00:00\".",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmPartitionList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmPartitionList contains a list of SlurmPartition objects",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmPartition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmPartition{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmPartitionSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"clusterRef": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ClusterRef is the SlurmCluster the partition belongs to. Immutable.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmClusterRef{}.OpenAPIModelName()),
+						},
+					},
+					"slurmName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmName is the partition name in Slurm. Empty uses metadata.name. A name of an implicit partition (all, all-gpus, a NodeSet name) only overrides its config and needs empty nodeSets.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSets are the Slurm names of the NodeSets in the partition. Empty selects every node.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"default": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Default makes this the default partition. At most one per cluster.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"config": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Config holds allowlisted partition keys, e.g. MaxTime: \"01:00:00\".",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"clusterRef"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmClusterRef{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmPartitionStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"conditions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Conditions holds several conditions the slurm partition might be in",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(storagev1.Condition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"hostingCluster": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostingCluster is the control plane cluster that hosts the cluster's tenant cluster.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"missingNodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MissingNodeSets are referenced NodeSets that do not exist; the partition renders without them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			storagev1.Condition{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmStorage(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmStorage holds the volumes of a Slurm cluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"volumes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Volumes are mounted on the pods their targets name. One is home, a claim mounted at /home.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmVolume{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmVolume{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmSystem(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmSystem places the Slurm system pods.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"nodeSelector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSelector of the pods. The charts add kubernetes.io/os: linux.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"tolerations": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tolerations of the pods.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.Toleration{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"extraVolumes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExtraVolumes of the pods. hostPath is refused.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.Volume{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"extraVolumeMounts": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExtraVolumeMounts of the containers.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.VolumeMount{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			corev1.Toleration{}.OpenAPIModelName(), corev1.Volume{}.OpenAPIModelName(), corev1.VolumeMount{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmTemplate(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmTemplate holds the slurmTemplate information",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.SlurmTemplateSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.SlurmTemplateStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmTemplateSpec{}.OpenAPIModelName(), apisstoragev1.SlurmTemplateStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmTemplateDefinition(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmTemplateDefinition is the body of a SlurmTemplate. Everything except slurmConf, nodeSets and partitions is fixed by the template; those three are filled by the merge step from the SlurmCluster and its SlurmNodeSet and SlurmPartition objects and are refused in a template body.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Description: "The slurm template metadata",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.TemplateMetadata{}.OpenAPIModelName()),
+						},
+					},
+					"instanceTemplate": {
+						SchemaProps: spec.SchemaProps{
+							Description: "InstanceTemplate holds the labels and annotations to stamp onto the SlurmCluster.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmClusterTemplateDefinition{}.OpenAPIModelName()),
+						},
+					},
+					"slurmVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmVersion selects the Slurm version, which determines the chart version and the default image tag, e.g. \"26.05\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"kubernetes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kubernetes is the tenant cluster the Slurm cluster runs in.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmKubernetes{}.OpenAPIModelName()),
+						},
+					},
+					"images": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Images are the worker, login and log sidecar images.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmImages{}.OpenAPIModelName()),
+						},
+					},
+					"system": {
+						SchemaProps: spec.SchemaProps{
+							Description: "System places slurmctld, slurmrestd, the slurm-operator and its webhook, e.g. on the tenant cluster's system node.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmSystem{}.OpenAPIModelName()),
+						},
+					},
+					"worker": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Worker holds the settings of every NodeSet's slurmd pods.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmWorker{}.OpenAPIModelName()),
+						},
+					},
+					"login": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Login configures the login nodes.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmLogin{}.OpenAPIModelName()),
+						},
+					},
+					"accounting": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Accounting runs slurmdbd backed by a MariaDB in the tenant cluster. Off unless enabled is true.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmAccounting{}.OpenAPIModelName()),
+						},
+					},
+					"storage": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Storage are the volumes every Slurm cluster of this template gets.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmStorage{}.OpenAPIModelName()),
+						},
+					},
+					"defaults": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Defaults are the Slurm keys a SlurmCluster and its SlurmPartitions may override.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmDefaults{}.OpenAPIModelName()),
+						},
+					},
+					"health": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Health configures node health checks and how node health reaches Slurm. Template only.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmHealth{}.OpenAPIModelName()),
+						},
+					},
+					"hooks": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Hooks are prolog and epilog scripts run as root by slurmd around every job. Template only.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmHooks{}.OpenAPIModelName()),
+						},
+					},
+					"containers": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Containers configures the enroot and pyxis container runtime on login and worker pods. Template only.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmContainers{}.OpenAPIModelName()),
+						},
+					},
+					"slurmConf": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SlurmConf sets allowlisted cluster-level slurm.conf keys. Merge output only.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"nodeSets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeSets are the groups of worker nodes. Merge output only.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmNodeSetDefinition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"partitions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Partitions override allowlisted slurm.conf partition keys per rendered partition. Merge output only.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmPartitionDefinition{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmAccounting{}.OpenAPIModelName(), apisstoragev1.SlurmClusterTemplateDefinition{}.OpenAPIModelName(), apisstoragev1.SlurmContainers{}.OpenAPIModelName(), apisstoragev1.SlurmDefaults{}.OpenAPIModelName(), apisstoragev1.SlurmHealth{}.OpenAPIModelName(), apisstoragev1.SlurmHooks{}.OpenAPIModelName(), apisstoragev1.SlurmImages{}.OpenAPIModelName(), apisstoragev1.SlurmKubernetes{}.OpenAPIModelName(), apisstoragev1.SlurmLogin{}.OpenAPIModelName(), apisstoragev1.SlurmNodeSetDefinition{}.OpenAPIModelName(), apisstoragev1.SlurmPartitionDefinition{}.OpenAPIModelName(), apisstoragev1.SlurmStorage{}.OpenAPIModelName(), apisstoragev1.SlurmSystem{}.OpenAPIModelName(), apisstoragev1.SlurmWorker{}.OpenAPIModelName(), apisstoragev1.TemplateMetadata{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmTemplateList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmTemplateList contains a list of SlurmTemplate",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmTemplate{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmTemplate{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmTemplateSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmTemplateSpec holds the specification",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DisplayName is the name that is shown in the UI",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"description": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Description describes the slurm template",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"owner": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Owner holds the owner of this object",
+							Ref:         ref(apisstoragev1.UserOrTeam{}.OpenAPIModelName()),
+						},
+					},
+					"template": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Template holds the slurm template",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName()),
+						},
+					},
+					"versions": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Versions are different versions of the template that can be referenced as well",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.SlurmTemplateVersion{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"access": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Access holds the access rights for users and teams",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.Access{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName(), apisstoragev1.SlurmTemplateVersion{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmTemplateStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmTemplateStatus holds the status",
+				Type:        []string{"object"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmTemplateVersion(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"template": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Template holds the slurm template",
+							Default:     map[string]interface{}{},
+							Ref:         ref(apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName()),
+						},
+					},
+					"version": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Version is the version. Needs to be in X.X.X format.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmTemplateDefinition{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmVirtualClusterInstanceRef(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmVirtualClusterInstanceRef is the tenant cluster instance backing a slurm cluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"project": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Project of the tenant cluster instance.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name of the tenant cluster instance.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmVirtualClusterTemplateRef(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmVirtualClusterTemplateRef references a VirtualClusterTemplate.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name of the VirtualClusterTemplate.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"version": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Version of the VirtualClusterTemplate. Empty selects the latest version at create.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmVirtualClusterTemplateStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmVirtualClusterTemplateStatus is the VirtualClusterTemplate, version and parameters a slurm cluster's tenant cluster is created with.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name of the VirtualClusterTemplate.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"version": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Version of the VirtualClusterTemplate. Empty when the template has no versions.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"parameters": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Parameters passed to the tenant cluster template, encoded as YAML.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmVolume(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmVolume is one volume: exactly one of claim or ephemeral.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is a DNS-1123 label of at most 55 characters.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"mountPath": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MountPath in the containers of the targets. Required except for home, which is mounted at /home.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"targets": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Targets are the pods the volume is mounted on: login, worker.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"claim": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Claim is one PersistentVolumeClaim per Slurm cluster, shared by every target pod.",
+							Ref:         ref(apisstoragev1.SlurmVolumeClaim{}.OpenAPIModelName()),
+						},
+					},
+					"ephemeral": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Ephemeral is one generic ephemeral volume per pod, deleted with the pod.",
+							Ref:         ref(apisstoragev1.SlurmVolumeEphemeral{}.OpenAPIModelName()),
+						},
+					},
+					"tmpFS": {
+						SchemaProps: spec.SchemaProps{
+							Description: "TmpFS makes the volume the TmpFS of slurmd, so jobs may request --tmp. At most one volume.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmVolumeClaim{}.OpenAPIModelName(), apisstoragev1.SlurmVolumeEphemeral{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmVolumeClaim(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmVolumeClaim is a PersistentVolumeClaim shared by the pods of a Slurm cluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"storageClassName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StorageClassName of the PVC. Empty selects the default class. Immutable.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"size": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Size of the PVC, a quantity. May only grow. Required except for home, which defaults to 50Gi.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"accessModes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "AccessModes of the PVC. Defaults to [ReadWriteMany]. Immutable.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+										Enum:    []interface{}{"ReadOnlyMany", "ReadWriteMany", "ReadWriteOnce", "ReadWriteOncePod"},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmVolumeEphemeral(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmVolumeEphemeral is a generic ephemeral volume per pod.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"storageClassName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StorageClassName of the volume. Empty selects the default class.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"size": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Size of the volume, a quantity.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"size"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_SlurmWorker(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "SlurmWorker holds the settings of the slurmd pods of every NodeSet.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"podSecurityContext": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PodSecurityContext is the security context of the slurmd pods.",
+							Ref:         ref(corev1.PodSecurityContext{}.OpenAPIModelName()),
+						},
+					},
+					"securityContext": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SecurityContext is the security context of the slurmd container, merged over the operator default.",
+							Ref:         ref(corev1.SecurityContext{}.OpenAPIModelName()),
+						},
+					},
+					"tolerations": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tolerations of the slurmd pods. Pool taints are added per NodeSet.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.Toleration{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"affinity": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Affinity of the slurmd pods.",
+							Ref:         ref(corev1.Affinity{}.OpenAPIModelName()),
+						},
+					},
+					"resources": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Resources of the slurmd container. An nvidia.com/gpu limit sets the GPU count of every NodeSet.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(corev1.ResourceRequirements{}.OpenAPIModelName()),
+						},
+					},
+					"updateStrategy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UpdateStrategy of the Slinky NodeSets.",
+							Ref:         ref(apisstoragev1.SlurmNodeSetUpdateStrategy{}.OpenAPIModelName()),
+						},
+					},
+					"extraVolumes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExtraVolumes of the slurmd pods, e.g. a memory emptyDir for /dev/shm. hostPath is refused.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.Volume{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"extraVolumeMounts": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExtraVolumeMounts of the slurmd container.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(corev1.VolumeMount{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.SlurmNodeSetUpdateStrategy{}.OpenAPIModelName(), corev1.Affinity{}.OpenAPIModelName(), corev1.PodSecurityContext{}.OpenAPIModelName(), corev1.ResourceRequirements{}.OpenAPIModelName(), corev1.SecurityContext{}.OpenAPIModelName(), corev1.Toleration{}.OpenAPIModelName(), corev1.Volume{}.OpenAPIModelName(), corev1.VolumeMount{}.OpenAPIModelName()},
 	}
 }
 
@@ -41716,17 +46971,11 @@ func schema_pkg_apis_storage_v1_StackTemplateDefinition(ref common.ReferenceCall
 							},
 						},
 					},
-					"ui": {
-						SchemaProps: spec.SchemaProps{
-							Description: "UI declares the resources the stack adds to the platform UI on its destination.",
-							Ref:         ref(apisstoragev1.StackUI{}.OpenAPIModelName()),
-						},
-					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.AppParameter{}.OpenAPIModelName(), apisstoragev1.StackPublishedOutput{}.OpenAPIModelName(), apisstoragev1.StackTask{}.OpenAPIModelName(), apisstoragev1.StackUI{}.OpenAPIModelName()},
+			apisstoragev1.AppParameter{}.OpenAPIModelName(), apisstoragev1.StackPublishedOutput{}.OpenAPIModelName(), apisstoragev1.StackTask{}.OpenAPIModelName()},
 	}
 }
 
@@ -41870,12 +47119,6 @@ func schema_pkg_apis_storage_v1_StackTemplateSpec(ref common.ReferenceCallback) 
 							},
 						},
 					},
-					"ui": {
-						SchemaProps: spec.SchemaProps{
-							Description: "UI declares the resources the stack adds to the platform UI on its destination.",
-							Ref:         ref(apisstoragev1.StackUI{}.OpenAPIModelName()),
-						},
-					},
 					"owner": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Owner holds the owner of this object",
@@ -41900,7 +47143,7 @@ func schema_pkg_apis_storage_v1_StackTemplateSpec(ref common.ReferenceCallback) 
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.AppParameter{}.OpenAPIModelName(), apisstoragev1.StackPublishedOutput{}.OpenAPIModelName(), apisstoragev1.StackTask{}.OpenAPIModelName(), apisstoragev1.StackUI{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.AppParameter{}.OpenAPIModelName(), apisstoragev1.StackPublishedOutput{}.OpenAPIModelName(), apisstoragev1.StackTask{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
 	}
 }
 
@@ -41909,800 +47152,6 @@ func schema_pkg_apis_storage_v1_StackTemplateStatus(ref common.ReferenceCallback
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
 				Type: []string{"object"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUI(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUI declares the resources a stack adds to the platform UI. The platform renders them with its own components; a stack ships no frontend code.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"placements": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Placements say where the platform shows the resources. The default is Cluster.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-										Enum:    []interface{}{"Cluster", "Project"},
-									},
-								},
-							},
-						},
-					},
-					"resources": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Resources are the kinds the stack provides, each shown as its own page on the destination.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUIResource{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.StackUIResource{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIAction(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIAction is one operation on a detail page. Exactly one of Delete, Patch and Create is set.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name identifies the action within the resource. It is a DNS label.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Label is the button text.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"when": {
-						SchemaProps: spec.SchemaProps{
-							Description: "When is a CEL expression. The action is offered only when it is true.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"confirm": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Confirm is a question the user answers before the action runs.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"primary": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Primary marks the main action of the page. A client shows it as the one prominent button. At most one action of a resource is primary, and a delete cannot be.",
-							Type:        []string{"boolean"},
-							Format:      "",
-						},
-					},
-					"parameters": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Parameters are the inputs the user fills in. Expressions read them under params.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUIActionParameter{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"delete": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Delete deletes the object, or the objects of a relation.",
-							Ref:         ref(apisstoragev1.StackUIActionTarget{}.OpenAPIModelName()),
-						},
-					},
-					"patch": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Patch applies a JSON merge patch to the object, or to the objects of a relation.",
-							Ref:         ref(apisstoragev1.StackUIPatchAction{}.OpenAPIModelName()),
-						},
-					},
-					"create": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Create creates an object of a resource of this stack, in the object's namespace.",
-							Ref:         ref(apisstoragev1.StackUICreateAction{}.OpenAPIModelName()),
-						},
-					},
-				},
-				Required: []string{"name", "label"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.StackUIActionParameter{}.OpenAPIModelName(), apisstoragev1.StackUIActionTarget{}.OpenAPIModelName(), apisstoragev1.StackUICreateAction{}.OpenAPIModelName(), apisstoragev1.StackUIPatchAction{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIActionParameter(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIActionParameter is one input of an action.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name is the key under params. It is a CEL identifier.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Label is the input label.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"type": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Type is the value type. The default is String.\n\nPossible enum values:\n - `\"Boolean\"`\n - `\"Number\"`\n - `\"String\"`",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Boolean", "Number", "String"},
-						},
-					},
-					"required": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Required rejects an empty value.",
-							Type:        []string{"boolean"},
-							Format:      "",
-						},
-					},
-					"default": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Default is a CEL expression for the initial value, for example \"self.spec.replicas\".",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"name", "label"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIActionTarget(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIActionTarget names what an action changes.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"relation": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Relation names a relation whose objects the action changes. Empty changes the object itself.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUICard(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUICard is one titled card. Exactly one of Rows, Timeline and Logs is set.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"title": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Title is the card heading.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"when": {
-						SchemaProps: spec.SchemaProps{
-							Description: "When is a CEL expression. The card shows only when it is true.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"rows": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Rows are labelled values, shown in order.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUIRow{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"timeline": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Timeline shows the Kubernetes events of the object, newest first.",
-							Ref:         ref(apisstoragev1.StackUITimeline{}.OpenAPIModelName()),
-						},
-					},
-					"logs": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Logs shows the end of a container log.",
-							Ref:         ref(apisstoragev1.StackUILogs{}.OpenAPIModelName()),
-						},
-					},
-				},
-				Required: []string{"title"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.StackUILogs{}.OpenAPIModelName(), apisstoragev1.StackUIRow{}.OpenAPIModelName(), apisstoragev1.StackUITimeline{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUICreateAction(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUICreateAction creates one object.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"resource": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Resource names a resource of this stack. The platform sets apiVersion, kind and namespace.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"object": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Object is a CEL expression that builds the object as a map, for example \"{'metadata': {'generateName': self.metadata.name + '-'}, 'spec': {...}}\".",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"resource", "object"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIDetail(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIDetail is the layout of a detail page: cards of labelled rows.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"cards": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Cards are shown in order.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUICard{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"cards"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.StackUICard{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIForm(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIForm lays out the spec form. Without groups, the form shows every spec field in schema order.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"groups": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Groups are shown in order, each with its fields.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUIFormGroup{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.StackUIFormGroup{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIFormGroup(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIFormGroup is one titled group of form fields.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Label is the group heading.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"fields": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Fields are dotted paths under spec, for example \"warmPoolRef.name\".",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"label", "fields"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUILabelRelation(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUILabelRelation selects related objects whose label Key equals the value at ValuePath.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"key": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Key is the label key on the related objects.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"valuePath": {
-						SchemaProps: spec.SchemaProps{
-							Description: "ValuePath is a JSONPath on the object that gives the label value.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"key", "valuePath"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUILogs(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUILogs reads the log of one pod container.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"from": {
-						SchemaProps: spec.SchemaProps{
-							Description: "From names a relation whose first object is the pod. Empty reads the object itself, which must then be a pod.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"container": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Container is the container name. Empty reads the pod's only container.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"tailLines": {
-						SchemaProps: spec.SchemaProps{
-							Description: "TailLines is how many lines to show. The default is 100 and the maximum is 1000.",
-							Type:        []string{"integer"},
-							Format:      "int64",
-						},
-					},
-				},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIPatchAction(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIPatchAction changes objects with a JSON merge patch.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"relation": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Relation names a relation whose objects the action changes. Empty changes the object itself.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"patch": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Patch is a CEL expression that builds the merge patch as a map, for example \"{'spec': {'replicas': params.replicas}}\".",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"patch"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIRelation(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIRelation finds objects related to the object a detail page shows. Exactly one of Owned, FieldRef and LabelSelector is set. Related objects are read from the object's namespace.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name identifies the relation within the resource. Rows read from it by this name.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"group": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Group is the API group of the related kind. Empty means the core group.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"version": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Version is the API version of the related kind.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"resource": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Resource is the plural resource name of the related kind.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"owned": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Owned selects the objects that carry an owner reference to the object.",
-							Type:        []string{"boolean"},
-							Format:      "",
-						},
-					},
-					"fieldRef": {
-						SchemaProps: spec.SchemaProps{
-							Description: "FieldRef is a JSONPath on the object that holds the name of the related object.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"labelSelector": {
-						SchemaProps: spec.SchemaProps{
-							Description: "LabelSelector selects the related objects by a label whose value comes from the object.",
-							Ref:         ref(apisstoragev1.StackUILabelRelation{}.OpenAPIModelName()),
-						},
-					},
-				},
-				Required: []string{"name", "version", "resource"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.StackUILabelRelation{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIResource(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIResource is one kind the stack provides on its destination.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name identifies the resource within the stack. It appears in UI paths, so it is a DNS label.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Label is the plural display name, for example \"Sandboxes\".",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"icon": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Icon is an image URL shown next to the label.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"group": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Group is the API group of the kind. Empty means the core group.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"version": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Version is the API version of the kind.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"resource": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Resource is the plural resource name, for example \"sandboxes\".",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"labelSelector": {
-						SchemaProps: spec.SchemaProps{
-							Description: "LabelSelector limits the list to the objects that belong to the stack, in kubectl selector syntax, for example \"app.kubernetes.io/part-of=web-services\". Without it the list shows every object of the kind, which suits a kind the stack owns, such as its own CRD, but not a built-in kind like Deployments. A resource with a selector declares its columns, because the platform applies the selector when it fills them.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"columns": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Columns replace the printer columns of the kind on the list page. A column reads the listed object only, so it may not set From or When.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUIRow{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"relations": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Relations name the objects a detail page reads next to the object itself. A relation name is also the CEL variable that holds its objects, so it is a CEL identifier.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUIRelation{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"detail": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Detail is the layout of the detail page. Without it, the page shows the object as YAML.",
-							Ref:         ref(apisstoragev1.StackUIDetail{}.OpenAPIModelName()),
-						},
-					},
-					"actions": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Actions are the operations a detail page offers on the object. The platform runs them on the destination as the user who clicks them.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.StackUIAction{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-					"form": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Form enables create and edit forms for the object's spec, built from the schema the destination serves for the kind. Without it, the resource offers no form.",
-							Ref:         ref(apisstoragev1.StackUIForm{}.OpenAPIModelName()),
-						},
-					},
-				},
-				Required: []string{"name", "label", "version", "resource"},
-			},
-		},
-		Dependencies: []string{
-			apisstoragev1.StackUIAction{}.OpenAPIModelName(), apisstoragev1.StackUIDetail{}.OpenAPIModelName(), apisstoragev1.StackUIForm{}.OpenAPIModelName(), apisstoragev1.StackUIRelation{}.OpenAPIModelName(), apisstoragev1.StackUIRow{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUIRow(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUIRow is one labelled value on a card.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"label": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Label is the row name.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"from": {
-						SchemaProps: spec.SchemaProps{
-							Description: "From names the relation the row reads. Empty reads the object itself. A relation that matches more than one object gives one value per object.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"path": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Path is a JSONPath, for example \"{.status.podIP}\". Exactly one of Path and Expression is set.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"expression": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Expression is a CEL expression for a derived value. It sees the object as self and each relation as a list under its name, for example \"size(claim) > 0 ? 'Adopted' : 'Waiting'\". A list result gives one value per entry.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"when": {
-						SchemaProps: spec.SchemaProps{
-							Description: "When is a CEL expression. The row shows only when it is true.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"widget": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Widget selects how the value is shown. The default is Text.\n\nPossible enum values:\n - `\"Badge\"` shows the value as a status badge.\n - `\"Conditions\"` shows a list of Kubernetes conditions as chips.\n - `\"Link\"` shows the value as a link to an object of the LinkTo resource.\n - `\"Mono\"` shows the value in a monospace font.\n - `\"Text\"` shows the value as text.\n - `\"Time\"` shows an RFC 3339 time as a relative time.",
-							Type:        []string{"string"},
-							Format:      "",
-							Enum:        []interface{}{"Badge", "Conditions", "Link", "Mono", "Text", "Time"},
-						},
-					},
-					"linkTo": {
-						SchemaProps: spec.SchemaProps{
-							Description: "LinkTo names a resource of this stack. With the Link widget, the value is the name of an object of that resource, in the object's namespace.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"values": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Values maps raw values to display values, for example \"vnode\" to \"vNode\".",
-							Type:        []string{"object"},
-							AdditionalProperties: &spec.SchemaOrBool{
-								Allows: true,
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-									},
-								},
-							},
-						},
-					},
-					"tones": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Tones maps display values to the tone of their Badge, for example \"Ready\" to Success. A value without a tone is Neutral.",
-							Type:        []string{"object"},
-							AdditionalProperties: &spec.SchemaOrBool{
-								Allows: true,
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-										Enum:    []interface{}{"Danger", "Info", "Neutral", "Success", "Warning"},
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"label"},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_StackUITimeline(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "StackUITimeline lists events. It always includes the events of the object itself.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"relations": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Relations name relations whose objects' events join the timeline, for example the pod of a sandbox.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-									},
-								},
-							},
-						},
-					},
-				},
 			},
 		},
 	}
@@ -42764,21 +47213,21 @@ func schema_pkg_apis_storage_v1_StorageAccountIdentities(ref common.ReferenceCal
 				Properties: map[string]spec.Schema{
 					"admin": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Admin is the vendor tenant's administrative identity, which the platform operates with.",
+							Description: "Admin is the vendor tenant's administrative identity, which the platform operates with. It never reaches a tenant cluster.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
 					"csi": {
 						SchemaProps: spec.SchemaProps{
-							Description: "CSI is the identity tenant clusters mount with.",
+							Description: "CSI is the tenant's CSI identity, which tenant cluster node plugins log in with: the CSI driver refuses a mount-only one.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
 					"mount": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Mount is the identity machines mount with.",
+							Description: "Mount is the mount-only identity machines mount with.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -42910,7 +47359,7 @@ func schema_pkg_apis_storage_v1_StorageAccountSpec(ref common.ReferenceCallback)
 					},
 					"profile": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Profile names the StorageProfile whose tenant-level documents seed Weka at creation when Weka is empty. Informational afterwards.",
+							Description: "Profile names the StorageProfile whose tenant-level documents seed Weka or Vast at creation when both are empty. Informational afterwards.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -42919,6 +47368,12 @@ func schema_pkg_apis_storage_v1_StorageAccountSpec(ref common.ReferenceCallback)
 						SchemaProps: spec.SchemaProps{
 							Description: "Weka is this tenant's copy of the tenant-level WEKA documents, filled from the profile when the StorageAccount is created and editable per customer from then on.",
 							Ref:         ref(apisstoragev1.WekaTenantSection{}.OpenAPIModelName()),
+						},
+					},
+					"vast": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Vast is this tenant's copy of the tenant-level VAST documents, filled from the profile when the StorageAccount is created and editable per customer from then on.",
+							Ref:         ref(apisstoragev1.VastTenantSection{}.OpenAPIModelName()),
 						},
 					},
 					"deletionPolicy": {
@@ -42940,7 +47395,7 @@ func schema_pkg_apis_storage_v1_StorageAccountSpec(ref common.ReferenceCallback)
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.WekaTenantSection{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VastTenantSection{}.OpenAPIModelName(), apisstoragev1.WekaTenantSection{}.OpenAPIModelName()},
 	}
 }
 
@@ -43176,6 +47631,13 @@ func schema_pkg_apis_storage_v1_StorageProfileSpec(ref common.ReferenceCallback)
 							Format:      "",
 						},
 					},
+					"description": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Description is a short summary of the tier, shown next to the display name in the admin profile picker and list. Keep the storage vendor out of it, as out of the profile name.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
 					"owner": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Owner holds the owner of this object",
@@ -43206,7 +47668,7 @@ func schema_pkg_apis_storage_v1_StorageProfileSpec(ref common.ReferenceCallback)
 					},
 					"protocols": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs, smb, s3 or block, one or several for the same data. WEKA serves posix today.",
+							Description: "Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs, smb, s3 or block, one or several for the same data. WEKA serves posix today, VAST nfs.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
@@ -43225,12 +47687,18 @@ func schema_pkg_apis_storage_v1_StorageProfileSpec(ref common.ReferenceCallback)
 							Ref:         ref(apisstoragev1.WekaStorageSection{}.OpenAPIModelName()),
 						},
 					},
+					"vast": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Vast is the VAST object model for this tier. Set when the connector's provider is vast.",
+							Ref:         ref(apisstoragev1.VastStorageSection{}.OpenAPIModelName()),
+						},
+					},
 				},
 				Required: []string{"connectorRef"},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.WekaStorageSection{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VastStorageSection{}.OpenAPIModelName(), apisstoragev1.WekaStorageSection{}.OpenAPIModelName()},
 	}
 }
 
@@ -43464,9 +47932,22 @@ func schema_pkg_apis_storage_v1_StorageVolumeSpec(ref common.ReferenceCallback) 
 							Ref:         ref(apisstoragev1.WekaVolumeSection{}.OpenAPIModelName()),
 						},
 					},
+					"vast": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Vast is this storage's copy of the profile's volume-level VAST documents, filled and edited like Weka.",
+							Ref:         ref(apisstoragev1.VastVolumeSection{}.OpenAPIModelName()),
+						},
+					},
 					"import": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Import adopts a volume that exists already instead of creating it, and creates the tenant's StorageAccount in import mode when it does not exist yet. The platform never deletes what it did not create.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"encrypted": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Encrypted creates the volume encrypted at rest. On WEKA the client encrypts on the host and a KMS has to wrap the key; a storage the platform creates is refused without one. On VAST encryption is the cluster's, for every view, and a storage the platform creates is refused unless the cluster encrypts with an external key manager. It wins over an encrypted key in the vendor section, and the two have to agree at creation. Set at creation only, and a later change is never applied: on WEKA the Synced condition reports it; on VAST Synced does not, and the EncryptionMatched condition reports only whether the storage system's encryption differs from this field. An imported storage keeps the encryption the storage system reports, unchecked against the KMS, and the EncryptionMatched condition reports where that differs from this field.",
 							Type:        []string{"boolean"},
 							Format:      "",
 						},
@@ -43476,7 +47957,7 @@ func schema_pkg_apis_storage_v1_StorageVolumeSpec(ref common.ReferenceCallback) 
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.WekaVolumeSection{}.OpenAPIModelName(), resource.Quantity{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName(), apisstoragev1.VastVolumeSection{}.OpenAPIModelName(), apisstoragev1.WekaVolumeSection{}.OpenAPIModelName(), resource.Quantity{}.OpenAPIModelName()},
 	}
 }
 
@@ -43568,11 +48049,104 @@ func schema_pkg_apis_storage_v1_StorageVolumeStatus(ref common.ReferenceCallback
 							Format:      "",
 						},
 					},
+					"encrypted": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Encrypted is whether the vendor reports the volume as encrypted at rest.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"usedBy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UsedBy lists the clusters the storage is delivered to, written by the platform from what each cluster's storage stack delivers. A tenant reads only the clusters it can see, and at most the first 100 of them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.StorageVolumeUser{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"usedByCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "UsedByCount is how many consumers usedBy holds before it is cut to 100 entries.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName(), apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName(), apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName(), apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName(), apisstoragev1.StorageVolumeUser{}.OpenAPIModelName(), apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_StorageVolumeUser(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "StorageVolumeUser is one consumer a storage volume is delivered to.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is the consumer's kind, VirtualClusterInstance for a cluster.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"namespace": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Namespace is the consumer's namespace, its project's namespace.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the consumer's name.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"project": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Project is the project the consumer belongs to, filled in when the volume is served.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DisplayName is the consumer's display name, filled in when the volume is served to a caller that can read the consumer.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"storageClass": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StorageClass is the class claims in the cluster name to use the storage.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"default": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Default is true when that class is the cluster's default StorageClass.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"kind", "name"},
+			},
+		},
 	}
 }
 
@@ -43599,7 +48173,7 @@ func schema_pkg_apis_storage_v1_StorageVolumeVendor(ref common.ReferenceCallback
 					},
 					"name": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Name is the vendor-side volume name, a filesystem on WEKA.",
+							Description: "Name is the vendor-side volume name, a filesystem on WEKA and the view path on VAST.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
@@ -44920,11 +49494,31 @@ func schema_pkg_apis_storage_v1_TenantSSHKeys(ref common.ReferenceCallback) comm
 	}
 }
 
+func schema_pkg_apis_storage_v1_TenantSlurm(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "TenantSlurm governs the tenant's Slurm clusters.\n\nSlurm clusters, node sets and partitions live in a project and are only ever the tenant's own: an operator cannot lend one into a tenant, so there is nothing for an Allow to narrow and Enabled is the whole capability.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"enabled": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Enabled gates the capability. False denies the tenant every Slurm cluster, node set and partition, including ones it created before the capability was turned off, and the UI hides Slurm from the tenant's users; only true enables it. Default: disabled.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_storage_v1_TenantSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "TenantSpec is the operator's intent for one tenant: who administers the Tenant object, what platform capacity it may consume, and how much of its own platform configuration it may set for itself.\n\nEvery field here is operator intent. None of them holds tenant-authored data: the capability fields say which platform resources the tenant may consume, PlatformConfig says which parts of its configuration the tenant may write, and the configuration values themselves live in the management tenants/config subresource.\n\nThe capability fields (ControlPlaneClusters, SSHKeys, OSImages, NodeTypes, Templates, Connectors) each describe one class of platform resource, in up to three parts:\n\n  - Enabled gates the capability as a whole. It is off unless it is switched on:\n    false denies the capability regardless of the rest of the entry, and only true\n    makes it available. It is a plain bool rather than a pointer because there is\n    nothing for \"unset\" to mean once the default is deny: absent and false are the\n    same answer, so a pointer would only offer two spellings of it. A Tenant\n    therefore grants nothing by existing (an operator has to say what the tenant may\n    reach), and a capability added to this API in a later release cannot silently\n    widen what an existing Tenant is allowed, because every stored object reads as\n    false for it.\n  - Allow narrows which admin-owned instances the tenant may use (ByName, ByLabels)\n    and, where the capability supports it, whether the tenant may author its own\n    (Custom). An omitted Allow leaves admin-owned instances to plain RBAC, which\n    denies tenants by default. A present Allow is answered by its selectors, and a\n    present Allow whose selectors are all absent therefore admits nothing.\n  - Quota caps how much of the capability the tenant may consume, aggregated across\n    all of the tenant's projects. An omitted Quota is uncapped.\n\n\"All of them\" is written as ByLabels: {}, not as an empty Allow. An empty conjunction is vacuously true, so a label selector with no pairs matches every instance, while an absent one matches none. That puts the two extremes at opposite ends of one field instead of splitting them across two, and it means the most permissive answer has to be typed rather than reached by omission. ByLabels carries no omitempty for exactly this reason: with it, an empty map and an absent one both serialize to nothing and the distinction dies on the first round trip.\n\nAllow is still a pointer, but for a narrower reason than it once was: it is what separates \"left to RBAC\" from \"answered, and the answer is nothing\".\n\nA capability only exposes the parts that are meaningful for it, so no field is silently ignored: Control Plane Clusters, templates and connectors cannot be authored by a tenant and so carry no Custom, and SSH keys are never shared and so carry only Custom. Templates is also the one capability that spans several kinds at once, which is why it is addressed by label alone (see TenantTemplates). Only NodeTypes carries a Quota today, because it is the only capability with a consumer: the NICo allocation reconciler reserves provider capacity from it. Quotas for the other capabilities are added when something enforces them.\n\nA capability Quota is the only consumption ceiling a Tenant carries, and ceilings are expressed per capability rather than keyed by management.loft.sh resource.\n\nCapabilities are stored and validated for well-formedness here; the visibility and usability treatment they describe is enforced by the tenant scope library in pkg/tenancy.",
+				Description: "TenantSpec is the operator's intent for one tenant: who administers the Tenant object, what platform capacity it may consume, and how much of its own platform configuration it may set for itself.\n\nEvery field here is operator intent. None of them holds tenant-authored data: the capability fields say which platform resources the tenant may consume, PlatformConfig says which parts of its configuration the tenant may write, and the configuration values themselves live in the management tenants/config subresource.\n\nThe capability fields (ControlPlaneClusters, SSHKeys, OSImages, NodeTypes, Templates, Connectors, Slurm) each describe one class of platform resource, in up to three parts:\n\n  - Enabled gates the capability as a whole. It is off unless it is switched on:\n    false denies the capability regardless of the rest of the entry, and only true\n    makes it available. It is a plain bool rather than a pointer because there is\n    nothing for \"unset\" to mean once the default is deny: absent and false are the\n    same answer, so a pointer would only offer two spellings of it. A Tenant\n    therefore grants nothing by existing (an operator has to say what the tenant may\n    reach), and a capability added to this API in a later release cannot silently\n    widen what an existing Tenant is allowed, because every stored object reads as\n    false for it.\n  - Allow narrows which admin-owned instances the tenant may use (ByName, ByLabels)\n    and, where the capability supports it, whether the tenant may author its own\n    (Custom). An omitted Allow leaves admin-owned instances to plain RBAC, which\n    denies tenants by default. A present Allow is answered by its selectors, and a\n    present Allow whose selectors are all absent therefore admits nothing.\n  - Quota caps how much of the capability the tenant may consume, aggregated across\n    all of the tenant's projects. An omitted Quota is uncapped.\n\n\"All of them\" is written as ByLabels: {}, not as an empty Allow. An empty conjunction is vacuously true, so a label selector with no pairs matches every instance, while an absent one matches none. That puts the two extremes at opposite ends of one field instead of splitting them across two, and it means the most permissive answer has to be typed rather than reached by omission. ByLabels carries no omitempty for exactly this reason: with it, an empty map and an absent one both serialize to nothing and the distinction dies on the first round trip.\n\nAllow is still a pointer, but for a narrower reason than it once was: it is what separates \"left to RBAC\" from \"answered, and the answer is nothing\".\n\nA capability only exposes the parts that are meaningful for it, so no field is silently ignored: Control Plane Clusters, templates and connectors cannot be authored by a tenant and so carry no Custom, and SSH keys are never shared and so carry only Custom. Slurm clusters are only ever the tenant's own, so Slurm carries Enabled alone, and switching it on is what lets the tenant author them. Templates is also the one capability that spans several kinds at once, which is why it is addressed by label alone (see TenantTemplates). Only NodeTypes carries a Quota today, because it is the only capability with a consumer: the NICo allocation reconciler reserves provider capacity from it. Quotas for the other capabilities are added when something enforces them.\n\nA capability Quota is the only consumption ceiling a Tenant carries, and ceilings are expressed per capability rather than keyed by management.loft.sh resource.\n\nCapabilities are stored and validated for well-formedness here; the visibility and usability treatment they describe is enforced by the tenant scope library in pkg/tenancy.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
 					"displayName": {
@@ -45009,11 +49603,17 @@ func schema_pkg_apis_storage_v1_TenantSpec(ref common.ReferenceCallback) common.
 							Ref:         ref(apisstoragev1.TenantExternalClusters{}.OpenAPIModelName()),
 						},
 					},
+					"slurm": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Slurm governs whether this tenant may create and see Slurm clusters.",
+							Ref:         ref(apisstoragev1.TenantSlurm{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.TenantConnectors{}.OpenAPIModelName(), apisstoragev1.TenantControlPlaneClusters{}.OpenAPIModelName(), apisstoragev1.TenantExternalClusters{}.OpenAPIModelName(), apisstoragev1.TenantNodeTypes{}.OpenAPIModelName(), apisstoragev1.TenantOSImages{}.OpenAPIModelName(), apisstoragev1.TenantPlatformConfig{}.OpenAPIModelName(), apisstoragev1.TenantSSHKeys{}.OpenAPIModelName(), apisstoragev1.TenantTemplates{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
+			apisstoragev1.Access{}.OpenAPIModelName(), apisstoragev1.TenantConnectors{}.OpenAPIModelName(), apisstoragev1.TenantControlPlaneClusters{}.OpenAPIModelName(), apisstoragev1.TenantExternalClusters{}.OpenAPIModelName(), apisstoragev1.TenantNodeTypes{}.OpenAPIModelName(), apisstoragev1.TenantOSImages{}.OpenAPIModelName(), apisstoragev1.TenantPlatformConfig{}.OpenAPIModelName(), apisstoragev1.TenantSSHKeys{}.OpenAPIModelName(), apisstoragev1.TenantSlurm{}.OpenAPIModelName(), apisstoragev1.TenantTemplates{}.OpenAPIModelName(), apisstoragev1.UserOrTeam{}.OpenAPIModelName()},
 	}
 }
 
@@ -45828,6 +50428,187 @@ func schema_pkg_apis_storage_v1_VClusterDeviceOperatorDeployment(ref common.Refe
 				Required: []string{"enabled"},
 			},
 		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_VastStorageMount(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "VastStorageMount configures the NFS mounts of machines.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"options": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Options replace the default NFS mount options vers=3,proto=tcp, for example vers=4.1 or proto=rdma,port=20049.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_VastStorageSection(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "VastStorageSection is VAST's object model as YAML, as a profile carries it. Each document is sent as the JSON body of the matching VMS create call after the platform fills the keys it owns (names, tenant_id, policy_id, the path, the quota size and credentials); unknown keys pass through untouched. Capacity keys may use the template \"{{ .storage.size }}\" and may be written as Kubernetes quantities. At creation the tenant-level documents are copied into the tenant's StorageAccount and the volume-level ones into the StorageVolume.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"tenant": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tenant is the body of POST /tenants/ minus name and qos. Its capacity_rules is the tenant's quota: hard_limit is the platform's, the sum of the tenant's storage sizes on the connector and at least 1Gi, and the other keys pass through.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"qosPolicy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "QoSPolicy is the tenant's QoS, the tenant's qos object in POST /tenants/, for example {\"static_limits\": {\"max_reads_bw_mbps\": 50000}}. VAST 5.5 applies it to the tenant as a whole, above any limits of its views.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"vipPool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VIPPool is the body of POST /vippools/ for the tenant's pool minus name, tenant_id, ip_ranges and subnet_cidr, which the platform allocates from the connector's VIP range. The role defaults to PROTOCOLS.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"csiRole": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CSIRole is the body of POST /roles/ for the tenant-scoped role the platform and the CSI managers hold, minus name and tenant_id. permissions_list defaults to view_logical, create_logical, edit_logical and delete_logical.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"csiManager": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CSIManager is the body of POST /managers/ for the identity tenant clusters use, minus username, password, roles and tenant_id. user_type defaults to TENANT_ADMIN, without which VAST refuses a manager in a tenant.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"viewPolicy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ViewPolicy is the body of POST /viewpolicies/ minus name and tenant_id. flavor defaults to NFS. Listing hosts in nfs_no_squash without setting nfs_root_squash clears nfs_root_squash, whose default of all hosts would otherwise win.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"view": {
+						SchemaProps: spec.SchemaProps{
+							Description: "View is the body of POST /views/ minus name, path, policy_id and tenant_id. The path is /<tenant>/<storage>; protocols defaults to NFS and create_dir to true.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"quota": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Quota is the body of POST /quotas/ minus name, path and tenant_id. hard_limit defaults to the storage size.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"mount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Mount configures the NFS mounts machines perform at boot. Platform side, not sent to VAST.",
+							Ref:         ref(apisstoragev1.VastStorageMount{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.VastStorageMount{}.OpenAPIModelName(), runtime.RawExtension{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_VastTenantSection(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "VastTenantSection holds the documents that describe the vendor tenant, its VIP pool and its identities, one set per platform tenant on a VAST cluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"tenant": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tenant is the body of POST /tenants/ minus name and qos. Its capacity_rules is the tenant's quota: hard_limit is the platform's, the sum of the tenant's storage sizes on the connector and at least 1Gi, and the other keys pass through.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"qosPolicy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "QoSPolicy is the tenant's QoS, the tenant's qos object in POST /tenants/, for example {\"static_limits\": {\"max_reads_bw_mbps\": 50000}}. VAST 5.5 applies it to the tenant as a whole, above any limits of its views.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"vipPool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "VIPPool is the body of POST /vippools/ for the tenant's pool minus name, tenant_id, ip_ranges and subnet_cidr, which the platform allocates from the connector's VIP range. The role defaults to PROTOCOLS.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"csiRole": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CSIRole is the body of POST /roles/ for the tenant-scoped role the platform and the CSI managers hold, minus name and tenant_id. permissions_list defaults to view_logical, create_logical, edit_logical and delete_logical.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"csiManager": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CSIManager is the body of POST /managers/ for the identity tenant clusters use, minus username, password, roles and tenant_id. user_type defaults to TENANT_ADMIN, without which VAST refuses a manager in a tenant.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			runtime.RawExtension{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_VastVolumeSection(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "VastVolumeSection holds the documents that describe one volume, a view with its policy and quota on VAST.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"viewPolicy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ViewPolicy is the body of POST /viewpolicies/ minus name and tenant_id. flavor defaults to NFS. Listing hosts in nfs_no_squash without setting nfs_root_squash clears nfs_root_squash, whose default of all hosts would otherwise win.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"view": {
+						SchemaProps: spec.SchemaProps{
+							Description: "View is the body of POST /views/ minus name, path, policy_id and tenant_id. The path is /<tenant>/<storage>; protocols defaults to NFS and create_dir to true.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"quota": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Quota is the body of POST /quotas/ minus name, path and tenant_id. hard_limit defaults to the storage size.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"mount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Mount configures the NFS mounts machines perform at boot. Platform side, not sent to VAST.",
+							Ref:         ref(apisstoragev1.VastStorageMount{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.VastStorageMount{}.OpenAPIModelName(), runtime.RawExtension{}.OpenAPIModelName()},
 	}
 }
 
@@ -47076,7 +51857,7 @@ func schema_pkg_apis_storage_v1_WekaStorageMount(ref common.ReferenceCallback) c
 				Properties: map[string]spec.Schema{
 					"options": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Options are passed to mount -o, for example net=udp for a host without DPDK. They only matter for the first mount on a host without a running client container.",
+							Description: "Options are filesystem-level options passed to mount -o, for example sync_on_close. Client-mode options such as net or num_cores belong to the machine and are set on its node type.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
@@ -47117,13 +51898,13 @@ func schema_pkg_apis_storage_v1_WekaStorageSection(ref common.ReferenceCallback)
 					},
 					"csiUser": {
 						SchemaProps: spec.SchemaProps{
-							Description: "CSIUser is the body of POST /users for the identity tenant clusters mount with, minus username and password. The role defaults to CSI.",
+							Description: "CSIUser is the body of POST /users for the identity tenant cluster node plugins log in with, minus username and password. The role defaults to CSI, the least csi-wekafs accepts.",
 							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
 						},
 					},
 					"mountUser": {
 						SchemaProps: spec.SchemaProps{
-							Description: "MountUser is the body of POST /users for the identity machines mount with, minus username and password. The role defaults to Regular, which a mount token needs.",
+							Description: "MountUser is the body of POST /users for the mount-only identity machines mount with, minus username and password. The role defaults to Regular, which a mount token needs.",
 							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
 						},
 					},
@@ -47162,13 +51943,13 @@ func schema_pkg_apis_storage_v1_WekaTenantSection(ref common.ReferenceCallback) 
 					},
 					"csiUser": {
 						SchemaProps: spec.SchemaProps{
-							Description: "CSIUser is the body of POST /users for the identity tenant clusters mount with, minus username and password. The role defaults to CSI.",
+							Description: "CSIUser is the body of POST /users for the identity tenant cluster node plugins log in with, minus username and password. The role defaults to CSI, the least csi-wekafs accepts.",
 							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
 						},
 					},
 					"mountUser": {
 						SchemaProps: spec.SchemaProps{
-							Description: "MountUser is the body of POST /users for the identity machines mount with, minus username and password. The role defaults to Regular, which a mount token needs.",
+							Description: "MountUser is the body of POST /users for the mount-only identity machines mount with, minus username and password. The role defaults to Regular, which a mount token needs.",
 							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
 						},
 					},
@@ -47843,13 +52624,13 @@ func schema_pkg_apis_application_v1alpha1_AppProject(ref common.ReferenceCallbac
 					"spec": {
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{},
-							Ref:     ref(v1alpha1.AppProjectSpec{}.OpenAPIModelName()),
+							Ref:     ref(applicationv1alpha1.AppProjectSpec{}.OpenAPIModelName()),
 						},
 					},
 					"status": {
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{},
-							Ref:     ref(v1alpha1.AppProjectStatus{}.OpenAPIModelName()),
+							Ref:     ref(applicationv1alpha1.AppProjectStatus{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -47857,7 +52638,7 @@ func schema_pkg_apis_application_v1alpha1_AppProject(ref common.ReferenceCallbac
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.AppProjectSpec{}.OpenAPIModelName(), v1alpha1.AppProjectStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+			applicationv1alpha1.AppProjectSpec{}.OpenAPIModelName(), applicationv1alpha1.AppProjectStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
 	}
 }
 
@@ -47895,7 +52676,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectList(ref common.ReferenceCal
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.AppProject{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.AppProject{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -47906,7 +52687,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectList(ref common.ReferenceCal
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.AppProject{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+			applicationv1alpha1.AppProject{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
 	}
 }
 
@@ -47940,7 +52721,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationDestination{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationDestination{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -47961,7 +52742,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ProjectRole{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ProjectRole{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -47975,7 +52756,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ClusterResourceRestrictionItem{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ClusterResourceRestrictionItem{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -47998,7 +52779,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 					"orphanedResources": {
 						SchemaProps: spec.SchemaProps{
 							Description: "OrphanedResources specifies if controller should monitor orphaned resources of apps in this project",
-							Ref:         ref(v1alpha1.OrphanedResourcesMonitorSettings{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.OrphanedResourcesMonitorSettings{}.OpenAPIModelName()),
 						},
 					},
 					"syncWindows": {
@@ -48008,7 +52789,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
-										Ref: ref(v1alpha1.SyncWindow{}.OpenAPIModelName()),
+										Ref: ref(applicationv1alpha1.SyncWindow{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48036,7 +52817,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.SignatureKey{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.SignatureKey{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48050,7 +52831,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ClusterResourceRestrictionItem{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ClusterResourceRestrictionItem{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48086,7 +52867,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationDestinationServiceAccount{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationDestinationServiceAccount{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48096,7 +52877,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectSpec(ref common.ReferenceCal
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationDestination{}.OpenAPIModelName(), v1alpha1.ApplicationDestinationServiceAccount{}.OpenAPIModelName(), v1alpha1.ClusterResourceRestrictionItem{}.OpenAPIModelName(), v1alpha1.OrphanedResourcesMonitorSettings{}.OpenAPIModelName(), v1alpha1.ProjectRole{}.OpenAPIModelName(), v1alpha1.SignatureKey{}.OpenAPIModelName(), v1alpha1.SyncWindow{}.OpenAPIModelName(), metav1.GroupKind{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationDestination{}.OpenAPIModelName(), applicationv1alpha1.ApplicationDestinationServiceAccount{}.OpenAPIModelName(), applicationv1alpha1.ClusterResourceRestrictionItem{}.OpenAPIModelName(), applicationv1alpha1.OrphanedResourcesMonitorSettings{}.OpenAPIModelName(), applicationv1alpha1.ProjectRole{}.OpenAPIModelName(), applicationv1alpha1.SignatureKey{}.OpenAPIModelName(), applicationv1alpha1.SyncWindow{}.OpenAPIModelName(), metav1.GroupKind{}.OpenAPIModelName()},
 	}
 }
 
@@ -48116,7 +52897,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectStatus(ref common.ReferenceC
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.JWTTokens{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.JWTTokens{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48126,7 +52907,7 @@ func schema_pkg_apis_application_v1alpha1_AppProjectStatus(ref common.ReferenceC
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.JWTTokens{}.OpenAPIModelName()},
+			applicationv1alpha1.JWTTokens{}.OpenAPIModelName()},
 	}
 }
 
@@ -48162,20 +52943,20 @@ func schema_pkg_apis_application_v1alpha1_Application(ref common.ReferenceCallba
 						SchemaProps: spec.SchemaProps{
 							Description: "Common: shared with ApplicationSet",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationSpec{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSpec{}.OpenAPIModelName()),
 						},
 					},
 					"status": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Common: shared with ApplicationSet (different type)",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationStatus{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationStatus{}.OpenAPIModelName()),
 						},
 					},
 					"operation": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Common: shared with ApplicationSet (different type)",
-							Ref:         ref(v1alpha1.Operation{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.Operation{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -48183,7 +52964,7 @@ func schema_pkg_apis_application_v1alpha1_Application(ref common.ReferenceCallba
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationSpec{}.OpenAPIModelName(), v1alpha1.ApplicationStatus{}.OpenAPIModelName(), v1alpha1.Operation{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationSpec{}.OpenAPIModelName(), applicationv1alpha1.ApplicationStatus{}.OpenAPIModelName(), applicationv1alpha1.Operation{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
 	}
 }
 
@@ -48330,7 +53111,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationList(ref common.ReferenceCa
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.Application{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.Application{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48341,7 +53122,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationList(ref common.ReferenceCa
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.Application{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+			applicationv1alpha1.Application{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
 	}
 }
 
@@ -48377,25 +53158,25 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSource(ref common.Reference
 					"helm": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Helm holds helm specific options",
-							Ref:         ref(v1alpha1.ApplicationSourceHelm{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourceHelm{}.OpenAPIModelName()),
 						},
 					},
 					"kustomize": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Kustomize holds kustomize specific options",
-							Ref:         ref(v1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName()),
 						},
 					},
 					"directory": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Directory holds path/directory specific options",
-							Ref:         ref(v1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName()),
 						},
 					},
 					"plugin": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Plugin holds config management plugin specific options",
-							Ref:         ref(v1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName()),
 						},
 					},
 					"chart": {
@@ -48424,7 +53205,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSource(ref common.Reference
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName(), v1alpha1.ApplicationSourceHelm{}.OpenAPIModelName(), v1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName(), v1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSourceHelm{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName()},
 	}
 }
 
@@ -48446,7 +53227,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceDirectory(ref common.
 						SchemaProps: spec.SchemaProps{
 							Description: "Jsonnet holds options specific to Jsonnet",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationSourceJsonnet{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourceJsonnet{}.OpenAPIModelName()),
 						},
 					},
 					"exclude": {
@@ -48467,7 +53248,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceDirectory(ref common.
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationSourceJsonnet{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationSourceJsonnet{}.OpenAPIModelName()},
 	}
 }
 
@@ -48501,7 +53282,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceHelm(ref common.Refer
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.HelmParameter{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.HelmParameter{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48534,7 +53315,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceHelm(ref common.Refer
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.HelmFileParameter{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.HelmFileParameter{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48621,7 +53402,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceHelm(ref common.Refer
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.HelmFileParameter{}.OpenAPIModelName(), v1alpha1.HelmParameter{}.OpenAPIModelName(), runtime.RawExtension{}.OpenAPIModelName()},
+			applicationv1alpha1.HelmFileParameter{}.OpenAPIModelName(), applicationv1alpha1.HelmParameter{}.OpenAPIModelName(), runtime.RawExtension{}.OpenAPIModelName()},
 	}
 }
 
@@ -48640,7 +53421,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceJsonnet(ref common.Re
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.JsonnetVar{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.JsonnetVar{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48654,7 +53435,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceJsonnet(ref common.Re
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.JsonnetVar{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.JsonnetVar{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48679,7 +53460,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceJsonnet(ref common.Re
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.JsonnetVar{}.OpenAPIModelName()},
+			applicationv1alpha1.JsonnetVar{}.OpenAPIModelName()},
 	}
 }
 
@@ -48794,7 +53575,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceKustomize(ref common.
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.KustomizeReplica{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.KustomizeReplica{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48808,7 +53589,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceKustomize(ref common.
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.KustomizePatch{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.KustomizePatch{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48876,7 +53657,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourceKustomize(ref common.
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.KustomizePatch{}.OpenAPIModelName(), v1alpha1.KustomizeReplica{}.OpenAPIModelName()},
+			applicationv1alpha1.KustomizePatch{}.OpenAPIModelName(), applicationv1alpha1.KustomizeReplica{}.OpenAPIModelName()},
 	}
 }
 
@@ -48899,7 +53680,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourcePlugin(ref common.Ref
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
-										Ref: ref(v1alpha1.EnvEntry{}.OpenAPIModelName()),
+										Ref: ref(applicationv1alpha1.EnvEntry{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48912,7 +53693,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourcePlugin(ref common.Ref
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationSourcePluginParameter{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationSourcePluginParameter{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -48922,7 +53703,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSourcePlugin(ref common.Ref
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationSourcePluginParameter{}.OpenAPIModelName(), v1alpha1.EnvEntry{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationSourcePluginParameter{}.OpenAPIModelName(), applicationv1alpha1.EnvEntry{}.OpenAPIModelName()},
 	}
 }
 
@@ -48963,14 +53744,14 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref common.ReferenceCa
 					"source": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Source is a reference to the location of the application's manifests or chart",
-							Ref:         ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 						},
 					},
 					"destination": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Destination is a reference to the target Kubernetes server and namespace",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationDestination{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationDestination{}.OpenAPIModelName()),
 						},
 					},
 					"project": {
@@ -48984,7 +53765,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref common.ReferenceCa
 					"syncPolicy": {
 						SchemaProps: spec.SchemaProps{
 							Description: "SyncPolicy controls when and how a sync will be performed",
-							Ref:         ref(v1alpha1.SyncPolicy{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncPolicy{}.OpenAPIModelName()),
 						},
 					},
 					"ignoreDifferences": {
@@ -48995,7 +53776,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref common.ReferenceCa
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49009,7 +53790,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref common.ReferenceCa
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.Info{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.Info{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49030,7 +53811,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref common.ReferenceCa
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49039,7 +53820,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref common.ReferenceCa
 					"sourceHydrator": {
 						SchemaProps: spec.SchemaProps{
 							Description: "SourceHydrator provides a way to push hydrated manifests back to git before syncing them to the cluster.",
-							Ref:         ref(v1alpha1.SourceHydrator{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SourceHydrator{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -49047,7 +53828,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationSpec(ref common.ReferenceCa
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationDestination{}.OpenAPIModelName(), v1alpha1.ApplicationSource{}.OpenAPIModelName(), v1alpha1.Info{}.OpenAPIModelName(), v1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName(), v1alpha1.SourceHydrator{}.OpenAPIModelName(), v1alpha1.SyncPolicy{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationDestination{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSource{}.OpenAPIModelName(), applicationv1alpha1.Info{}.OpenAPIModelName(), applicationv1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName(), applicationv1alpha1.SourceHydrator{}.OpenAPIModelName(), applicationv1alpha1.SyncPolicy{}.OpenAPIModelName()},
 	}
 }
 
@@ -49066,7 +53847,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref common.Reference
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ResourceStatus{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ResourceStatus{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49076,14 +53857,14 @@ func schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref common.Reference
 						SchemaProps: spec.SchemaProps{
 							Description: "Sync contains information about the application's current sync status",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.SyncStatus{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncStatus{}.OpenAPIModelName()),
 						},
 					},
 					"health": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Health contains information about the application's current health status",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.AppHealthStatus{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.AppHealthStatus{}.OpenAPIModelName()),
 						},
 					},
 					"history": {
@@ -49094,7 +53875,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref common.Reference
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.RevisionHistory{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.RevisionHistory{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49108,7 +53889,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref common.Reference
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationCondition{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationCondition{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49123,7 +53904,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref common.Reference
 					"operationState": {
 						SchemaProps: spec.SchemaProps{
 							Description: "OperationState contains information about any ongoing operations, such as a sync",
-							Ref:         ref(v1alpha1.OperationState{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.OperationState{}.OpenAPIModelName()),
 						},
 					},
 					"observedAt": {
@@ -49143,7 +53924,7 @@ func schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref common.Reference
 						SchemaProps: spec.SchemaProps{
 							Description: "Summary contains a list of URLs and container images used by this application",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationSummary{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSummary{}.OpenAPIModelName()),
 						},
 					},
 					"resourceHealthSource": {
@@ -49179,14 +53960,14 @@ func schema_pkg_apis_application_v1alpha1_ApplicationStatus(ref common.Reference
 						SchemaProps: spec.SchemaProps{
 							Description: "SourceHydrator stores information about the current state of source hydration",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.SourceHydratorStatus{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SourceHydratorStatus{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.AppHealthStatus{}.OpenAPIModelName(), v1alpha1.ApplicationCondition{}.OpenAPIModelName(), v1alpha1.ApplicationSummary{}.OpenAPIModelName(), v1alpha1.OperationState{}.OpenAPIModelName(), v1alpha1.ResourceStatus{}.OpenAPIModelName(), v1alpha1.RevisionHistory{}.OpenAPIModelName(), v1alpha1.SourceHydratorStatus{}.OpenAPIModelName(), v1alpha1.SyncStatus{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			applicationv1alpha1.AppHealthStatus{}.OpenAPIModelName(), applicationv1alpha1.ApplicationCondition{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSummary{}.OpenAPIModelName(), applicationv1alpha1.OperationState{}.OpenAPIModelName(), applicationv1alpha1.ResourceStatus{}.OpenAPIModelName(), applicationv1alpha1.RevisionHistory{}.OpenAPIModelName(), applicationv1alpha1.SourceHydratorStatus{}.OpenAPIModelName(), applicationv1alpha1.SyncStatus{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
 	}
 }
 
@@ -49313,14 +54094,14 @@ func schema_pkg_apis_application_v1alpha1_ComparedTo(ref common.ReferenceCallbac
 						SchemaProps: spec.SchemaProps{
 							Description: "Source is a reference to the application's source used for comparison",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 						},
 					},
 					"destination": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Destination is a reference to the application's destination used for comparison",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationDestination{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationDestination{}.OpenAPIModelName()),
 						},
 					},
 					"sources": {
@@ -49331,7 +54112,7 @@ func schema_pkg_apis_application_v1alpha1_ComparedTo(ref common.ReferenceCallbac
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49345,7 +54126,7 @@ func schema_pkg_apis_application_v1alpha1_ComparedTo(ref common.ReferenceCallbac
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49356,7 +54137,7 @@ func schema_pkg_apis_application_v1alpha1_ComparedTo(ref common.ReferenceCallbac
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationDestination{}.OpenAPIModelName(), v1alpha1.ApplicationSource{}.OpenAPIModelName(), v1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationDestination{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSource{}.OpenAPIModelName(), applicationv1alpha1.ResourceIgnoreDifferences{}.OpenAPIModelName()},
 	}
 }
 
@@ -49394,25 +54175,25 @@ func schema_pkg_apis_application_v1alpha1_DrySource(ref common.ReferenceCallback
 					"helm": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Helm specifies helm specific options",
-							Ref:         ref(v1alpha1.ApplicationSourceHelm{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourceHelm{}.OpenAPIModelName()),
 						},
 					},
 					"kustomize": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Kustomize specifies kustomize specific options",
-							Ref:         ref(v1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName()),
 						},
 					},
 					"directory": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Directory specifies path/directory specific options",
-							Ref:         ref(v1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName()),
 						},
 					},
 					"plugin": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Plugin specifies config management plugin specific options",
-							Ref:         ref(v1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -49420,7 +54201,7 @@ func schema_pkg_apis_application_v1alpha1_DrySource(ref common.ReferenceCallback
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName(), v1alpha1.ApplicationSourceHelm{}.OpenAPIModelName(), v1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName(), v1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationSourceDirectory{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSourceHelm{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSourceKustomize{}.OpenAPIModelName(), applicationv1alpha1.ApplicationSourcePlugin{}.OpenAPIModelName()},
 	}
 }
 
@@ -49603,7 +54384,7 @@ func schema_pkg_apis_application_v1alpha1_HydrateOperation(ref common.ReferenceC
 						SchemaProps: spec.SchemaProps{
 							Description: "SourceHydrator holds the hydrator config used for the hydrate operation",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.SourceHydrator{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SourceHydrator{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -49611,7 +54392,7 @@ func schema_pkg_apis_application_v1alpha1_HydrateOperation(ref common.ReferenceC
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.SourceHydrator{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			applicationv1alpha1.SourceHydrator{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
 	}
 }
 
@@ -49711,7 +54492,7 @@ func schema_pkg_apis_application_v1alpha1_JWTTokens(ref common.ReferenceCallback
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.JWTToken{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.JWTToken{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -49721,7 +54502,7 @@ func schema_pkg_apis_application_v1alpha1_JWTTokens(ref common.ReferenceCallback
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.JWTToken{}.OpenAPIModelName()},
+			applicationv1alpha1.JWTToken{}.OpenAPIModelName()},
 	}
 }
 
@@ -49811,7 +54592,7 @@ func schema_pkg_apis_application_v1alpha1_KustomizePatch(ref common.ReferenceCal
 					},
 					"target": {
 						SchemaProps: spec.SchemaProps{
-							Ref: ref(v1alpha1.KustomizeSelector{}.OpenAPIModelName()),
+							Ref: ref(applicationv1alpha1.KustomizeSelector{}.OpenAPIModelName()),
 						},
 					},
 					"options": {
@@ -49833,7 +54614,7 @@ func schema_pkg_apis_application_v1alpha1_KustomizePatch(ref common.ReferenceCal
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.KustomizeSelector{}.OpenAPIModelName()},
+			applicationv1alpha1.KustomizeSelector{}.OpenAPIModelName()},
 	}
 }
 
@@ -50017,14 +54798,14 @@ func schema_pkg_apis_application_v1alpha1_Operation(ref common.ReferenceCallback
 					"sync": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Sync contains parameters for the operation",
-							Ref:         ref(v1alpha1.SyncOperation{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncOperation{}.OpenAPIModelName()),
 						},
 					},
 					"initiatedBy": {
 						SchemaProps: spec.SchemaProps{
 							Description: "InitiatedBy contains information about who initiated the operations",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.OperationInitiator{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.OperationInitiator{}.OpenAPIModelName()),
 						},
 					},
 					"info": {
@@ -50034,7 +54815,7 @@ func schema_pkg_apis_application_v1alpha1_Operation(ref common.ReferenceCallback
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
-										Ref: ref(v1alpha1.Info{}.OpenAPIModelName()),
+										Ref: ref(applicationv1alpha1.Info{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -50044,14 +54825,14 @@ func schema_pkg_apis_application_v1alpha1_Operation(ref common.ReferenceCallback
 						SchemaProps: spec.SchemaProps{
 							Description: "Retry controls the strategy to apply if a sync fails",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.RetryStrategy{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.RetryStrategy{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.Info{}.OpenAPIModelName(), v1alpha1.OperationInitiator{}.OpenAPIModelName(), v1alpha1.RetryStrategy{}.OpenAPIModelName(), v1alpha1.SyncOperation{}.OpenAPIModelName()},
+			applicationv1alpha1.Info{}.OpenAPIModelName(), applicationv1alpha1.OperationInitiator{}.OpenAPIModelName(), applicationv1alpha1.RetryStrategy{}.OpenAPIModelName(), applicationv1alpha1.SyncOperation{}.OpenAPIModelName()},
 	}
 }
 
@@ -50093,7 +54874,7 @@ func schema_pkg_apis_application_v1alpha1_OperationState(ref common.ReferenceCal
 						SchemaProps: spec.SchemaProps{
 							Description: "Operation is the original requested operation",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.Operation{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.Operation{}.OpenAPIModelName()),
 						},
 					},
 					"phase": {
@@ -50114,7 +54895,7 @@ func schema_pkg_apis_application_v1alpha1_OperationState(ref common.ReferenceCal
 					"syncResult": {
 						SchemaProps: spec.SchemaProps{
 							Description: "SyncResult is the result of a Sync operation",
-							Ref:         ref(v1alpha1.SyncOperationResult{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncOperationResult{}.OpenAPIModelName()),
 						},
 					},
 					"startedAt": {
@@ -50141,7 +54922,7 @@ func schema_pkg_apis_application_v1alpha1_OperationState(ref common.ReferenceCal
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.Operation{}.OpenAPIModelName(), v1alpha1.SyncOperationResult{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			applicationv1alpha1.Operation{}.OpenAPIModelName(), applicationv1alpha1.SyncOperationResult{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
 	}
 }
 
@@ -50255,7 +55036,7 @@ func schema_pkg_apis_application_v1alpha1_OrphanedResourcesMonitorSettings(ref c
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.OrphanedResourceKey{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.OrphanedResourceKey{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -50265,7 +55046,7 @@ func schema_pkg_apis_application_v1alpha1_OrphanedResourcesMonitorSettings(ref c
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.OrphanedResourceKey{}.OpenAPIModelName()},
+			applicationv1alpha1.OrphanedResourceKey{}.OpenAPIModelName()},
 	}
 }
 
@@ -50314,7 +55095,7 @@ func schema_pkg_apis_application_v1alpha1_ProjectRole(ref common.ReferenceCallba
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.JWTToken{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.JWTToken{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -50340,7 +55121,7 @@ func schema_pkg_apis_application_v1alpha1_ProjectRole(ref common.ReferenceCallba
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.JWTToken{}.OpenAPIModelName()},
+			applicationv1alpha1.JWTToken{}.OpenAPIModelName()},
 	}
 }
 
@@ -50582,7 +55363,7 @@ func schema_pkg_apis_application_v1alpha1_ResourceStatus(ref common.ReferenceCal
 					"health": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Health indicates the health status of the resource (e.g., Healthy, Degraded, Progressing).",
-							Ref:         ref(v1alpha1.HealthStatus{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.HealthStatus{}.OpenAPIModelName()),
 						},
 					},
 					"hook": {
@@ -50617,7 +55398,7 @@ func schema_pkg_apis_application_v1alpha1_ResourceStatus(ref common.ReferenceCal
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.HealthStatus{}.OpenAPIModelName()},
+			applicationv1alpha1.HealthStatus{}.OpenAPIModelName()},
 	}
 }
 
@@ -50638,7 +55419,7 @@ func schema_pkg_apis_application_v1alpha1_RetryStrategy(ref common.ReferenceCall
 					"backoff": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Backoff controls how to backoff on subsequent retries of failed syncs",
-							Ref:         ref(v1alpha1.Backoff{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.Backoff{}.OpenAPIModelName()),
 						},
 					},
 					"refresh": {
@@ -50652,7 +55433,7 @@ func schema_pkg_apis_application_v1alpha1_RetryStrategy(ref common.ReferenceCall
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.Backoff{}.OpenAPIModelName()},
+			applicationv1alpha1.Backoff{}.OpenAPIModelName()},
 	}
 }
 
@@ -50688,7 +55469,7 @@ func schema_pkg_apis_application_v1alpha1_RevisionHistory(ref common.ReferenceCa
 						SchemaProps: spec.SchemaProps{
 							Description: "Source is a reference to the application source used for the sync operation",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 						},
 					},
 					"deployStartedAt": {
@@ -50705,7 +55486,7 @@ func schema_pkg_apis_application_v1alpha1_RevisionHistory(ref common.ReferenceCa
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -50730,7 +55511,7 @@ func schema_pkg_apis_application_v1alpha1_RevisionHistory(ref common.ReferenceCa
 						SchemaProps: spec.SchemaProps{
 							Description: "InitiatedBy contains information about who initiated the operations",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.OperationInitiator{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.OperationInitiator{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -50738,7 +55519,7 @@ func schema_pkg_apis_application_v1alpha1_RevisionHistory(ref common.ReferenceCa
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationSource{}.OpenAPIModelName(), v1alpha1.OperationInitiator{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationSource{}.OpenAPIModelName(), applicationv1alpha1.OperationInitiator{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
 	}
 }
 
@@ -50775,20 +55556,20 @@ func schema_pkg_apis_application_v1alpha1_SourceHydrator(ref common.ReferenceCal
 						SchemaProps: spec.SchemaProps{
 							Description: "DrySource specifies where the dry \"don't repeat yourself\" manifest source lives.",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.DrySource{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.DrySource{}.OpenAPIModelName()),
 						},
 					},
 					"syncSource": {
 						SchemaProps: spec.SchemaProps{
 							Description: "SyncSource specifies where to sync hydrated manifests from.",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.SyncSource{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncSource{}.OpenAPIModelName()),
 						},
 					},
 					"hydrateTo": {
 						SchemaProps: spec.SchemaProps{
 							Description: "HydrateTo specifies an optional \"staging\" location to push hydrated manifests to. An external system would then have to move manifests to the SyncSource, e.g. by pull request.",
-							Ref:         ref(v1alpha1.HydrateTo{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.HydrateTo{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -50796,7 +55577,7 @@ func schema_pkg_apis_application_v1alpha1_SourceHydrator(ref common.ReferenceCal
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.DrySource{}.OpenAPIModelName(), v1alpha1.HydrateTo{}.OpenAPIModelName(), v1alpha1.SyncSource{}.OpenAPIModelName()},
+			applicationv1alpha1.DrySource{}.OpenAPIModelName(), applicationv1alpha1.HydrateTo{}.OpenAPIModelName(), applicationv1alpha1.SyncSource{}.OpenAPIModelName()},
 	}
 }
 
@@ -50810,20 +55591,20 @@ func schema_pkg_apis_application_v1alpha1_SourceHydratorStatus(ref common.Refere
 					"lastSuccessfulOperation": {
 						SchemaProps: spec.SchemaProps{
 							Description: "LastSuccessfulOperation holds info about the most recent successful hydration",
-							Ref:         ref(v1alpha1.SuccessfulHydrateOperation{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SuccessfulHydrateOperation{}.OpenAPIModelName()),
 						},
 					},
 					"currentOperation": {
 						SchemaProps: spec.SchemaProps{
 							Description: "CurrentOperation holds the status of the hydrate operation",
-							Ref:         ref(v1alpha1.HydrateOperation{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.HydrateOperation{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.HydrateOperation{}.OpenAPIModelName(), v1alpha1.SuccessfulHydrateOperation{}.OpenAPIModelName()},
+			applicationv1alpha1.HydrateOperation{}.OpenAPIModelName(), applicationv1alpha1.SuccessfulHydrateOperation{}.OpenAPIModelName()},
 	}
 }
 
@@ -50852,14 +55633,14 @@ func schema_pkg_apis_application_v1alpha1_SuccessfulHydrateOperation(ref common.
 						SchemaProps: spec.SchemaProps{
 							Description: "SourceHydrator holds the hydrator config used for the hydrate operation",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.SourceHydrator{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SourceHydrator{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.SourceHydrator{}.OpenAPIModelName()},
+			applicationv1alpha1.SourceHydrator{}.OpenAPIModelName()},
 	}
 }
 
@@ -50894,7 +55675,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperation(ref common.ReferenceCall
 					"syncStrategy": {
 						SchemaProps: spec.SchemaProps{
 							Description: "SyncStrategy describes how to perform the sync",
-							Ref:         ref(v1alpha1.SyncStrategy{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncStrategy{}.OpenAPIModelName()),
 						},
 					},
 					"resources": {
@@ -50905,7 +55686,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperation(ref common.ReferenceCall
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.SyncOperationResource{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.SyncOperationResource{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -50914,7 +55695,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperation(ref common.ReferenceCall
 					"source": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Source overrides the source definition set in the application. This is typically set in a Rollback operation and is nil during a Sync operation",
-							Ref:         ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 						},
 					},
 					"manifests": {
@@ -50955,7 +55736,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperation(ref common.ReferenceCall
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -50987,7 +55768,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperation(ref common.ReferenceCall
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationSource{}.OpenAPIModelName(), v1alpha1.SyncOperationResource{}.OpenAPIModelName(), v1alpha1.SyncStrategy{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationSource{}.OpenAPIModelName(), applicationv1alpha1.SyncOperationResource{}.OpenAPIModelName(), applicationv1alpha1.SyncStrategy{}.OpenAPIModelName()},
 	}
 }
 
@@ -51045,7 +55826,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperationResult(ref common.Referen
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
-										Ref: ref(v1alpha1.ResourceResult{}.OpenAPIModelName()),
+										Ref: ref(applicationv1alpha1.ResourceResult{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -51063,7 +55844,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperationResult(ref common.Referen
 						SchemaProps: spec.SchemaProps{
 							Description: "Source records the application source information of the sync, used for comparing auto-sync",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 						},
 					},
 					"sources": {
@@ -51074,7 +55855,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperationResult(ref common.Referen
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(v1alpha1.ApplicationSource{}.OpenAPIModelName()),
+										Ref:     ref(applicationv1alpha1.ApplicationSource{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -51098,7 +55879,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperationResult(ref common.Referen
 					"managedNamespaceMetadata": {
 						SchemaProps: spec.SchemaProps{
 							Description: "ManagedNamespaceMetadata contains the current sync state of managed namespace metadata",
-							Ref:         ref(v1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName()),
 						},
 					},
 				},
@@ -51106,7 +55887,7 @@ func schema_pkg_apis_application_v1alpha1_SyncOperationResult(ref common.Referen
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ApplicationSource{}.OpenAPIModelName(), v1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName(), v1alpha1.ResourceResult{}.OpenAPIModelName()},
+			applicationv1alpha1.ApplicationSource{}.OpenAPIModelName(), applicationv1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName(), applicationv1alpha1.ResourceResult{}.OpenAPIModelName()},
 	}
 }
 
@@ -51120,7 +55901,7 @@ func schema_pkg_apis_application_v1alpha1_SyncPolicy(ref common.ReferenceCallbac
 					"automated": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Automated will keep an application synced to the target revision",
-							Ref:         ref(v1alpha1.SyncPolicyAutomated{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncPolicyAutomated{}.OpenAPIModelName()),
 						},
 					},
 					"syncOptions": {
@@ -51141,20 +55922,20 @@ func schema_pkg_apis_application_v1alpha1_SyncPolicy(ref common.ReferenceCallbac
 					"retry": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Retry controls failed sync retry behavior",
-							Ref:         ref(v1alpha1.RetryStrategy{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.RetryStrategy{}.OpenAPIModelName()),
 						},
 					},
 					"managedNamespaceMetadata": {
 						SchemaProps: spec.SchemaProps{
 							Description: "ManagedNamespaceMetadata controls metadata in the given namespace (if CreateNamespace=true)",
-							Ref:         ref(v1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName(), v1alpha1.RetryStrategy{}.OpenAPIModelName(), v1alpha1.SyncPolicyAutomated{}.OpenAPIModelName()},
+			applicationv1alpha1.ManagedNamespaceMetadata{}.OpenAPIModelName(), applicationv1alpha1.RetryStrategy{}.OpenAPIModelName(), applicationv1alpha1.SyncPolicyAutomated{}.OpenAPIModelName()},
 	}
 }
 
@@ -51248,7 +56029,7 @@ func schema_pkg_apis_application_v1alpha1_SyncStatus(ref common.ReferenceCallbac
 						SchemaProps: spec.SchemaProps{
 							Description: "ComparedTo contains information about what has been compared",
 							Default:     map[string]interface{}{},
-							Ref:         ref(v1alpha1.ComparedTo{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.ComparedTo{}.OpenAPIModelName()),
 						},
 					},
 					"revision": {
@@ -51278,7 +56059,7 @@ func schema_pkg_apis_application_v1alpha1_SyncStatus(ref common.ReferenceCallbac
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.ComparedTo{}.OpenAPIModelName()},
+			applicationv1alpha1.ComparedTo{}.OpenAPIModelName()},
 	}
 }
 
@@ -51292,20 +56073,20 @@ func schema_pkg_apis_application_v1alpha1_SyncStrategy(ref common.ReferenceCallb
 					"apply": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Apply will perform a `kubectl apply` to perform the sync.",
-							Ref:         ref(v1alpha1.SyncStrategyApply{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncStrategyApply{}.OpenAPIModelName()),
 						},
 					},
 					"hook": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Hook will submit any referenced resources to perform the sync. This is the default strategy",
-							Ref:         ref(v1alpha1.SyncStrategyHook{}.OpenAPIModelName()),
+							Ref:         ref(applicationv1alpha1.SyncStrategyHook{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			v1alpha1.SyncStrategyApply{}.OpenAPIModelName(), v1alpha1.SyncStrategyHook{}.OpenAPIModelName()},
+			applicationv1alpha1.SyncStrategyApply{}.OpenAPIModelName(), applicationv1alpha1.SyncStrategyHook{}.OpenAPIModelName()},
 	}
 }
 

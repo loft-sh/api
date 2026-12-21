@@ -189,6 +189,55 @@ type NetworkPeerDebugOptions struct {
 	Action string `json:"action,omitempty"`
 }
 
+// +k8s:conversion-gen:explicit-from=net/url.Values
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+// ConsoleOptions are the connection options of machines/console and
+// nodeclaims/console. They are for platform admins: a tenant's session refuses
+// them. Empty values use the provider's defaults.
+type ConsoleOptions struct {
+	metav1.TypeMeta `json:",inline"`
+
+	// Method is how the provider reaches the console, for providers that offer
+	// more than one. Metal3: "ssh" (the default) or "ipmi" (Serial-over-LAN).
+	// +optional
+	Method string `json:"method,omitempty"`
+
+	// Target is what the session opens: "serial" (the default) for the host
+	// serial console, or "cli" for the BMC's own command-line interface. Metal3
+	// with method ssh only.
+	// +optional
+	Target string `json:"target,omitempty"`
+
+	// Port overrides the port the provider dials. Metal3 only.
+	// +optional
+	Port int `json:"port,omitempty"`
+
+	// Encryption activates IPMI Serial-over-LAN with encryption and
+	// authentication. Metal3 with method ipmi only.
+	// +optional
+	Encryption bool `json:"encryption,omitempty"`
+}
+
+// +k8s:conversion-gen:explicit-from=net/url.Values
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+// MachineNetworkMetricsOptions are the query parameters of machines/network-metrics: how far back
+// the samples go and how far apart they are. Zero values take the defaults.
+type MachineNetworkMetricsOptions struct {
+	metav1.TypeMeta `json:",inline"`
+
+	// WindowSeconds is how far back from now the samples go: 900 when unset, at least 60 and at
+	// most 21600 (6 hours).
+	// +optional
+	WindowSeconds int64 `json:"windowSeconds,omitempty"`
+
+	// StepSeconds is the time between two samples: 30 when unset, at least 10 and at most the
+	// window. A step that would give more than 1000 samples per series is raised to fit.
+	// +optional
+	StepSeconds int64 `json:"stepSeconds,omitempty"`
+}
+
 func InstallOptions(scheme *runtime.Scheme) error {
 	return addKnownOptionsTypes(scheme)
 }
@@ -205,6 +254,8 @@ func addKnownOptionsTypes(scheme *runtime.Scheme) error {
 		&BackupApplyOptions{},
 		&PodExecOptions{},
 		&NetworkPeerDebugOptions{},
+		&ConsoleOptions{},
+		&MachineNetworkMetricsOptions{},
 	)
 	return nil
 }

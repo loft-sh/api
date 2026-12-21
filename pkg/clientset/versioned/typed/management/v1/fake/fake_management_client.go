@@ -80,10 +80,6 @@ func (c *FakeManagementV1) Features() v1.FeatureInterface {
 	return newFakeFeatures(c)
 }
 
-func (c *FakeManagementV1) HostValidationProfiles() v1.HostValidationProfileInterface {
-	return newFakeHostValidationProfiles(c)
-}
-
 func (c *FakeManagementV1) IngressAuthTokens() v1.IngressAuthTokenInterface {
 	return newFakeIngressAuthTokens(c)
 }
@@ -102,6 +98,10 @@ func (c *FakeManagementV1) Machines() v1.MachineInterface {
 
 func (c *FakeManagementV1) MachineConfigTemplates(namespace string) v1.MachineConfigTemplateInterface {
 	return newFakeMachineConfigTemplates(c, namespace)
+}
+
+func (c *FakeManagementV1) MachineValidationProfiles() v1.MachineValidationProfileInterface {
+	return newFakeMachineValidationProfiles(c)
 }
 
 func (c *FakeManagementV1) NetworkEnvironments() v1.NetworkEnvironmentInterface {
@@ -178,6 +178,22 @@ func (c *FakeManagementV1) Selves() v1.SelfInterface {
 
 func (c *FakeManagementV1) SelfSubjectAccessReviews() v1.SelfSubjectAccessReviewInterface {
 	return newFakeSelfSubjectAccessReviews(c)
+}
+
+func (c *FakeManagementV1) SlurmClusters(namespace string) v1.SlurmClusterInterface {
+	return newFakeSlurmClusters(c, namespace)
+}
+
+func (c *FakeManagementV1) SlurmNodeSets(namespace string) v1.SlurmNodeSetInterface {
+	return newFakeSlurmNodeSets(c, namespace)
+}
+
+func (c *FakeManagementV1) SlurmPartitions(namespace string) v1.SlurmPartitionInterface {
+	return newFakeSlurmPartitions(c, namespace)
+}
+
+func (c *FakeManagementV1) SlurmTemplates() v1.SlurmTemplateInterface {
+	return newFakeSlurmTemplates(c)
 }
 
 func (c *FakeManagementV1) SpaceInstances(namespace string) v1.SpaceInstanceInterface {
