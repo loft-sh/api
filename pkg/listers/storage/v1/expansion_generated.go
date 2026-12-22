@@ -54,6 +54,10 @@ type MachineConfigTemplateListerExpansion interface{}
 // MachineConfigTemplateNamespaceLister.
 type MachineConfigTemplateNamespaceListerExpansion interface{}
 
+// MachineGroupValidationListerExpansion allows custom methods to be added to
+// MachineGroupValidationLister.
+type MachineGroupValidationListerExpansion interface{}
+
 // MachineValidationProfileListerExpansion allows custom methods to be added to
 // MachineValidationProfileLister.
 type MachineValidationProfileListerExpansion interface{}

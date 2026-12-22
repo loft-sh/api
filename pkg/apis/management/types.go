@@ -189,15 +189,3 @@ type ConsoleOptions struct {
 	// +optional
 	Encryption bool `json:"encryption,omitempty"`
 }
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type MachineNetworkMetricsOptions struct {
-	metav1.TypeMeta `json:",inline"`
-
-	// +optional
-	WindowSeconds int64 `json:"windowSeconds,omitempty"`
-
-	// +optional
-	StepSeconds int64 `json:"stepSeconds,omitempty"`
-}

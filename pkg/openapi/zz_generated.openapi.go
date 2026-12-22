@@ -239,6 +239,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.ConnectorSharedDatabaseSpec{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_ConnectorSharedDatabaseSpec(ref),
 		managementv1.ConnectorSpec{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_ConnectorSpec(ref),
 		managementv1.ConnectorStatus{}.OpenAPIModelName():                                    schema_pkg_apis_management_v1_ConnectorStatus(ref),
+		managementv1.ConnectorStorageS3Spec{}.OpenAPIModelName():                             schema_pkg_apis_management_v1_ConnectorStorageS3Spec(ref),
 		managementv1.ConnectorStorageSpec{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_ConnectorStorageSpec(ref),
 		managementv1.ConnectorStorageVastSpec{}.OpenAPIModelName():                           schema_pkg_apis_management_v1_ConnectorStorageVastSpec(ref),
 		managementv1.ConnectorStorageWekaClientSpec{}.OpenAPIModelName():                     schema_pkg_apis_management_v1_ConnectorStorageWekaClientSpec(ref),
@@ -295,17 +296,11 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.MachineConfigTemplateStatus{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_MachineConfigTemplateStatus(ref),
 		managementv1.MachineConsole{}.OpenAPIModelName():                                     schema_pkg_apis_management_v1_MachineConsole(ref),
 		managementv1.MachineConsoleList{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_MachineConsoleList(ref),
-		managementv1.MachineHealth{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_MachineHealth(ref),
-		managementv1.MachineHealthEvent{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_MachineHealthEvent(ref),
-		managementv1.MachineHealthList{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_MachineHealthList(ref),
-		managementv1.MachineHealthStatus{}.OpenAPIModelName():                                schema_pkg_apis_management_v1_MachineHealthStatus(ref),
+		managementv1.MachineGroupValidation{}.OpenAPIModelName():                             schema_pkg_apis_management_v1_MachineGroupValidation(ref),
+		managementv1.MachineGroupValidationList{}.OpenAPIModelName():                         schema_pkg_apis_management_v1_MachineGroupValidationList(ref),
+		managementv1.MachineGroupValidationSpec{}.OpenAPIModelName():                         schema_pkg_apis_management_v1_MachineGroupValidationSpec(ref),
+		managementv1.MachineGroupValidationStatus{}.OpenAPIModelName():                       schema_pkg_apis_management_v1_MachineGroupValidationStatus(ref),
 		managementv1.MachineList{}.OpenAPIModelName():                                        schema_pkg_apis_management_v1_MachineList(ref),
-		managementv1.MachineNetworkMetrics{}.OpenAPIModelName():                              schema_pkg_apis_management_v1_MachineNetworkMetrics(ref),
-		managementv1.MachineNetworkMetricsList{}.OpenAPIModelName():                          schema_pkg_apis_management_v1_MachineNetworkMetricsList(ref),
-		managementv1.MachineNetworkMetricsOptions{}.OpenAPIModelName():                       schema_pkg_apis_management_v1_MachineNetworkMetricsOptions(ref),
-		managementv1.MachineNetworkMetricsStatus{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_MachineNetworkMetricsStatus(ref),
-		managementv1.MachineNetworkSample{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_MachineNetworkSample(ref),
-		managementv1.MachineNetworkSeries{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_MachineNetworkSeries(ref),
 		managementv1.MachineSpec{}.OpenAPIModelName():                                        schema_pkg_apis_management_v1_MachineSpec(ref),
 		managementv1.MachineStatus{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_MachineStatus(ref),
 		managementv1.MachineValidationProfile{}.OpenAPIModelName():                           schema_pkg_apis_management_v1_MachineValidationProfile(ref),
@@ -350,6 +345,39 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.NodeProviderExecSpec{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_NodeProviderExecSpec(ref),
 		managementv1.NodeProviderExecStatus{}.OpenAPIModelName():                             schema_pkg_apis_management_v1_NodeProviderExecStatus(ref),
 		managementv1.NodeProviderList{}.OpenAPIModelName():                                   schema_pkg_apis_management_v1_NodeProviderList(ref),
+		managementv1.NodeProviderNICoCapacityClaim{}.OpenAPIModelName():                      schema_pkg_apis_management_v1_NodeProviderNICoCapacityClaim(ref),
+		managementv1.NodeProviderNICoCapacityNodeType{}.OpenAPIModelName():                   schema_pkg_apis_management_v1_NodeProviderNICoCapacityNodeType(ref),
+		managementv1.NodeProviderNICoCapacityQuota{}.OpenAPIModelName():                      schema_pkg_apis_management_v1_NodeProviderNICoCapacityQuota(ref),
+		managementv1.NodeProviderNICoCapacityResult{}.OpenAPIModelName():                     schema_pkg_apis_management_v1_NodeProviderNICoCapacityResult(ref),
+		managementv1.NodeProviderNICoDiagnosticsCheck{}.OpenAPIModelName():                   schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsCheck(ref),
+		managementv1.NodeProviderNICoDiagnosticsIPBlock{}.OpenAPIModelName():                 schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsIPBlock(ref),
+		managementv1.NodeProviderNICoDiagnosticsMachines{}.OpenAPIModelName():                schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsMachines(ref),
+		managementv1.NodeProviderNICoDiagnosticsResult{}.OpenAPIModelName():                  schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsResult(ref),
+		managementv1.NodeProviderNICoDiagnosticsSummary{}.OpenAPIModelName():                 schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsSummary(ref),
+		managementv1.NodeProviderNICoMachineAlert{}.OpenAPIModelName():                       schema_pkg_apis_management_v1_NodeProviderNICoMachineAlert(ref),
+		managementv1.NodeProviderNICoMachineArgs{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_NodeProviderNICoMachineArgs(ref),
+		managementv1.NodeProviderNICoMachineBIOS{}.OpenAPIModelName():                        schema_pkg_apis_management_v1_NodeProviderNICoMachineBIOS(ref),
+		managementv1.NodeProviderNICoMachineBMC{}.OpenAPIModelName():                         schema_pkg_apis_management_v1_NodeProviderNICoMachineBMC(ref),
+		managementv1.NodeProviderNICoMachineConsumer{}.OpenAPIModelName():                    schema_pkg_apis_management_v1_NodeProviderNICoMachineConsumer(ref),
+		managementv1.NodeProviderNICoMachineHealth{}.OpenAPIModelName():                      schema_pkg_apis_management_v1_NodeProviderNICoMachineHealth(ref),
+		managementv1.NodeProviderNICoMachineInstance{}.OpenAPIModelName():                    schema_pkg_apis_management_v1_NodeProviderNICoMachineInstance(ref),
+		managementv1.NodeProviderNICoMachineInterface{}.OpenAPIModelName():                   schema_pkg_apis_management_v1_NodeProviderNICoMachineInterface(ref),
+		managementv1.NodeProviderNICoMachineNodeClaim{}.OpenAPIModelName():                   schema_pkg_apis_management_v1_NodeProviderNICoMachineNodeClaim(ref),
+		managementv1.NodeProviderNICoMachineResult{}.OpenAPIModelName():                      schema_pkg_apis_management_v1_NodeProviderNICoMachineResult(ref),
+		managementv1.NodeProviderNICoMachineStatus{}.OpenAPIModelName():                      schema_pkg_apis_management_v1_NodeProviderNICoMachineStatus(ref),
+		managementv1.NodeProviderNICoMachineSuccess{}.OpenAPIModelName():                     schema_pkg_apis_management_v1_NodeProviderNICoMachineSuccess(ref),
+		managementv1.NodeProviderNICoMachineUsedBy{}.OpenAPIModelName():                      schema_pkg_apis_management_v1_NodeProviderNICoMachineUsedBy(ref),
+		managementv1.NodeProviderNICoNodeClaimTraceResult{}.OpenAPIModelName():               schema_pkg_apis_management_v1_NodeProviderNICoNodeClaimTraceResult(ref),
+		managementv1.NodeProviderNICoNodeClaimTraceStep{}.OpenAPIModelName():                 schema_pkg_apis_management_v1_NodeProviderNICoNodeClaimTraceStep(ref),
+		managementv1.NodeProviderNICoObject{}.OpenAPIModelName():                             schema_pkg_apis_management_v1_NodeProviderNICoObject(ref),
+		managementv1.NodeProviderNICoSiteInventoryGoneMachine{}.OpenAPIModelName():           schema_pkg_apis_management_v1_NodeProviderNICoSiteInventoryGoneMachine(ref),
+		managementv1.NodeProviderNICoSiteInventoryInstanceType{}.OpenAPIModelName():          schema_pkg_apis_management_v1_NodeProviderNICoSiteInventoryInstanceType(ref),
+		managementv1.NodeProviderNICoSiteInventoryMachine{}.OpenAPIModelName():               schema_pkg_apis_management_v1_NodeProviderNICoSiteInventoryMachine(ref),
+		managementv1.NodeProviderNICoSiteInventoryResult{}.OpenAPIModelName():                schema_pkg_apis_management_v1_NodeProviderNICoSiteInventoryResult(ref),
+		managementv1.NodeProviderNICoSiteInventorySync{}.OpenAPIModelName():                  schema_pkg_apis_management_v1_NodeProviderNICoSiteInventorySync(ref),
+		managementv1.NodeProviderNICoTenantArgs{}.OpenAPIModelName():                         schema_pkg_apis_management_v1_NodeProviderNICoTenantArgs(ref),
+		managementv1.NodeProviderNICoTenantResult{}.OpenAPIModelName():                       schema_pkg_apis_management_v1_NodeProviderNICoTenantResult(ref),
+		managementv1.NodeProviderNICoTenantStep{}.OpenAPIModelName():                         schema_pkg_apis_management_v1_NodeProviderNICoTenantStep(ref),
 		managementv1.NodeProviderSpec{}.OpenAPIModelName():                                   schema_pkg_apis_management_v1_NodeProviderSpec(ref),
 		managementv1.NodeProviderStatus{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_NodeProviderStatus(ref),
 		managementv1.NodeProviderTerraformValidateResult{}.OpenAPIModelName():                schema_pkg_apis_management_v1_NodeProviderTerraformValidateResult(ref),
@@ -500,6 +528,8 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		managementv1.StorageProfileSpec{}.OpenAPIModelName():                                 schema_pkg_apis_management_v1_StorageProfileSpec(ref),
 		managementv1.StorageProfileStatus{}.OpenAPIModelName():                               schema_pkg_apis_management_v1_StorageProfileStatus(ref),
 		managementv1.StorageVolume{}.OpenAPIModelName():                                      schema_pkg_apis_management_v1_StorageVolume(ref),
+		managementv1.StorageVolumeCredentials{}.OpenAPIModelName():                           schema_pkg_apis_management_v1_StorageVolumeCredentials(ref),
+		managementv1.StorageVolumeCredentialsList{}.OpenAPIModelName():                       schema_pkg_apis_management_v1_StorageVolumeCredentialsList(ref),
 		managementv1.StorageVolumeList{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_StorageVolumeList(ref),
 		managementv1.StorageVolumeSpec{}.OpenAPIModelName():                                  schema_pkg_apis_management_v1_StorageVolumeSpec(ref),
 		managementv1.StorageVolumeStatus{}.OpenAPIModelName():                                schema_pkg_apis_management_v1_StorageVolumeStatus(ref),
@@ -740,6 +770,17 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.MachineConfigTemplateSpec{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_MachineConfigTemplateSpec(ref),
 		apisstoragev1.MachineConfigTemplateStatus{}.OpenAPIModelName():                       schema_pkg_apis_storage_v1_MachineConfigTemplateStatus(ref),
 		apisstoragev1.MachineConsoleStatus{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_MachineConsoleStatus(ref),
+		apisstoragev1.MachineGroupHoldStatus{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_MachineGroupHoldStatus(ref),
+		apisstoragev1.MachineGroupValidation{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_MachineGroupValidation(ref),
+		apisstoragev1.MachineGroupValidationBlamedMachine{}.OpenAPIModelName():               schema_pkg_apis_storage_v1_MachineGroupValidationBlamedMachine(ref),
+		apisstoragev1.MachineGroupValidationCertification{}.OpenAPIModelName():               schema_pkg_apis_storage_v1_MachineGroupValidationCertification(ref),
+		apisstoragev1.MachineGroupValidationConfigMap{}.OpenAPIModelName():                   schema_pkg_apis_storage_v1_MachineGroupValidationConfigMap(ref),
+		apisstoragev1.MachineGroupValidationHeldMachine{}.OpenAPIModelName():                 schema_pkg_apis_storage_v1_MachineGroupValidationHeldMachine(ref),
+		apisstoragev1.MachineGroupValidationList{}.OpenAPIModelName():                        schema_pkg_apis_storage_v1_MachineGroupValidationList(ref),
+		apisstoragev1.MachineGroupValidationReleasedMachine{}.OpenAPIModelName():             schema_pkg_apis_storage_v1_MachineGroupValidationReleasedMachine(ref),
+		apisstoragev1.MachineGroupValidationRun{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_MachineGroupValidationRun(ref),
+		apisstoragev1.MachineGroupValidationSpec{}.OpenAPIModelName():                        schema_pkg_apis_storage_v1_MachineGroupValidationSpec(ref),
+		apisstoragev1.MachineGroupValidationStatus{}.OpenAPIModelName():                      schema_pkg_apis_storage_v1_MachineGroupValidationStatus(ref),
 		apisstoragev1.MachineHardware{}.OpenAPIModelName():                                   schema_pkg_apis_storage_v1_MachineHardware(ref),
 		apisstoragev1.MachineInBandValidationCategoryResult{}.OpenAPIModelName():             schema_pkg_apis_storage_v1_MachineInBandValidationCategoryResult(ref),
 		apisstoragev1.MachineInBandValidationProfileResult{}.OpenAPIModelName():              schema_pkg_apis_storage_v1_MachineInBandValidationProfileResult(ref),
@@ -761,7 +802,9 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.MachineValidationInBand{}.OpenAPIModelName():                           schema_pkg_apis_storage_v1_MachineValidationInBand(ref),
 		apisstoragev1.MachineValidationInBandCertification{}.OpenAPIModelName():              schema_pkg_apis_storage_v1_MachineValidationInBandCertification(ref),
 		apisstoragev1.MachineValidationProfile{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_MachineValidationProfile(ref),
+		apisstoragev1.MachineValidationProfileGroup{}.OpenAPIModelName():                     schema_pkg_apis_storage_v1_MachineValidationProfileGroup(ref),
 		apisstoragev1.MachineValidationProfileList{}.OpenAPIModelName():                      schema_pkg_apis_storage_v1_MachineValidationProfileList(ref),
+		apisstoragev1.MachineValidationProfileMachines{}.OpenAPIModelName():                  schema_pkg_apis_storage_v1_MachineValidationProfileMachines(ref),
 		apisstoragev1.MachineValidationProfileResult{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_MachineValidationProfileResult(ref),
 		apisstoragev1.MachineValidationProfileSpec{}.OpenAPIModelName():                      schema_pkg_apis_storage_v1_MachineValidationProfileSpec(ref),
 		apisstoragev1.MachineValidationProfileStatus{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_MachineValidationProfileStatus(ref),
@@ -796,7 +839,6 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.NetworkPeerStatus{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_NetworkPeerStatus(ref),
 		apisstoragev1.NodeClaim{}.OpenAPIModelName():                                         schema_pkg_apis_storage_v1_NodeClaim(ref),
 		apisstoragev1.NodeClaimList{}.OpenAPIModelName():                                     schema_pkg_apis_storage_v1_NodeClaimList(ref),
-		apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName():                             schema_pkg_apis_storage_v1_NodeClaimNVLinkStatus(ref),
 		apisstoragev1.NodeClaimNestedInstances{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_NodeClaimNestedInstances(ref),
 		apisstoragev1.NodeClaimNestedNodeTypes{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_NodeClaimNestedNodeTypes(ref),
 		apisstoragev1.NodeClaimNestedNodeTypesAllow{}.OpenAPIModelName():                     schema_pkg_apis_storage_v1_NodeClaimNestedNodeTypesAllow(ref),
@@ -831,8 +873,8 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.NodeProviderMetal3NetBoxCustomFields{}.OpenAPIModelName():              schema_pkg_apis_storage_v1_NodeProviderMetal3NetBoxCustomFields(ref),
 		apisstoragev1.NodeProviderMetal3Netris{}.OpenAPIModelName():                          schema_pkg_apis_storage_v1_NodeProviderMetal3Netris(ref),
 		apisstoragev1.NodeProviderNICo{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_NodeProviderNICo(ref),
+		apisstoragev1.NodeProviderNICoAPIStatus{}.OpenAPIModelName():                         schema_pkg_apis_storage_v1_NodeProviderNICoAPIStatus(ref),
 		apisstoragev1.NodeProviderNICoBMCProxyStatus{}.OpenAPIModelName():                    schema_pkg_apis_storage_v1_NodeProviderNICoBMCProxyStatus(ref),
-		apisstoragev1.NodeProviderNICoNVLinkDomain{}.OpenAPIModelName():                      schema_pkg_apis_storage_v1_NodeProviderNICoNVLinkDomain(ref),
 		apisstoragev1.NodeProviderNICoSSHConsoleStatus{}.OpenAPIModelName():                  schema_pkg_apis_storage_v1_NodeProviderNICoSSHConsoleStatus(ref),
 		apisstoragev1.NodeProviderNICoStatus{}.OpenAPIModelName():                            schema_pkg_apis_storage_v1_NodeProviderNICoStatus(ref),
 		apisstoragev1.NodeProviderSpec{}.OpenAPIModelName():                                  schema_pkg_apis_storage_v1_NodeProviderSpec(ref),
@@ -983,6 +1025,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName():                              schema_pkg_apis_storage_v1_StorageVolumeApplied(ref),
 		apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName():                             schema_pkg_apis_storage_v1_StorageVolumeCapacity(ref),
 		apisstoragev1.StorageVolumeList{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_StorageVolumeList(ref),
+		apisstoragev1.StorageVolumeObject{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_StorageVolumeObject(ref),
 		apisstoragev1.StorageVolumeSpec{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_StorageVolumeSpec(ref),
 		apisstoragev1.StorageVolumeStatus{}.OpenAPIModelName():                               schema_pkg_apis_storage_v1_StorageVolumeStatus(ref),
 		apisstoragev1.StorageVolumeUser{}.OpenAPIModelName():                                 schema_pkg_apis_storage_v1_StorageVolumeUser(ref),
@@ -10376,7 +10419,7 @@ func schema_pkg_apis_management_v1_Connector(ref common.ReferenceCallback) commo
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "Connector represents an integration connector of the platform (shared database, Argo CD, observability). It is a cluster-scoped virtual resource: it has no CRD of its own and is served straight from the connector Secret (labeled with loft.sh/connector-type) in the platform namespace, through the same translating client every other Secret-backed management kind uses. Watch is not served in v1: a watch request fails instead of hanging, so list and poll instead.\n\nRejection happens at write time only: create and update through this API validate the request, while a read never rejects, so pre-existing Secrets with missing optional fields still project. A read does re-run that validation, but only to report the outcome in status, so a malformed Secret is described rather than hidden. Writers that bypass this API and write the backing Secrets directly (the UI and platform controllers today) are trusted to keep the Secrets well-formed; this API does not defend against out-of-band malformed Secrets.\n\nStatus is read-only on the wire. Whatever a request carries is ignored: a create stores no status and an update keeps the stored object's. Status is assembled on every read, part of it computed from the stored payload and part of it unpacked from an annotation controllers publish on the backing Secret. The redacted view serves the conditions without their messages, which can quote payload values and endpoints.\n\nMetadata is the backing Secret's. Labels and annotations are served and written as they are stored, as on every other management kind, with the exceptions each connector type declares. Projected keys become fields and are not served as metadata: the loft.sh/connector-type label is derived from the payload section, the loft.sh/display-name annotation is spec.displayName. Server-owned keys are the platform's, never served, and a write that names one is refused: the status annotation controllers publish, unpacked into status. Withheld keys are never served: kubectl's last-applied-configuration annotation, because on a Secret written by hand it carries the whole manifest, credentials included. A write that sends a projected key disagreeing with the field it mirrors is refused. Labels the tenancy layer owns (tenant.vcluster.com/*) are that layer's, not this type's: an operator sees them and assigns a connector to a tenant by writing one, while a tenant never sees them and a tenant's write naming one is refused. Finalizers and ownerReferences round-trip. managedFields are served with this API's apiVersion. A label selector on loft.sh/connector-type still narrows a list to that type although the served object does not carry the label. Because the last-applied annotation is withheld, a client-side kubectl apply never finds it and reports a permanent diff: use server-side apply, imperative writes or full-replace updates. This describes the full view. The redacted view keeps the identity fields and labels and drops annotations, managedFields, ownerReferences and finalizers.\n\nCredentials and connection details live in the type-specific payload sections of spec and are served only to a caller who could update this connector, such as a holder of loft-connectors-admin. Every other caller, holders of loft-connectors-viewer and tenants included, reads a redacted view built from an allowlist: the name, the display name, the payload section as a type marker, and the fields the type opts in (the shared-database dialect, the image-store protocol). A field the type adds later is not served in it. A platform component that needs the connection details reads the backing Secret or authenticates as an identity holding loft-connectors-admin; with a lesser identity it reads the redacted view, and the empty fields there are not an error.\n\nTenancy in this release: a platform admin creates connectors and assigns one to a tenant through the tenancy layer's exclusive assignment. A tenant reads the connectors assigned to it in the redacted view, and cannot create, update or delete a connector; every other connector is not found. Tenant-authored connectors come later, without a change to this type.\n\nAn update through this API replaces the backing Secret from the request; nothing is read from the stored Secret to merge with. Passthrough labels and annotations, finalizers and ownerReferences round-trip because they are served and sent back. A credential the request leaves empty keeps its stored value, and the conditions controllers published are carried over from the stored object. What this API never serves does not survive an update: Data keys the connector type does not model, and the withheld annotations. The keys this API writes are the ones the platform's consumers of a connector read.\n\nThe verbs behave as the generic path serves every Secret-backed kind. A delete is by name, with no precondition on the object's UID, and is reported as completed even when a finalizer on the backing Secret holds the Secret back. NotFound, AlreadyExists and Conflict speak of connectors; an Invalid or Forbidden raised by the store itself is passed through as the store phrased it.",
+				Description: "Connector represents an integration connector of the platform (shared database, Argo CD, observability). It is a cluster-scoped virtual resource: it has no CRD of its own and is served straight from the connector Secret (labeled with loft.sh/connector-type) in the platform namespace, through the same translating client every other Secret-backed management kind uses.\n\nRejection happens at write time only: create and update through this API validate the request, while a read never rejects, so pre-existing Secrets with missing optional fields still project. A read does re-run that validation, but only to report the outcome in status, so a malformed Secret is described rather than hidden. Writers that bypass this API and write the backing Secrets directly (the UI and platform controllers today) are trusted to keep the Secrets well-formed; this API does not defend against out-of-band malformed Secrets.\n\nStatus is read-only on the wire. Whatever a request carries is ignored: a create stores no status and an update keeps the stored object's. Status is assembled on every read, part of it computed from the stored payload and part of it unpacked from an annotation controllers publish on the backing Secret. The redacted view serves the conditions without their messages, which can quote payload values and endpoints.\n\nMetadata is the backing Secret's. Labels and annotations are served and written as they are stored, as on every other management kind, with the exceptions each connector type declares. Projected keys become fields and are not served as metadata: the loft.sh/connector-type label is derived from the payload section, the loft.sh/display-name annotation is spec.displayName. Server-owned keys are the platform's, never served, and a write that names one is refused: the status annotation controllers publish, unpacked into status. Withheld keys are never served: kubectl's last-applied-configuration annotation, because on a Secret written by hand it carries the whole manifest, credentials included. A write that sends a projected key disagreeing with the field it mirrors is refused. Labels the tenancy layer owns (tenant.vcluster.com/*) are that layer's, not this type's: an operator sees them and assigns a connector to a tenant by writing one, while a tenant never sees them and a tenant's write naming one is refused. Finalizers and ownerReferences round-trip. managedFields are served with this API's apiVersion. A label selector on loft.sh/connector-type still narrows a list to that type although the served object does not carry the label. Because the last-applied annotation is withheld, a client-side kubectl apply never finds it and reports a permanent diff: use server-side apply, imperative writes or full-replace updates. This describes the full view. The redacted view keeps the identity fields and labels and drops annotations, managedFields, ownerReferences and finalizers.\n\nCredentials and connection details live in the type-specific payload sections of spec and are served only to a caller who could update this connector, such as a holder of loft-connectors-admin. Every other caller, holders of loft-connectors-viewer and tenants included, reads a redacted view built from an allowlist: the name, the display name, the payload section as a type marker, and the fields the type opts in (the shared-database dialect, the image-store protocol). A field the type adds later is not served in it. A platform component that needs the connection details reads the backing Secret or authenticates as an identity holding loft-connectors-admin; with a lesser identity it reads the redacted view, and the empty fields there are not an error.\n\nTenancy in this release: a platform admin creates connectors and assigns one to a tenant through the tenancy layer's exclusive assignment. A tenant reads the connectors assigned to it in the redacted view, and cannot create, update or delete a connector; every other connector is not found. Tenant-authored connectors come later, without a change to this type.\n\nAn update through this API replaces the backing Secret from the request; nothing is read from the stored Secret to merge with. Passthrough labels and annotations, finalizers and ownerReferences round-trip because they are served and sent back. A credential the request leaves empty keeps its stored value, and the conditions controllers published are carried over from the stored object. What this API never serves does not survive an update: Data keys the connector type does not model, and the withheld annotations. The keys this API writes are the ones the platform's consumers of a connector read.\n\nThe verbs behave as the generic path serves every Secret-backed kind. A delete is by name, with no precondition on the object's UID, and is reported as completed even when a finalizer on the backing Secret holds the Secret back. NotFound, AlreadyExists and Conflict speak of connectors; an Invalid or Forbidden raised by the store itself is passed through as the store phrased it.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
 					"kind": {
@@ -11232,6 +11275,33 @@ func schema_pkg_apis_management_v1_ConnectorStatus(ref common.ReferenceCallback)
 	}
 }
 
+func schema_pkg_apis_management_v1_ConnectorStorageS3Spec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "ConnectorStorageS3Spec is the S3 endpoint a storage system's tenants use. Clients address buckets path-style.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"endpoint": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Endpoint is the URL the AI cloud exposes in front of the S3 servers, for example https://s3.example.com:9000. Data key \"s3Endpoint\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"caData": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CAData is the PEM bundle that verifies the S3 endpoint; the connector's caData when empty. Data key \"s3CaData\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_management_v1_ConnectorStorageSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -11343,10 +11413,18 @@ func schema_pkg_apis_management_v1_ConnectorStorageVastSpec(ref common.Reference
 							Format:      "int32",
 						},
 					},
+					"s3": {
+						SchemaProps: spec.SchemaProps{
+							Description: "S3 is where tenants reach the cluster's S3 service. Without it, each tenant's buckets are served at https:// and the first address of the tenant's VIP pool, verified by caData.",
+							Ref:         ref(managementv1.ConnectorStorageS3Spec{}.OpenAPIModelName()),
+						},
+					},
 				},
 				Required: []string{"endpoint", "username", "vipRange", "vipSubnetCIDR"},
 			},
 		},
+		Dependencies: []string{
+			managementv1.ConnectorStorageS3Spec{}.OpenAPIModelName()},
 	}
 }
 
@@ -11513,12 +11591,18 @@ func schema_pkg_apis_management_v1_ConnectorStorageWekaSpec(ref common.Reference
 							Ref:         ref(managementv1.ConnectorStorageWekaClientSpec{}.OpenAPIModelName()),
 						},
 					},
+					"s3": {
+						SchemaProps: spec.SchemaProps{
+							Description: "S3 is where tenants reach the cluster's S3 service. Without it, storages whose profile lists s3 get no object access.",
+							Ref:         ref(managementv1.ConnectorStorageS3Spec{}.OpenAPIModelName()),
+						},
+					},
 				},
 				Required: []string{"endpoints", "username"},
 			},
 		},
 		Dependencies: []string{
-			managementv1.ConnectorStorageWekaClientSpec{}.OpenAPIModelName()},
+			managementv1.ConnectorStorageS3Spec{}.OpenAPIModelName(), managementv1.ConnectorStorageWekaClientSpec{}.OpenAPIModelName()},
 	}
 }
 
@@ -12956,6 +13040,42 @@ func schema_pkg_apis_management_v1_KioskSpec(ref common.ReferenceCallback) commo
 							Ref:     ref(managementv1.NodeProviderExecResult{}.OpenAPIModelName()),
 						},
 					},
+					"nodeProviderNICoDiagnosticsResult": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.NodeProviderNICoDiagnosticsResult{}.OpenAPIModelName()),
+						},
+					},
+					"nodeProviderNICoSiteInventoryResult": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.NodeProviderNICoSiteInventoryResult{}.OpenAPIModelName()),
+						},
+					},
+					"nodeProviderNICoMachineResult": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.NodeProviderNICoMachineResult{}.OpenAPIModelName()),
+						},
+					},
+					"nodeProviderNICoNodeClaimTraceResult": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.NodeProviderNICoNodeClaimTraceResult{}.OpenAPIModelName()),
+						},
+					},
+					"nodeProviderNICoTenantResult": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.NodeProviderNICoTenantResult{}.OpenAPIModelName()),
+						},
+					},
+					"nodeProviderNICoCapacityResult": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.NodeProviderNICoCapacityResult{}.OpenAPIModelName()),
+						},
+					},
 					"nodeClaimData": {
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{},
@@ -12972,7 +13092,7 @@ func schema_pkg_apis_management_v1_KioskSpec(ref common.ReferenceCallback) commo
 			},
 		},
 		Dependencies: []string{
-			v1.SleepModeConfig{}.OpenAPIModelName(), storagev1.ClusterQuota{}.OpenAPIModelName(), managementv1.License{}.OpenAPIModelName(), managementv1.NetworkEnvironmentData{}.OpenAPIModelName(), managementv1.NodeClaimData{}.OpenAPIModelName(), managementv1.NodeProviderCalculateCostResult{}.OpenAPIModelName(), managementv1.NodeProviderExecResult{}.OpenAPIModelName(), managementv1.NodeProviderTerraformValidateResult{}.OpenAPIModelName(), apisstoragev1.AccessKey{}.OpenAPIModelName(), uiv1.UISettings{}.OpenAPIModelName()},
+			v1.SleepModeConfig{}.OpenAPIModelName(), storagev1.ClusterQuota{}.OpenAPIModelName(), managementv1.License{}.OpenAPIModelName(), managementv1.NetworkEnvironmentData{}.OpenAPIModelName(), managementv1.NodeClaimData{}.OpenAPIModelName(), managementv1.NodeProviderCalculateCostResult{}.OpenAPIModelName(), managementv1.NodeProviderExecResult{}.OpenAPIModelName(), managementv1.NodeProviderNICoCapacityResult{}.OpenAPIModelName(), managementv1.NodeProviderNICoDiagnosticsResult{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineResult{}.OpenAPIModelName(), managementv1.NodeProviderNICoNodeClaimTraceResult{}.OpenAPIModelName(), managementv1.NodeProviderNICoSiteInventoryResult{}.OpenAPIModelName(), managementv1.NodeProviderNICoTenantResult{}.OpenAPIModelName(), managementv1.NodeProviderTerraformValidateResult{}.OpenAPIModelName(), apisstoragev1.AccessKey{}.OpenAPIModelName(), uiv1.UISettings{}.OpenAPIModelName()},
 	}
 }
 
@@ -13702,11 +13822,11 @@ func schema_pkg_apis_management_v1_MachineConsoleList(ref common.ReferenceCallba
 	}
 }
 
-func schema_pkg_apis_management_v1_MachineHealth(ref common.ReferenceCallback) common.OpenAPIDefinition {
+func schema_pkg_apis_management_v1_MachineGroupValidation(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "MachineHealth is what the machine's node provider reports of its health: the faults in effect now and the changes of state it recorded. A tenant reads it for the machines its tenant holds. Read-only; the platform asks the provider on every get.",
+				Description: "MachineGroupValidation exposes the group test of one group of machines to platform admins. The platform creates, writes and deletes it.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
 					"kind": {
@@ -13729,111 +13849,27 @@ func schema_pkg_apis_management_v1_MachineHealth(ref common.ReferenceCallback) c
 							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
 						},
 					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.MachineGroupValidationSpec{}.OpenAPIModelName()),
+						},
+					},
 					"status": {
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{},
-							Ref:     ref(managementv1.MachineHealthStatus{}.OpenAPIModelName()),
+							Ref:     ref(managementv1.MachineGroupValidationStatus{}.OpenAPIModelName()),
 						},
 					},
 				},
 			},
 		},
 		Dependencies: []string{
-			managementv1.MachineHealthStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+			managementv1.MachineGroupValidationSpec{}.OpenAPIModelName(), managementv1.MachineGroupValidationStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
 	}
 }
 
-func schema_pkg_apis_management_v1_MachineHealthEvent(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineHealthEvent is one fault or change of state of a machine.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"source": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Source names the system that reported the event, such as NICo.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"time": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Time is when the fault began or the state changed. Unset when the source does not say.",
-							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
-						},
-					},
-					"type": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Type is Alert for a fault in effect now, or StatusChange for a recorded change of state.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"severity": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Severity is Critical, Warning or Info. Critical takes the machine out of service or keeps it from being used.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"machine": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Machine is the name of the Machine the event is about.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"reason": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Reason is the source's short name for the event: a health probe, such as HeartbeatTimeout, or a machine status, such as Error.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"component": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Component is the part of the machine the event is about, such as BMC or an agent on the DPU. Empty when it is the machine as a whole.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"message": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Message says what happened.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"classifications": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Classifications are the source's own categories of the event, such as PreventAllocations.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"source", "type", "severity", "machine"},
-			},
-		},
-		Dependencies: []string{
-			metav1.Time{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_MachineHealthList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+func schema_pkg_apis_management_v1_MachineGroupValidationList(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
@@ -13866,7 +13902,7 @@ func schema_pkg_apis_management_v1_MachineHealthList(ref common.ReferenceCallbac
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.MachineHealth{}.OpenAPIModelName()),
+										Ref:     ref(managementv1.MachineGroupValidation{}.OpenAPIModelName()),
 									},
 								},
 							},
@@ -13877,56 +13913,160 @@ func schema_pkg_apis_management_v1_MachineHealthList(ref common.ReferenceCallbac
 			},
 		},
 		Dependencies: []string{
-			managementv1.MachineHealth{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+			managementv1.MachineGroupValidation{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
 	}
 }
 
-func schema_pkg_apis_management_v1_MachineHealthStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+func schema_pkg_apis_management_v1_MachineGroupValidationSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "MachineHealthStatus is the machine's health report.",
+				Description: "MachineGroupValidationSpec is the identity of the group.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
-					"source": {
+					"nodeProvider": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Source names the system that reported the health, such as NICo.",
+							Description: "NodeProvider is the node provider of the machines of the group.",
+							Default:     "",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
-					"observedAt": {
+					"labelKey": {
 						SchemaProps: spec.SchemaProps{
-							Description: "ObservedAt is when the source last assessed the machine. Unset when the source does not say.",
-							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+							Description: "LabelKey is the label the group profiles read the group from.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
 						},
 					},
-					"retrievedAt": {
+					"value": {
 						SchemaProps: spec.SchemaProps{
-							Description: "RetrievedAt is when the platform read the report from the source.",
-							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+							Description: "Value is the value under LabelKey that names the group.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
 						},
 					},
-					"events": {
+				},
+				Required: []string{"nodeProvider", "labelKey", "value"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_MachineGroupValidationStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationStatus is where the group stands.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"profiles": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Events are the faults in effect now (type Alert), then the recorded changes of state (type StatusChange), newest first. Empty when the source reports neither.",
+							Description: "Profiles are the group profiles with the group's labelKey that select a machine of the group, sorted by name.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.MachineHealthEvent{}.OpenAPIModelName()),
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
 									},
 								},
 							},
 						},
 					},
+					"expectedMachineCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExpectedMachineCount is how many machines of the group the group profiles expect. The group is Blocked when they disagree.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"selectedCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SelectedCount counts the machines of the group a group profile selects, passed or not. A machine a passed run or an admin released does not count.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"holdStartTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HoldStartTime is when the group held its first machine without a run, or went back to Waiting after a run. The node provider's groupWaitTimeout counts from it.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"heldMachines": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"machine",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "HeldMachines are the machines held for the group now: they passed their in-band attempt and name the group, and no passed run or admin released them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineGroupValidationHeldMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"manuallyReleased": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"machine",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "ManuallyReleased are the machines an admin released from the group, each until it passes again or no longer names the group.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineGroupValidationReleasedMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Result is where the group stands.\n\nPossible enum values:\n - `\"Blocked\"` is while the group is misconfigured: more of its machines are selected than expected, or its group profiles expect different counts. It starts once the cause is fixed. Its groupWaitTimeout keeps running, and it becomes TimedOut when that ends.\n - `\"Passed\"` is once the group test passed and the machines it tested were released together.\n - `\"Released\"` is, on a machine only, once an admin released the machine from its group. PreviousResult says what the group showed for the machine then.\n - `\"Running\"` is while the group test runs across the held machines of the group.\n - `\"SetupFailed\"` is once the group test could not test the group. Every machine it tested stays held.\n - `\"TestFailed\"` is once the group test failed on a node of the group. Every machine it tested stays held.\n - `\"TimedOut\"` is once the group did not start its group test within the node provider's groupWaitTimeout, as it was not complete or was Blocked. Every machine of the group stays held.\n - `\"Waiting\"` is while the machine passed and waits for its group to be complete. It keeps the machine from tenants.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Blocked", "Passed", "Released", "Running", "SetupFailed", "TestFailed", "TimedOut", "Waiting"},
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message says what the group waits for, or how its last run ended.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"run": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Run is the last run of the group test. Earlier runs are not kept.",
+							Ref:         ref(apisstoragev1.MachineGroupValidationRun{}.OpenAPIModelName()),
+						},
+					},
 				},
-				Required: []string{"retrievedAt"},
 			},
 		},
 		Dependencies: []string{
-			managementv1.MachineHealthEvent{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+			apisstoragev1.MachineGroupValidationHeldMachine{}.OpenAPIModelName(), apisstoragev1.MachineGroupValidationReleasedMachine{}.OpenAPIModelName(), apisstoragev1.MachineGroupValidationRun{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
 	}
 }
 
@@ -13975,324 +14115,6 @@ func schema_pkg_apis_management_v1_MachineList(ref common.ReferenceCallback) com
 		},
 		Dependencies: []string{
 			managementv1.Machine{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_MachineNetworkMetrics(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineNetworkMetrics are recent network samples of a machine's DPUs: the latency and loss of their pings to the other DPUs, and the packets and drops of their ports. A tenant reads them for the machines its tenant holds. Read-only; the platform reads the metrics store on every get.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"metadata": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
-						},
-					},
-					"status": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(managementv1.MachineNetworkMetricsStatus{}.OpenAPIModelName()),
-						},
-					},
-				},
-			},
-		},
-		Dependencies: []string{
-			managementv1.MachineNetworkMetricsStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_MachineNetworkMetricsList(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Type: []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"metadata": {
-						SchemaProps: spec.SchemaProps{
-							Default: map[string]interface{}{},
-							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
-						},
-					},
-					"items": {
-						SchemaProps: spec.SchemaProps{
-							Type: []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.MachineNetworkMetrics{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"items"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.MachineNetworkMetrics{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_MachineNetworkMetricsOptions(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineNetworkMetricsOptions are the query parameters of machines/network-metrics: how far back the samples go and how far apart they are. Zero values take the defaults.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"kind": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"apiVersion": {
-						SchemaProps: spec.SchemaProps{
-							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"windowSeconds": {
-						SchemaProps: spec.SchemaProps{
-							Description: "WindowSeconds is how far back from now the samples go: 900 when unset, at least 60 and at most 21600 (6 hours).",
-							Type:        []string{"integer"},
-							Format:      "int64",
-						},
-					},
-					"stepSeconds": {
-						SchemaProps: spec.SchemaProps{
-							Description: "StepSeconds is the time between two samples: 30 when unset, at least 10 and at most the window. A step that would give more than 1000 samples per series is raised to fit.",
-							Type:        []string{"integer"},
-							Format:      "int64",
-						},
-					},
-				},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_management_v1_MachineNetworkMetricsStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineNetworkMetricsStatus holds the series of the machine's DPUs over the requested window.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"source": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Source names the system the samples come from, such as NICo DPU telemetry.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"telemetryNamespace": {
-						SchemaProps: spec.SchemaProps{
-							Description: "TelemetryNamespace names the family of the series, such as NICo/DPU.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"retrievedAt": {
-						SchemaProps: spec.SchemaProps{
-							Description: "RetrievedAt is when the platform read the samples.",
-							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
-						},
-					},
-					"windowSeconds": {
-						SchemaProps: spec.SchemaProps{
-							Description: "WindowSeconds is how far back from RetrievedAt the samples go.",
-							Default:     0,
-							Type:        []string{"integer"},
-							Format:      "int64",
-						},
-					},
-					"stepSeconds": {
-						SchemaProps: spec.SchemaProps{
-							Description: "StepSeconds is the time between two samples of a series.",
-							Default:     0,
-							Type:        []string{"integer"},
-							Format:      "int64",
-						},
-					},
-					"dpus": {
-						SchemaProps: spec.SchemaProps{
-							Description: "DPUs are the source's IDs of the machine's DPUs.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: "",
-										Type:    []string{"string"},
-										Format:  "",
-									},
-								},
-							},
-						},
-					},
-					"series": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Series are the samples per DPU, and per port for the packet series. A DPU that reported nothing in the window has none.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.MachineNetworkSeries{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"retrievedAt", "windowSeconds", "stepSeconds"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.MachineNetworkSeries{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_MachineNetworkSample(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineNetworkSample is one value of a series.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"time": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Time of the sample.",
-							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
-						},
-					},
-					"value": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Value is a decimal number in the series' unit.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-				Required: []string{"time", "value"},
-			},
-		},
-		Dependencies: []string{
-			metav1.Time{}.OpenAPIModelName()},
-	}
-}
-
-func schema_pkg_apis_management_v1_MachineNetworkSeries(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "MachineNetworkSeries is one metric of one DPU over the window.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"name": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Name is latency, packet-loss, rx-packets, tx-packets, rx-drops or tx-drops.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"category": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Category is Performance (latency, packet-loss) or Packet (packets and drops of a port).",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"unit": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Unit of the values: ms, percent or packets/s.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"source": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Source is the metric the series is computed from.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"dpu": {
-						SchemaProps: spec.SchemaProps{
-							Description: "DPU is the source's ID of the DPU the series is about.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"device": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Device is the DPU port of a packet series, such as p0. Empty for the others.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"samples": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Samples are the values over the window, oldest first.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(managementv1.MachineNetworkSample{}.OpenAPIModelName()),
-									},
-								},
-							},
-						},
-					},
-				},
-				Required: []string{"name", "category", "unit", "source", "dpu"},
-			},
-		},
-		Dependencies: []string{
-			managementv1.MachineNetworkSample{}.OpenAPIModelName()},
 	}
 }
 
@@ -14527,8 +14349,8 @@ func schema_pkg_apis_management_v1_MachineValidationProfileSpec(ref common.Refer
 					},
 					"machines": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Machines are the machines the profile applies to across all node providers. Unset selects no machine, and an empty selector selects every machine.",
-							Ref:         ref(apisstoragev1.MachineSelection{}.OpenAPIModelName()),
+							Description: "Machines are the machines the profile applies to across all node providers, and whether it validates each machine or each group.",
+							Ref:         ref(apisstoragev1.MachineValidationProfileMachines{}.OpenAPIModelName()),
 						},
 					},
 					"outOfBand": {
@@ -14555,7 +14377,7 @@ func schema_pkg_apis_management_v1_MachineValidationProfileSpec(ref common.Refer
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.MachineSelection{}.OpenAPIModelName(), apisstoragev1.MachineValidationGroup{}.OpenAPIModelName(), apisstoragev1.MachineValidationInBand{}.OpenAPIModelName()},
+			apisstoragev1.MachineValidationGroup{}.OpenAPIModelName(), apisstoragev1.MachineValidationInBand{}.OpenAPIModelName(), apisstoragev1.MachineValidationProfileMachines{}.OpenAPIModelName()},
 	}
 }
 
@@ -15705,17 +15527,11 @@ func schema_pkg_apis_management_v1_NodeClaimStatus(ref common.ReferenceCallback)
 							Ref:         ref(apisstoragev1.NodeClaimPower{}.OpenAPIModelName()),
 						},
 					},
-					"nvLink": {
-						SchemaProps: spec.SchemaProps{
-							Description: "NVLink describes the NVLink state of the machine backing the claim.",
-							Ref:         ref(apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName()),
-						},
-					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName(), apisstoragev1.NodeClaimPower{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.NodeClaimPower{}.OpenAPIModelName()},
 	}
 }
 
@@ -16456,6 +16272,1577 @@ func schema_pkg_apis_management_v1_NodeProviderList(ref common.ReferenceCallback
 		},
 		Dependencies: []string{
 			managementv1.NodeProvider{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoCapacityClaim(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"namespace": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"nodeType": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeType is the NodeType of the NodeClaim. Unset for a NodeClaim pinned to a machine.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"namespace", "name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoCapacityNodeType(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"quota": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Quota is the quota of the Tenant for the NodeType. Unset when no quota applies.",
+							Ref:         ref(managementv1.NodeProviderNICoCapacityQuota{}.OpenAPIModelName()),
+						},
+					},
+					"freeMachines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "FreeMachines is the number of machines a new NodeClaim of the Tenant could take.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"blockedBy": {
+						SchemaProps: spec.SchemaProps{
+							Description: "BlockedBy is what keeps the Tenant from another NodeClaim of the NodeType. Unset when nothing does.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name", "freeMachines"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoCapacityQuota{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoCapacityQuota(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"used": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Used is the number of NodeClaims that count against the quota, as a create counts them.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"limit": {
+						SchemaProps: spec.SchemaProps{
+							Default: 0,
+							Type:    []string{"integer"},
+							Format:  "int32",
+						},
+					},
+				},
+				Required: []string{"used", "limit"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoCapacityResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"nodeTypes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeTypes are the NodeTypes of the node provider that the Tenant may use.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoCapacityNodeType{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"waitingClaims": {
+						SchemaProps: spec.SchemaProps{
+							Description: "WaitingClaims are the NodeClaims of the Tenant on the node provider that are Pending.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoCapacityClaim{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"nodeTypes"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoCapacityClaim{}.OpenAPIModelName(), managementv1.NodeProviderNICoCapacityNodeType{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsCheck(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"detail": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Detail is the value the check is about, such as the network mode.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"cause": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Cause is why the check failed, or why it did not apply.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"id", "name", "result"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsIPBlock(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"siteId": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"tenantId": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"routingType": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"prefix": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"prefixLength": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"integer"},
+							Format: "int32",
+						},
+					},
+					"protocolVersion": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsMachines(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"total": {
+						SchemaProps: spec.SchemaProps{
+							Default: 0,
+							Type:    []string{"integer"},
+							Format:  "int32",
+						},
+					},
+					"ready": {
+						SchemaProps: spec.SchemaProps{
+							Default: 0,
+							Type:    []string{"integer"},
+							Format:  "int32",
+						},
+					},
+					"error": {
+						SchemaProps: spec.SchemaProps{
+							Default: 0,
+							Type:    []string{"integer"},
+							Format:  "int32",
+						},
+					},
+				},
+				Required: []string{"total", "ready", "error"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"readTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ReadTime is when the checks ran.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"checks": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Checks are the checks in the order they ran.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoDiagnosticsCheck{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"nico": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NICo is what the checks read from NICo.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(managementv1.NodeProviderNICoDiagnosticsSummary{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"readTime", "checks"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoDiagnosticsCheck{}.OpenAPIModelName(), managementv1.NodeProviderNICoDiagnosticsSummary{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoDiagnosticsSummary(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"siteId": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"siteName": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"networkMode": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"machines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machines counts the machines of the site. Unset when they could not be read.",
+							Ref:         ref(managementv1.NodeProviderNICoDiagnosticsMachines{}.OpenAPIModelName()),
+						},
+					},
+					"siteIPBlock": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SiteIPBlock is the site IP block as NICo returns it. Unset when none is configured or it could not be read.",
+							Ref:         ref(managementv1.NodeProviderNICoDiagnosticsIPBlock{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoDiagnosticsIPBlock{}.OpenAPIModelName(), managementv1.NodeProviderNICoDiagnosticsMachines{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineAlert(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"on": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"target": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+				},
+				Required: []string{"id", "on"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineArgs(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"machine": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machine is the id NICo has for the machine.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"machine"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineBIOS(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"version": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"date": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineBMC(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"ip": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"mac": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineConsumer(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the name of the consumer in the project: the cluster, or the NodeClaim for an instance.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"displayName": {
+						SchemaProps: spec.SchemaProps{
+							Description: "DisplayName is the display name of an instance.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodePool": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodePool is the node pool of the cluster the NodeClaim belongs to.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"controlPlane": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ControlPlane is true when the machine is a control plane node of the cluster.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"kind", "name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineHealth(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"successes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Successes are the health checks NICo reports as passing.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoMachineSuccess{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"alerts": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Alerts are the health checks NICo reports as failing.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoMachineAlert{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoMachineAlert{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineSuccess{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineInstance(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"ips": {
+						SchemaProps: spec.SchemaProps{
+							Description: "IPs are the addresses of the interfaces of the instance.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"error": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Error is why the instance could not be read. ID, Name and Status are then what NICo reports with the machine.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"id"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineInterface(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"mac": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"ips": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"primary": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"boolean"},
+							Format: "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineNodeClaim(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"namespace": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"phase": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Phase is the phase of the NodeClaim. Unset when the NodeClaim the platform Machine names does not exist.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"namespace", "name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"hostname": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Status is the status NICo reports.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"statusSince": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StatusSince is when the machine took the status. Unset when the status history of NICo does not say.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"maintenanceMessage": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"instanceTypeId": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"instanceTypeName": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"nodeTypes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeTypes are the NodeTypes that select the machine.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"machine": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machine is the name of the platform Machine. Unset until the machine sync created it.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"bmc": {
+						SchemaProps: spec.SchemaProps{
+							Description: "BMC is unset when NICo returns no BMC data for the machine.",
+							Ref:         ref(managementv1.NodeProviderNICoMachineBMC{}.OpenAPIModelName()),
+						},
+					},
+					"bios": {
+						SchemaProps: spec.SchemaProps{
+							Description: "BIOS is unset when NICo returns no hardware data for the machine.",
+							Ref:         ref(managementv1.NodeProviderNICoMachineBIOS{}.OpenAPIModelName()),
+						},
+					},
+					"interfaces": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoMachineInterface{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"health": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.NodeProviderNICoMachineHealth{}.OpenAPIModelName()),
+						},
+					},
+					"history": {
+						SchemaProps: spec.SchemaProps{
+							Description: "History are the statuses NICo keeps for the machine, newest first.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoMachineStatus{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"usedBy": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(managementv1.NodeProviderNICoMachineUsedBy{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"id", "health", "usedBy"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoMachineBIOS{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineBMC{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineHealth{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineInterface{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineStatus{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineUsedBy{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"since": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Since is when the object took the status.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"status", "since"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineSuccess(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"target": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+				},
+				Required: []string{"id"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoMachineUsedBy(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NodeProviderNICoMachineUsedBy is what holds the machine. Every part is unset when the machine does not have it.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"tenant": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tenant is the Tenant that owns the NodeClaim, or without a NodeClaim the Tenant the platform Machine is assigned to. Unset for the platform.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"project": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Project is the project of the NodeClaim.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"consumer": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Consumer is what the NodeClaim provisions the machine for.",
+							Ref:         ref(managementv1.NodeProviderNICoMachineConsumer{}.OpenAPIModelName()),
+						},
+					},
+					"nodeClaim": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeClaim is the NodeClaim that holds the platform Machine.",
+							Ref:         ref(managementv1.NodeProviderNICoMachineNodeClaim{}.OpenAPIModelName()),
+						},
+					},
+					"instance": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Instance is the NICo instance on the machine.",
+							Ref:         ref(managementv1.NodeProviderNICoMachineInstance{}.OpenAPIModelName()),
+						},
+					},
+					"nicoTenantId": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NICoTenantID is the id of the NICo tenant that owns the instance.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoMachineConsumer{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineInstance{}.OpenAPIModelName(), managementv1.NodeProviderNICoMachineNodeClaim{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoNodeClaimTraceResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"phase": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Phase is the phase of the NodeClaim.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"consumer": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Consumer is what the NodeClaim provisions a machine for.",
+							Ref:         ref(managementv1.NodeProviderNICoMachineConsumer{}.OpenAPIModelName()),
+						},
+					},
+					"stuckStep": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StuckStep is the first step that is not done. Unset when every step is done.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"steps": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Steps are the provisioning steps of the NodeClaim in the order the platform performs them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoNodeClaimTraceStep{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"steps"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoMachineConsumer{}.OpenAPIModelName(), managementv1.NodeProviderNICoNodeClaimTraceStep{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoNodeClaimTraceStep(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"detail": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Detail is what the platform holds for the step: the name of the NodeType, Tenant, NetworkEnvironment, Machine or OSImage, or the name of the node.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"addresses": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Addresses are the IP addresses of the node, on the joined step: the address the platform recorded, else the ones NICo reports for the instance, else the ones of the primary interface of the machine.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"reason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Reason is the reason of the NodeClaim condition that holds the step.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message is the message of the NodeClaim condition that holds the step.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"since": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Since is when the NodeClaim condition that holds the step last changed.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"objects": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Objects are the NICo objects of the step.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoObject{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"id", "name", "result"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoObject{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoObject(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is the kind of the NICo object, such as VPC or Instance.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Status is the status NICo reports.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"statusHistory": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StatusHistory is the statuses NICo reports for an Instance or a tenant account with the message of each, newest first.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoMachineStatus{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"error": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Error is why the object could not be read from NICo.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"kind", "id"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoMachineStatus{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoSiteInventoryGoneMachine(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the name of the platform Machine.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"phase": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"heldBy": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+				},
+				Required: []string{"name", "heldBy"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoSiteInventoryInstanceType(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"nodeTypes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeTypes are the NodeTypes that select a machine of the instance type.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"id"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoSiteInventoryMachine(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"hostname": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Status is the status NICo reports.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"alertCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "AlertCount is the number of health alerts NICo reports.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"instanceTypeId": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"instanceTypeName": {
+						SchemaProps: spec.SchemaProps{
+							Type:   []string{"string"},
+							Format: "",
+						},
+					},
+					"nodeTypes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeTypes are the NodeTypes that select the machine.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"machine": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machine is the name of the platform Machine. Unset until the machine sync created it.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"phase": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Phase is the phase of the platform Machine.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"nodeClaim": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeClaim is the NodeClaim that holds the platform Machine, as \"<namespace>/<name>\".",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"flags": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"id", "alertCount"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoSiteInventoryResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"readTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ReadTime is when the machines were read from NICo.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"instanceTypesRead": {
+						SchemaProps: spec.SchemaProps{
+							Description: "InstanceTypesRead is false when the instance types could not be read. Instance types then carry no names.",
+							Default:     false,
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"instanceTypes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "InstanceTypes are the instance types of the site, and those its machines name.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoSiteInventoryInstanceType{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"machines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machines are the machines NICo lists for the site.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoSiteInventoryMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"sync": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Sync is how the provider's platform Machines follow NICo.",
+							Default:     map[string]interface{}{},
+							Ref:         ref(managementv1.NodeProviderNICoSiteInventorySync{}.OpenAPIModelName()),
+						},
+					},
+					"goneMachines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "GoneMachines are platform Machines of the provider that NICo no longer lists.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoSiteInventoryGoneMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"readTime", "instanceTypesRead", "instanceTypes", "machines", "sync"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoSiteInventoryGoneMachine{}.OpenAPIModelName(), managementv1.NodeProviderNICoSiteInventoryInstanceType{}.OpenAPIModelName(), managementv1.NodeProviderNICoSiteInventoryMachine{}.OpenAPIModelName(), managementv1.NodeProviderNICoSiteInventorySync{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoSiteInventorySync(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"synced": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Synced is false when a platform Machine of the provider is not in sync with NICo.",
+							Default:     false,
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+					"reason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Reason is why the machines are not in sync.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"lastSyncTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LastSyncTime is the newest sync time of the provider's platform Machines. Unset when it has none. The sync writes it at most once a minute for a machine that did not change.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"synced"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoTenantArgs(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"tenant": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tenant is the name of the Tenant.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"tenant"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoTenantResult(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"stuckStep": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StuckStep is the first step that is not done. Unset when every step is done or not needed.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"steps": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Steps are the onboarding steps of the Tenant in the order the platform performs them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoTenantStep{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"steps"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoTenantStep{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_NodeProviderNICoTenantStep(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"id": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Default: "",
+							Type:    []string{"string"},
+							Format:  "",
+						},
+					},
+					"reason": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Reason is the reason of the NICoOnboarded condition, when it belongs to the step.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message is the message of the NICoOnboarded condition, when it belongs to the step.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"objects": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Objects are the NICo objects of the step. For site access that is not needed they are the allocations of the Tenant at the site that already give it access.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.NodeProviderNICoObject{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"id", "name", "result"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.NodeProviderNICoObject{}.OpenAPIModelName()},
 	}
 }
 
@@ -24129,7 +25516,7 @@ func schema_pkg_apis_management_v1_StorageProfileSpec(ref common.ReferenceCallba
 					},
 					"protocols": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs, smb, s3 or block, one or several for the same data. WEKA serves posix today, VAST nfs.",
+							Description: "Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs, smb, s3 or block, one or several for the same data. WEKA serves posix and s3, VAST nfs and s3. s3 is only valid next to the file protocol: it adds a bucket over the storage's volume.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
@@ -24137,6 +25524,7 @@ func schema_pkg_apis_management_v1_StorageProfileSpec(ref common.ReferenceCallba
 										Default: "",
 										Type:    []string{"string"},
 										Format:  "",
+										Enum:    []interface{}{"block", "nfs", "posix", "s3", "smb"},
 									},
 								},
 							},
@@ -24235,6 +25623,124 @@ func schema_pkg_apis_management_v1_StorageVolume(ref common.ReferenceCallback) c
 		},
 		Dependencies: []string{
 			managementv1.StorageVolumeSpec{}.OpenAPIModelName(), managementv1.StorageVolumeStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_StorageVolumeCredentials(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "StorageVolumeCredentials is the S3 access to one storage volume: where its bucket is and the tenant's S3 keys. Served by GET on the credentials subresource to callers that can see the storage and hold get on storagevolumes/credentials. Every read is audited.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"endpoint": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Endpoint is the S3 endpoint URL. Clients address the bucket path-style.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"bucket": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Bucket is the storage's bucket.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"accessKey": {
+						SchemaProps: spec.SchemaProps{
+							Description: "AccessKey is the tenant's S3 access key.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"secretKey": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SecretKey is the tenant's S3 secret key.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"caData": {
+						SchemaProps: spec.SchemaProps{
+							Description: "CAData is the PEM bundle that verifies the endpoint, empty when the endpoint needs none.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_management_v1_StorageVolumeCredentialsList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Type: []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(managementv1.StorageVolumeCredentials{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			managementv1.StorageVolumeCredentials{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
 	}
 }
 
@@ -24344,6 +25850,22 @@ func schema_pkg_apis_management_v1_StorageVolumeSpec(ref common.ReferenceCallbac
 						SchemaProps: spec.SchemaProps{
 							Description: "Vast is this storage's copy of the profile's volume-level VAST documents, filled and edited like Weka.",
 							Ref:         ref(apisstoragev1.VastVolumeSection{}.OpenAPIModelName()),
+						},
+					},
+					"protocols": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Protocols are the protocols the storage offers, recorded from its profile when the storage is created next to its copy of the vendor section, so a later edit of the profile's protocols only affects storages created after it. s3 here gives the storage a bucket over its volume. Fixed once recorded. A storage created before the record existed gets it from its profile on its next reconcile.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+										Enum:    []interface{}{"block", "nfs", "posix", "s3", "smb"},
+									},
+								},
+							},
 						},
 					},
 					"import": {
@@ -24465,7 +25987,7 @@ func schema_pkg_apis_management_v1_StorageVolumeStatus(ref common.ReferenceCallb
 					},
 					"usedBy": {
 						SchemaProps: spec.SchemaProps{
-							Description: "UsedBy lists the clusters the storage is delivered to, written by the platform from what each cluster's storage stack delivers. A tenant reads only the clusters it can see, and at most the first 100 of them.",
+							Description: "UsedBy lists the clusters the storage is delivered to, then the machines that mount it. The platform writes the clusters from what each cluster's storage stack delivers; the machines, NodeClaims whose vcluster.com/storage-mounts property names the storage, are listed when it is served, by namespace and name. A tenant reads only the consumers it can see, and at most the first 100 of them.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
@@ -24484,11 +26006,17 @@ func schema_pkg_apis_management_v1_StorageVolumeStatus(ref common.ReferenceCallb
 							Format:      "int32",
 						},
 					},
+					"object": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Object is the S3 bucket over the volume, recorded once object access is ready. It stays recorded for the delete when object access fails, and while the storage system still serves a bucket the storage gives up; a tenant reads it only while ObjectReady is True. Only for a storage whose spec.protocols lists s3.",
+							Ref:         ref(apisstoragev1.StorageVolumeObject{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName(), apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName(), apisstoragev1.StorageVolumeUser{}.OpenAPIModelName(), apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName(), apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName(), apisstoragev1.StorageVolumeObject{}.OpenAPIModelName(), apisstoragev1.StorageVolumeUser{}.OpenAPIModelName(), apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName()},
 	}
 }
 
@@ -35805,6 +37333,599 @@ func schema_pkg_apis_storage_v1_MachineConsoleStatus(ref common.ReferenceCallbac
 	}
 }
 
+func schema_pkg_apis_storage_v1_MachineGroupHoldStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupHoldStatus is where the group a machine is held for stands, as its MachineGroupValidation says.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the name of the MachineGroupValidation of the group.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Result is the result of the group for this machine: the result of the last run when it tested the machine, else the result of the group.\n\nPossible enum values:\n - `\"Blocked\"` is while the group is misconfigured: more of its machines are selected than expected, or its group profiles expect different counts. It starts once the cause is fixed. Its groupWaitTimeout keeps running, and it becomes TimedOut when that ends.\n - `\"Passed\"` is once the group test passed and the machines it tested were released together.\n - `\"Released\"` is, on a machine only, once an admin released the machine from its group. PreviousResult says what the group showed for the machine then.\n - `\"Running\"` is while the group test runs across the held machines of the group.\n - `\"SetupFailed\"` is once the group test could not test the group. Every machine it tested stays held.\n - `\"TestFailed\"` is once the group test failed on a node of the group. Every machine it tested stays held.\n - `\"TimedOut\"` is once the group did not start its group test within the node provider's groupWaitTimeout, as it was not complete or was Blocked. Every machine of the group stays held.\n - `\"Waiting\"` is while the machine passed and waits for its group to be complete. It keeps the machine from tenants.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Blocked", "Passed", "Released", "Running", "SetupFailed", "TestFailed", "TimedOut", "Waiting"},
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message says what the group waits for, or how it ended.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"previousResult": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PreviousResult is, once Result is Released, what the group showed for the machine when an admin released it.\n\nPossible enum values:\n - `\"Blocked\"` is while the group is misconfigured: more of its machines are selected than expected, or its group profiles expect different counts. It starts once the cause is fixed. Its groupWaitTimeout keeps running, and it becomes TimedOut when that ends.\n - `\"Passed\"` is once the group test passed and the machines it tested were released together.\n - `\"Released\"` is, on a machine only, once an admin released the machine from its group. PreviousResult says what the group showed for the machine then.\n - `\"Running\"` is while the group test runs across the held machines of the group.\n - `\"SetupFailed\"` is once the group test could not test the group. Every machine it tested stays held.\n - `\"TestFailed\"` is once the group test failed on a node of the group. Every machine it tested stays held.\n - `\"TimedOut\"` is once the group did not start its group test within the node provider's groupWaitTimeout, as it was not complete or was Blocked. Every machine of the group stays held.\n - `\"Waiting\"` is while the machine passed and waits for its group to be complete. It keeps the machine from tenants.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Blocked", "Passed", "Released", "Running", "SetupFailed", "TestFailed", "TimedOut", "Waiting"},
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidation(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidation is the group test of one group of machines: the machines of one node provider with the same value under the label a group profile reads, such as a rack. The platform creates it when it holds the first machine of the group, and deletes it once no machine names it and its Certification is gone. Only platform admins may change it.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ObjectMeta{}.OpenAPIModelName()),
+						},
+					},
+					"spec": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.MachineGroupValidationSpec{}.OpenAPIModelName()),
+						},
+					},
+					"status": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(apisstoragev1.MachineGroupValidationStatus{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineGroupValidationSpec{}.OpenAPIModelName(), apisstoragev1.MachineGroupValidationStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationBlamedMachine(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationBlamedMachine is a machine a Certification recorded as failed.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the name of the machine.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationCertification(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationCertification is a reference to the Certification of a run, in its validation cluster.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion is the API version of the Certification.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is the kind of the Certification.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"cluster": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Cluster is the name of the validation cluster the tier named when the run started.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"clusterUID": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ClusterUID is the UID of that validation cluster.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"namespace": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Namespace is the namespace of the Certification in the validation cluster.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the name of the Certification. It is set once the Certification was created, and cleared once it is deleted.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"configMaps": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ConfigMaps are the in-band ConfigMaps of the group profiles the Certification was built from, as they were when it was created.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineGroupValidationConfigMap{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"blamedMachines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "BlamedMachines are the machines whose nodes the Certification recorded as failed.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineGroupValidationBlamedMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineGroupValidationBlamedMachine{}.OpenAPIModelName(), apisstoragev1.MachineGroupValidationConfigMap{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationConfigMap(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationConfigMap is a ConfigMap a Certification was built from.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"namespace": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Namespace is the namespace of the ConfigMap in the validation cluster.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"name": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Name is the name of the ConfigMap.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"resourceVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ResourceVersion is the resource version of the ConfigMap the Certification was built from.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"namespace", "name"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationHeldMachine(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationHeldMachine is a machine held for the group.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"machine": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machine is the name of the machine.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"passedTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PassedTime is when the machine's in-band attempt passed.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+				},
+				Required: []string{"machine"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationList(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationList contains a list of MachineGroupValidation.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"kind": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"apiVersion": {
+						SchemaProps: spec.SchemaProps{
+							Description: "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"metadata": {
+						SchemaProps: spec.SchemaProps{
+							Default: map[string]interface{}{},
+							Ref:     ref(metav1.ListMeta{}.OpenAPIModelName()),
+						},
+					},
+					"items": {
+						SchemaProps: spec.SchemaProps{
+							Type: []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineGroupValidation{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+				},
+				Required: []string{"items"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineGroupValidation{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationReleasedMachine(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationReleasedMachine is a machine an admin released from the group.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"machine": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Machine is the name of the machine.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"passedTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PassedTime is when the in-band attempt that was released passed. A later pass holds the machine again.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"previousResult": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PreviousResult is what the group showed for the machine when it was released.\n\nPossible enum values:\n - `\"Blocked\"` is while the group is misconfigured: more of its machines are selected than expected, or its group profiles expect different counts. It starts once the cause is fixed. Its groupWaitTimeout keeps running, and it becomes TimedOut when that ends.\n - `\"Passed\"` is once the group test passed and the machines it tested were released together.\n - `\"Released\"` is, on a machine only, once an admin released the machine from its group. PreviousResult says what the group showed for the machine then.\n - `\"Running\"` is while the group test runs across the held machines of the group.\n - `\"SetupFailed\"` is once the group test could not test the group. Every machine it tested stays held.\n - `\"TestFailed\"` is once the group test failed on a node of the group. Every machine it tested stays held.\n - `\"TimedOut\"` is once the group did not start its group test within the node provider's groupWaitTimeout, as it was not complete or was Blocked. Every machine of the group stays held.\n - `\"Waiting\"` is while the machine passed and waits for its group to be complete. It keeps the machine from tenants.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Blocked", "Passed", "Released", "Running", "SetupFailed", "TestFailed", "TimedOut", "Waiting"},
+						},
+					},
+					"tested": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Tested says whether the last run tested the machine's released pass.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"machine"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationRun(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationRun is one run of the group test. It is set when the run starts, and only its end fields change after that.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"attempt": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Attempt counts the runs of the group, starting at 1.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"previousResult": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PreviousResult is the result the group had when the run started.\n\nPossible enum values:\n - `\"Blocked\"` is while the group is misconfigured: more of its machines are selected than expected, or its group profiles expect different counts. It starts once the cause is fixed. Its groupWaitTimeout keeps running, and it becomes TimedOut when that ends.\n - `\"Passed\"` is once the group test passed and the machines it tested were released together.\n - `\"Released\"` is, on a machine only, once an admin released the machine from its group. PreviousResult says what the group showed for the machine then.\n - `\"Running\"` is while the group test runs across the held machines of the group.\n - `\"SetupFailed\"` is once the group test could not test the group. Every machine it tested stays held.\n - `\"TestFailed\"` is once the group test failed on a node of the group. Every machine it tested stays held.\n - `\"TimedOut\"` is once the group did not start its group test within the node provider's groupWaitTimeout, as it was not complete or was Blocked. Every machine of the group stays held.\n - `\"Waiting\"` is while the machine passed and waits for its group to be complete. It keeps the machine from tenants.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Blocked", "Passed", "Released", "Running", "SetupFailed", "TestFailed", "TimedOut", "Waiting"},
+						},
+					},
+					"expectedMachineCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExpectedMachineCount is the expected count when the run started. The run is early when it tests fewer machines; only an early run is replaced when the group becomes complete.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"testedMachines": {
+						SchemaProps: spec.SchemaProps{
+							Description: "TestedMachines are the machines held when the run started. The run's result applies to them only.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"certification": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Certification is where to find the run's Certification.",
+							Ref:         ref(apisstoragev1.MachineGroupValidationCertification{}.OpenAPIModelName()),
+						},
+					},
+					"startTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "StartTime is when the run started.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"finishTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "FinishTime is when the run ended.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Result is Running while the run runs, and how it ended after that.\n\nPossible enum values:\n - `\"Blocked\"` is while the group is misconfigured: more of its machines are selected than expected, or its group profiles expect different counts. It starts once the cause is fixed. Its groupWaitTimeout keeps running, and it becomes TimedOut when that ends.\n - `\"Passed\"` is once the group test passed and the machines it tested were released together.\n - `\"Released\"` is, on a machine only, once an admin released the machine from its group. PreviousResult says what the group showed for the machine then.\n - `\"Running\"` is while the group test runs across the held machines of the group.\n - `\"SetupFailed\"` is once the group test could not test the group. Every machine it tested stays held.\n - `\"TestFailed\"` is once the group test failed on a node of the group. Every machine it tested stays held.\n - `\"TimedOut\"` is once the group did not start its group test within the node provider's groupWaitTimeout, as it was not complete or was Blocked. Every machine of the group stays held.\n - `\"Waiting\"` is while the machine passed and waits for its group to be complete. It keeps the machine from tenants.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Blocked", "Passed", "Released", "Running", "SetupFailed", "TestFailed", "TimedOut", "Waiting"},
+						},
+					},
+				},
+				Required: []string{"attempt"},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineGroupValidationCertification{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationSpec is the identity of the group. It is set at creation and read-only.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"nodeProvider": {
+						SchemaProps: spec.SchemaProps{
+							Description: "NodeProvider is the node provider of the machines of the group.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"labelKey": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LabelKey is the label the group profiles read the group from.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"value": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Value is the value under LabelKey that names the group.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"nodeProvider", "labelKey", "value"},
+			},
+		},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineGroupValidationStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineGroupValidationStatus is where the group stands.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"profiles": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Profiles are the group profiles with the group's labelKey that select a machine of the group, sorted by name.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+									},
+								},
+							},
+						},
+					},
+					"expectedMachineCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExpectedMachineCount is how many machines of the group the group profiles expect. The group is Blocked when they disagree.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"selectedCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "SelectedCount counts the machines of the group a group profile selects, passed or not. A machine a passed run or an admin released does not count.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"holdStartTime": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HoldStartTime is when the group held its first machine without a run, or went back to Waiting after a run. The node provider's groupWaitTimeout counts from it.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"heldMachines": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"machine",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "HeldMachines are the machines held for the group now: they passed their in-band attempt and name the group, and no passed run or admin released them.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineGroupValidationHeldMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"manuallyReleased": {
+						VendorExtensible: spec.VendorExtensible{
+							Extensions: spec.Extensions{
+								"x-kubernetes-list-map-keys": []interface{}{
+									"machine",
+								},
+								"x-kubernetes-list-type": "map",
+							},
+						},
+						SchemaProps: spec.SchemaProps{
+							Description: "ManuallyReleased are the machines an admin released from the group, each until it passes again or no longer names the group.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: map[string]interface{}{},
+										Ref:     ref(apisstoragev1.MachineGroupValidationReleasedMachine{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"result": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Result is where the group stands.\n\nPossible enum values:\n - `\"Blocked\"` is while the group is misconfigured: more of its machines are selected than expected, or its group profiles expect different counts. It starts once the cause is fixed. Its groupWaitTimeout keeps running, and it becomes TimedOut when that ends.\n - `\"Passed\"` is once the group test passed and the machines it tested were released together.\n - `\"Released\"` is, on a machine only, once an admin released the machine from its group. PreviousResult says what the group showed for the machine then.\n - `\"Running\"` is while the group test runs across the held machines of the group.\n - `\"SetupFailed\"` is once the group test could not test the group. Every machine it tested stays held.\n - `\"TestFailed\"` is once the group test failed on a node of the group. Every machine it tested stays held.\n - `\"TimedOut\"` is once the group did not start its group test within the node provider's groupWaitTimeout, as it was not complete or was Blocked. Every machine of the group stays held.\n - `\"Waiting\"` is while the machine passed and waits for its group to be complete. It keeps the machine from tenants.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Blocked", "Passed", "Released", "Running", "SetupFailed", "TestFailed", "TimedOut", "Waiting"},
+						},
+					},
+					"message": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Message says what the group waits for, or how its last run ended.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"run": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Run is the last run of the group test. Earlier runs are not kept.",
+							Ref:         ref(apisstoragev1.MachineGroupValidationRun{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineGroupValidationHeldMachine{}.OpenAPIModelName(), apisstoragev1.MachineGroupValidationReleasedMachine{}.OpenAPIModelName(), apisstoragev1.MachineGroupValidationRun{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
 func schema_pkg_apis_storage_v1_MachineHardware(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -35898,7 +38019,7 @@ func schema_pkg_apis_storage_v1_MachineInBandValidationCategoryResult(ref common
 					},
 					"result": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Result is Passed, TestFailed when the category recorded the node as failed, or SetupFailed when it did not test the node: it ended without recording the node, left the node out, or did not run. Unset until the attempt's Certification ended.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
+							Description: "Result is Passed, TestFailed when the category recorded the node as failed, or SetupFailed when it did not test the node: it ended without recording the node, left the node out, or did not run. Unset until the attempt's Certification ended.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed, or once the node joined when only group profiles select the machine and hold it for a group. Such a pass has no profiles and no Certification.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine, only group profiles selected it and held it for no group, or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
 							Type:        []string{"string"},
 							Format:      "",
 							Enum:        []interface{}{"JoinFailed", "Joining", "Passed", "Running", "SetupFailed", "Starting", "TestFailed"},
@@ -35957,7 +38078,7 @@ func schema_pkg_apis_storage_v1_MachineInBandValidationProfileResult(ref common.
 					},
 					"result": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Result is where the profile's check stands: Starting while the attempt's Certification is set up, Running while it runs, and Passed, TestFailed or SetupFailed once it ended. A profile that runs alone in the Certification has its verdict. One of several is Passed when every category of the profile passed, TestFailed when one of them recorded the node as failed, and SetupFailed when none failed the node and one did not test it.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
+							Description: "Result is where the profile's check stands: Starting while the attempt's Certification is set up, Running while it runs, and Passed, TestFailed or SetupFailed once it ended. A profile that runs alone in the Certification has its verdict. One of several is Passed when every category of the profile passed, TestFailed when one of them recorded the node as failed, and SetupFailed when none failed the node and one did not test it.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed, or once the node joined when only group profiles select the machine and hold it for a group. Such a pass has no profiles and no Certification.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine, only group profiles selected it and held it for no group, or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
 							Type:        []string{"string"},
 							Format:      "",
 							Enum:        []interface{}{"JoinFailed", "Joining", "Passed", "Running", "SetupFailed", "Starting", "TestFailed"},
@@ -36007,7 +38128,7 @@ func schema_pkg_apis_storage_v1_MachineInBandValidationStatus(ref common.Referen
 				Properties: map[string]spec.Schema{
 					"result": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Result is where the attempt stands. Only Passed lets the machine be assigned to a tenant or used for an instance on a provider with a validation tier.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
+							Description: "Result is where the attempt stands. Only Passed lets the machine be assigned to a tenant or used for an instance on a provider with a validation tier, and only once its group, if it is held for one, passed. A pass of a machine that only group profiles select needs a group test that tested the machine and passed.\n\nPossible enum values:\n - `\"JoinFailed\"` is when the validation NodeClaim failed or the node did not join before the join deadline.\n - `\"Joining\"` is while the validation NodeClaim exists and its node has not joined the validation cluster.\n - `\"Passed\"` is once the Certification passed, or once the node joined when only group profiles select the machine and hold it for a group. Such a pass has no profiles and no Certification.\n - `\"Running\"` is while the Certification runs on the node.\n - `\"SetupFailed\"` is when the Certification did not test the node: its ConfigMap is missing or not understood, the Certification kind is not served in the validation cluster, the setup deadline passed, or the Certification failed without recording the node, succeeded without testing it, was deleted, or did not finish within its timeouts and the setup timeout. It is also when until the setup deadline no machine validation profile with an in-band check selected the machine, only group profiles selected it and held it for no group, or its labels were not known. For a profile, it is also when until the setup deadline the profile was gone, its check was one this version cannot run or its ConfigMap was missing, when its ConfigMap is not understood, and when its template cannot run in one Certification with another profile's.\n - `\"Starting\"` is once the node joined and before the Certification runs.\n - `\"TestFailed\"` is when the Certification failed and recorded the node in the failed nodes of a category. The message lists the reasons recorded for the node.",
 							Type:        []string{"string"},
 							Format:      "",
 							Enum:        []interface{}{"JoinFailed", "Joining", "Passed", "Running", "SetupFailed", "Starting", "TestFailed"},
@@ -36336,7 +38457,7 @@ func schema_pkg_apis_storage_v1_MachineNodeTypeSpec(ref common.ReferenceCallback
 					},
 					"machines": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Machines selects the provider's Machines this NodeType draws from. Unset or empty selects every Machine of the provider.",
+							Description: "Machines selects the provider's Machines this NodeType draws from.",
 							Default:     map[string]interface{}{},
 							Ref:         ref(apisstoragev1.MachineSelection{}.OpenAPIModelName()),
 						},
@@ -36402,7 +38523,7 @@ func schema_pkg_apis_storage_v1_MachineSelection(ref common.ReferenceCallback) c
 				Properties: map[string]spec.Schema{
 					"selector": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Selector is matched against Machine labels. A Machine carries its provider record's labels (BareMetalHost, NICo machine) except platform keys, plus labels set on the Machine itself.",
+							Description: "Selector is matched against Machine labels. A Machine carries its provider record's labels (BareMetalHost, NICo machine) except platform keys, plus labels set on the Machine itself. Unset selects no Machine; an empty selector ({}) selects every Machine.",
 							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
 						},
 					},
@@ -36816,7 +38937,7 @@ func schema_pkg_apis_storage_v1_MachineValidationProfile(ref common.ReferenceCal
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "MachineValidationProfile names what a kind of machine has to satisfy before it is used, and selects the machines it applies to by label. A machine is picked for a node type only once it matches the out-of-band checks of every profile that selects it. An attempt of its node provider's validation tier runs the in-band checks of the profiles with such a check that select it, in one Certification, and passes only if every one passed. A change to the profiles that select a machine starts no new attempt. Profiles apply across node providers. Only platform admins manage it.",
+				Description: "MachineValidationProfile names what a kind of machine has to satisfy before it is used, and selects the machines it applies to by label. A machine is picked for a node type only once it matches the out-of-band checks of every profile that selects it. An attempt of its node provider's validation tier runs the in-band checks of the profiles with such a check that select it, in one Certification, and passes only if every one passed. A machine that only group profiles select passes once its node joined, and its group test is its only check. A change to the profiles that select a machine starts no new attempt, except for such a machine that no group holds any more. Profiles apply across node providers. Only platform admins manage it.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
 					"kind": {
@@ -36856,6 +38977,36 @@ func schema_pkg_apis_storage_v1_MachineValidationProfile(ref common.ReferenceCal
 		},
 		Dependencies: []string{
 			apisstoragev1.MachineValidationProfileSpec{}.OpenAPIModelName(), apisstoragev1.MachineValidationProfileStatus{}.OpenAPIModelName(), metav1.ObjectMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationProfileGroup(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationProfileGroup says how the selected machines of one node provider form groups.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"labelKey": {
+						SchemaProps: spec.SchemaProps{
+							Description: "LabelKey is the machine label whose value names the machine's group, such as a rack. A machine without a value is never held for a group.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"expectedMachineCount": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ExpectedMachineCount is how many machines of a group have to pass before the group is complete.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+				},
+				Required: []string{"labelKey", "expectedMachineCount"},
+			},
+		},
 	}
 }
 
@@ -36905,6 +39056,41 @@ func schema_pkg_apis_storage_v1_MachineValidationProfileList(ref common.Referenc
 		},
 		Dependencies: []string{
 			apisstoragev1.MachineValidationProfile{}.OpenAPIModelName(), metav1.ListMeta{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_storage_v1_MachineValidationProfileMachines(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "MachineValidationProfileMachines selects the machines of a profile and says what it validates.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"selector": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Selector is matched against Machine labels. A Machine carries its provider record's labels (BareMetalHost, NICo machine) except platform keys, plus labels set on the Machine itself. Unset selects no Machine; an empty selector ({}) selects every Machine.",
+							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
+						},
+					},
+					"target": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Target is what the profile validates: each machine (Machine, the default), or each group of machines (Group), whose passed machines it holds until the group is complete.\n\nPossible enum values:\n - `\"Group\"` holds each selected machine that passed until its group is complete, and then releases the group together.\n - `\"Machine\"` runs the in-band check on each selected machine.",
+							Type:        []string{"string"},
+							Format:      "",
+							Enum:        []interface{}{"Group", "Machine"},
+						},
+					},
+					"group": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Group says how machines form groups when Target is Group. Required then, refused otherwise.",
+							Ref:         ref(apisstoragev1.MachineValidationProfileGroup{}.OpenAPIModelName()),
+						},
+					},
+				},
+			},
+		},
+		Dependencies: []string{
+			apisstoragev1.MachineValidationProfileGroup{}.OpenAPIModelName(), metav1.LabelSelector{}.OpenAPIModelName()},
 	}
 }
 
@@ -37000,8 +39186,8 @@ func schema_pkg_apis_storage_v1_MachineValidationProfileSpec(ref common.Referenc
 					},
 					"machines": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Machines are the machines the profile applies to across all node providers. Unset selects no machine, and an empty selector selects every machine.",
-							Ref:         ref(apisstoragev1.MachineSelection{}.OpenAPIModelName()),
+							Description: "Machines are the machines the profile applies to across all node providers, and whether it validates each machine or each group.",
+							Ref:         ref(apisstoragev1.MachineValidationProfileMachines{}.OpenAPIModelName()),
 						},
 					},
 					"outOfBand": {
@@ -37028,7 +39214,7 @@ func schema_pkg_apis_storage_v1_MachineValidationProfileSpec(ref common.Referenc
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.MachineSelection{}.OpenAPIModelName(), apisstoragev1.MachineValidationGroup{}.OpenAPIModelName(), apisstoragev1.MachineValidationInBand{}.OpenAPIModelName()},
+			apisstoragev1.MachineValidationGroup{}.OpenAPIModelName(), apisstoragev1.MachineValidationInBand{}.OpenAPIModelName(), apisstoragev1.MachineValidationProfileMachines{}.OpenAPIModelName()},
 	}
 }
 
@@ -37223,11 +39409,17 @@ func schema_pkg_apis_storage_v1_MachineValidationStatus(ref common.ReferenceCall
 							Ref:         ref(apisstoragev1.MachineOutOfBandValidationStatus{}.OpenAPIModelName()),
 						},
 					},
+					"group": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Group is the group a machine that passed its in-band attempt is held for, set when a machine validation profile with target Group selects it. It gates assigning the machine to a tenant and using it for an instance until its result is Passed or Released. A machine that only group profiles select passes the gates only once its result is Passed.",
+							Ref:         ref(apisstoragev1.MachineGroupHoldStatus{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.MachineInBandValidationStatus{}.OpenAPIModelName(), apisstoragev1.MachineOutOfBandValidationStatus{}.OpenAPIModelName()},
+			apisstoragev1.MachineGroupHoldStatus{}.OpenAPIModelName(), apisstoragev1.MachineInBandValidationStatus{}.OpenAPIModelName(), apisstoragev1.MachineOutOfBandValidationStatus{}.OpenAPIModelName()},
 	}
 }
 
@@ -37680,14 +39872,14 @@ func schema_pkg_apis_storage_v1_Metal3NodeTypeSpec(ref common.ReferenceCallback)
 					},
 					"machines": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Machines selects the provider's Machines this NodeType draws from. Unset or empty selects every Machine of the provider.",
+							Description: "Machines selects the provider's Machines this NodeType draws from.",
 							Default:     map[string]interface{}{},
 							Ref:         ref(apisstoragev1.MachineSelection{}.OpenAPIModelName()),
 						},
 					},
 					"bareMetalHosts": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Deprecated: use machines.selector. Read only while machines.selector is unset.",
+							Description: "Deprecated: use machines.selector. Read only while machines.selector is unset. A node type with neither selector selects no Machine.",
 							Default:     map[string]interface{}{},
 							Ref:         ref(apisstoragev1.Metal3BareMetalHosts{}.OpenAPIModelName()),
 						},
@@ -38543,26 +40735,6 @@ func schema_pkg_apis_storage_v1_NodeClaimList(ref common.ReferenceCallback) comm
 	}
 }
 
-func schema_pkg_apis_storage_v1_NodeClaimNVLinkStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "NodeClaimNVLinkStatus is the observed NVLink state of a claimed machine.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"domainUUID": {
-						SchemaProps: spec.SchemaProps{
-							Description: "DomainUUID is the NVLink domain UUID the provider reports for the machine's GPUs.",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-				},
-			},
-		},
-	}
-}
-
 func schema_pkg_apis_storage_v1_NodeClaimNestedInstances(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -38928,17 +41100,11 @@ func schema_pkg_apis_storage_v1_NodeClaimStatus(ref common.ReferenceCallback) co
 							Ref:         ref(apisstoragev1.NodeClaimPower{}.OpenAPIModelName()),
 						},
 					},
-					"nvLink": {
-						SchemaProps: spec.SchemaProps{
-							Description: "NVLink describes the NVLink state of the machine backing the claim.",
-							Ref:         ref(apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName()),
-						},
-					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.NodeClaimNVLinkStatus{}.OpenAPIModelName(), apisstoragev1.NodeClaimPower{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.NodeClaimPower{}.OpenAPIModelName()},
 	}
 }
 
@@ -40293,6 +42459,43 @@ func schema_pkg_apis_storage_v1_NodeProviderNICo(ref common.ReferenceCallback) c
 	}
 }
 
+func schema_pkg_apis_storage_v1_NodeProviderNICoAPIStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "NodeProviderNICoAPIStatus describes the version of NICo's REST API.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"version": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Version is the release NICo's REST API reports. It is empty when NICo answered without a usable release.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"since": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Since is when the platform first saw this value of Version.",
+							Ref:         ref(metav1.Time{}.OpenAPIModelName()),
+						},
+					},
+					"observedGeneration": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ObservedGeneration is the NodeProvider generation whose spec the platform used to read the version.",
+							Default:     0,
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
+				},
+				Required: []string{"since", "observedGeneration"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Time{}.OpenAPIModelName()},
+	}
+}
+
 func schema_pkg_apis_storage_v1_NodeProviderNICoBMCProxyStatus(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -40322,44 +42525,6 @@ func schema_pkg_apis_storage_v1_NodeProviderNICoBMCProxyStatus(ref common.Refere
 						},
 					},
 				},
-			},
-		},
-	}
-}
-
-func schema_pkg_apis_storage_v1_NodeProviderNICoNVLinkDomain(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "NodeProviderNICoNVLinkDomain counts the machines of one NVLink domain.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"key": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Key is the opaque domain key that machines of this domain carry in the nico.vcluster.com/nvlink-domain label.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"machines": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Machines is the number of machines in the domain.",
-							Default:     0,
-							Type:        []string{"integer"},
-							Format:      "int32",
-						},
-					},
-					"free": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Free is the number of machines in the domain that no NodeClaim holds.",
-							Default:     0,
-							Type:        []string{"integer"},
-							Format:      "int32",
-						},
-					},
-				},
-				Required: []string{"key", "machines", "free"},
 			},
 		},
 	}
@@ -40399,24 +42564,16 @@ func schema_pkg_apis_storage_v1_NodeProviderNICoStatus(ref common.ReferenceCallb
 				Description: "NodeProviderNICoStatus is what a NICo node provider publishes about itself.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
+					"api": {
+						SchemaProps: spec.SchemaProps{
+							Description: "API holds the last version read from NICo's REST API. It is absent if the platform has never read the version.",
+							Ref:         ref(apisstoragev1.NodeProviderNICoAPIStatus{}.OpenAPIModelName()),
+						},
+					},
 					"bmcProxy": {
 						SchemaProps: spec.SchemaProps{
 							Description: "BMCProxy is what the site has to trust and grant before the platform can read this provider's machines through nico-bmc-proxy. It is published while spec.nico.endpoints.bmcProxy is set and cleared when it is removed.",
 							Ref:         ref(apisstoragev1.NodeProviderNICoBMCProxyStatus{}.OpenAPIModelName()),
-						},
-					},
-					"nvLinkDomains": {
-						SchemaProps: spec.SchemaProps{
-							Description: "NVLinkDomains is the NVLink domain inventory of the provider's site, one entry per domain key. It is only published when the site reports NVLink partitioning and Flow.",
-							Type:        []string{"array"},
-							Items: &spec.SchemaOrArray{
-								Schema: &spec.Schema{
-									SchemaProps: spec.SchemaProps{
-										Default: map[string]interface{}{},
-										Ref:     ref(apisstoragev1.NodeProviderNICoNVLinkDomain{}.OpenAPIModelName()),
-									},
-								},
-							},
 						},
 					},
 					"sshConsole": {
@@ -40429,7 +42586,7 @@ func schema_pkg_apis_storage_v1_NodeProviderNICoStatus(ref common.ReferenceCallb
 			},
 		},
 		Dependencies: []string{
-			apisstoragev1.NodeProviderNICoBMCProxyStatus{}.OpenAPIModelName(), apisstoragev1.NodeProviderNICoNVLinkDomain{}.OpenAPIModelName(), apisstoragev1.NodeProviderNICoSSHConsoleStatus{}.OpenAPIModelName()},
+			apisstoragev1.NodeProviderNICoAPIStatus{}.OpenAPIModelName(), apisstoragev1.NodeProviderNICoBMCProxyStatus{}.OpenAPIModelName(), apisstoragev1.NodeProviderNICoSSHConsoleStatus{}.OpenAPIModelName()},
 	}
 }
 
@@ -40682,6 +42839,12 @@ func schema_pkg_apis_storage_v1_NodeProviderValidationTier(ref common.ReferenceC
 					"setupTimeout": {
 						SchemaProps: spec.SchemaProps{
 							Description: "SetupTimeout is how long the platform keeps trying to set up the Certification, from the join, or from the start of an attempt that did not join, before it fails the attempt as SetupFailed. A running Certification gets it on top of its own timeouts, set in the profiles' ConfigMaps, for its workloads to schedule. Defaults to 45m.",
+							Ref:         ref(metav1.Duration{}.OpenAPIModelName()),
+						},
+					},
+					"groupWaitTimeout": {
+						SchemaProps: spec.SchemaProps{
+							Description: "GroupWaitTimeout is how long a group of machines, such as a rack, waits to become complete, counted from when the first of its waiting machines was held for it, at its pass or its move into the group. A group that runs out of time stays held as TimedOut. A machine that passes or moves into it later waits a fresh timeout, and starts the group test if it completes the group. Defaults to 24h.",
 							Ref:         ref(metav1.Duration{}.OpenAPIModelName()),
 						},
 					},
@@ -47232,6 +49395,13 @@ func schema_pkg_apis_storage_v1_StorageAccountIdentities(ref common.ReferenceCal
 							Format:      "",
 						},
 					},
+					"s3": {
+						SchemaProps: spec.SchemaProps{
+							Description: "S3 is the tenant's S3 identity, which this account mints once a storage of the tenant on the connector offers s3, and reports from the pass that mints it. Its keys stay in the Secret.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
 				},
 			},
 		},
@@ -47668,7 +49838,7 @@ func schema_pkg_apis_storage_v1_StorageProfileSpec(ref common.ReferenceCallback)
 					},
 					"protocols": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs, smb, s3 or block, one or several for the same data. WEKA serves posix today, VAST nfs.",
+							Description: "Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs, smb, s3 or block, one or several for the same data. WEKA serves posix and s3, VAST nfs and s3. s3 is only valid next to the file protocol: it adds a bucket over the storage's volume.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
@@ -47676,6 +49846,7 @@ func schema_pkg_apis_storage_v1_StorageProfileSpec(ref common.ReferenceCallback)
 										Default: "",
 										Type:    []string{"string"},
 										Format:  "",
+										Enum:    []interface{}{"block", "nfs", "posix", "s3", "smb"},
 									},
 								},
 							},
@@ -47878,6 +50049,40 @@ func schema_pkg_apis_storage_v1_StorageVolumeList(ref common.ReferenceCallback) 
 	}
 }
 
+func schema_pkg_apis_storage_v1_StorageVolumeObject(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "StorageVolumeObject is where a storage's data is reached over S3.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"endpoint": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Endpoint is the S3 endpoint URL: the connector's S3 endpoint, or on VAST without one, the first VIP of the tenant's pool.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"bucket": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Bucket is the bucket over the storage's volume.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"pathStyle": {
+						SchemaProps: spec.SchemaProps{
+							Description: "PathStyle is true when clients address the bucket in the path rather than the host name.",
+							Type:        []string{"boolean"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_storage_v1_StorageVolumeSpec(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -47936,6 +50141,22 @@ func schema_pkg_apis_storage_v1_StorageVolumeSpec(ref common.ReferenceCallback) 
 						SchemaProps: spec.SchemaProps{
 							Description: "Vast is this storage's copy of the profile's volume-level VAST documents, filled and edited like Weka.",
 							Ref:         ref(apisstoragev1.VastVolumeSection{}.OpenAPIModelName()),
+						},
+					},
+					"protocols": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Protocols are the protocols the storage offers, recorded from its profile when the storage is created next to its copy of the vendor section, so a later edit of the profile's protocols only affects storages created after it. s3 here gives the storage a bucket over its volume. Fixed once recorded. A storage created before the record existed gets it from its profile on its next reconcile.",
+							Type:        []string{"array"},
+							Items: &spec.SchemaOrArray{
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Default: "",
+										Type:    []string{"string"},
+										Format:  "",
+										Enum:    []interface{}{"block", "nfs", "posix", "s3", "smb"},
+									},
+								},
+							},
 						},
 					},
 					"import": {
@@ -48058,7 +50279,7 @@ func schema_pkg_apis_storage_v1_StorageVolumeStatus(ref common.ReferenceCallback
 					},
 					"usedBy": {
 						SchemaProps: spec.SchemaProps{
-							Description: "UsedBy lists the clusters the storage is delivered to, written by the platform from what each cluster's storage stack delivers. A tenant reads only the clusters it can see, and at most the first 100 of them.",
+							Description: "UsedBy lists the clusters the storage is delivered to, then the machines that mount it. The platform writes the clusters from what each cluster's storage stack delivers; the machines, NodeClaims whose vcluster.com/storage-mounts property names the storage, are listed when it is served, by namespace and name. A tenant reads only the consumers it can see, and at most the first 100 of them.",
 							Type:        []string{"array"},
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
@@ -48077,11 +50298,17 @@ func schema_pkg_apis_storage_v1_StorageVolumeStatus(ref common.ReferenceCallback
 							Format:      "int32",
 						},
 					},
+					"object": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Object is the S3 bucket over the volume, recorded once object access is ready. It stays recorded for the delete when object access fails, and while the storage system still serves a bucket the storage gives up; a tenant reads it only while ObjectReady is True. Only for a storage whose spec.protocols lists s3.",
+							Ref:         ref(apisstoragev1.StorageVolumeObject{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName(), apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName(), apisstoragev1.StorageVolumeUser{}.OpenAPIModelName(), apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName()},
+			storagev1.Condition{}.OpenAPIModelName(), apisstoragev1.StorageVolumeApplied{}.OpenAPIModelName(), apisstoragev1.StorageVolumeCapacity{}.OpenAPIModelName(), apisstoragev1.StorageVolumeObject{}.OpenAPIModelName(), apisstoragev1.StorageVolumeUser{}.OpenAPIModelName(), apisstoragev1.StorageVolumeVendor{}.OpenAPIModelName()},
 	}
 }
 
@@ -48094,7 +50321,7 @@ func schema_pkg_apis_storage_v1_StorageVolumeUser(ref common.ReferenceCallback) 
 				Properties: map[string]spec.Schema{
 					"kind": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Kind is the consumer's kind, VirtualClusterInstance for a cluster.",
+							Description: "Kind is the consumer's kind, VirtualClusterInstance for a cluster and NodeClaim for a machine.",
 							Default:     "",
 							Type:        []string{"string"},
 							Format:      "",
@@ -48131,14 +50358,14 @@ func schema_pkg_apis_storage_v1_StorageVolumeUser(ref common.ReferenceCallback) 
 					},
 					"storageClass": {
 						SchemaProps: spec.SchemaProps{
-							Description: "StorageClass is the class claims in the cluster name to use the storage.",
+							Description: "StorageClass is the class claims in the cluster name to use the storage. Empty for a machine.",
 							Type:        []string{"string"},
 							Format:      "",
 						},
 					},
 					"default": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Default is true when that class is the cluster's default StorageClass.",
+							Description: "Default is true when that class is the cluster's default StorageClass. False for a machine.",
 							Type:        []string{"boolean"},
 							Format:      "",
 						},
@@ -50504,7 +52731,7 @@ func schema_pkg_apis_storage_v1_VastStorageSection(ref common.ReferenceCallback)
 					},
 					"view": {
 						SchemaProps: spec.SchemaProps{
-							Description: "View is the body of POST /views/ minus name, path, policy_id and tenant_id. The path is /<tenant>/<storage>; protocols defaults to NFS and create_dir to true.",
+							Description: "View is the body of POST /views/ minus name, path, policy_id, tenant_id, bucket and bucket_owner. The path is /<tenant>/<storage>; protocols defaults to NFS, may not list S3, which the platform adds when spec.protocols lists s3, and create_dir defaults to true.",
 							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
 						},
 					},
@@ -50588,7 +52815,7 @@ func schema_pkg_apis_storage_v1_VastVolumeSection(ref common.ReferenceCallback) 
 					},
 					"view": {
 						SchemaProps: spec.SchemaProps{
-							Description: "View is the body of POST /views/ minus name, path, policy_id and tenant_id. The path is /<tenant>/<storage>; protocols defaults to NFS and create_dir to true.",
+							Description: "View is the body of POST /views/ minus name, path, policy_id, tenant_id, bucket and bucket_owner. The path is /<tenant>/<storage>; protocols defaults to NFS, may not list S3, which the platform adds when spec.protocols lists s3, and create_dir defaults to true.",
 							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
 						},
 					},
@@ -51908,6 +54135,12 @@ func schema_pkg_apis_storage_v1_WekaStorageSection(ref common.ReferenceCallback)
 							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
 						},
 					},
+					"s3User": {
+						SchemaProps: spec.SchemaProps{
+							Description: "S3User is the body of POST /users for the tenant's S3 identity, minus username, password, role (always S3) and org. posix_uid and posix_gid, the owner of objects written over S3, default to 0.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
 					"filesystem": {
 						SchemaProps: spec.SchemaProps{
 							Description: "Filesystem is the body of POST /fileSystems minus name.",
@@ -51950,6 +54183,12 @@ func schema_pkg_apis_storage_v1_WekaTenantSection(ref common.ReferenceCallback) 
 					"mountUser": {
 						SchemaProps: spec.SchemaProps{
 							Description: "MountUser is the body of POST /users for the mount-only identity machines mount with, minus username and password. The role defaults to Regular, which a mount token needs.",
+							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
+						},
+					},
+					"s3User": {
+						SchemaProps: spec.SchemaProps{
+							Description: "S3User is the body of POST /users for the tenant's S3 identity, minus username, password, role (always S3) and org. posix_uid and posix_gid, the owner of objects written over S3, default to 0.",
 							Ref:         ref(runtime.RawExtension{}.OpenAPIModelName()),
 						},
 					},

@@ -34,6 +34,7 @@ type ManagementV1Interface interface {
 	LoftUpgradesGetter
 	MachinesGetter
 	MachineConfigTemplatesGetter
+	MachineGroupValidationsGetter
 	MachineValidationProfilesGetter
 	NetworkEnvironmentsGetter
 	NetworkPeersGetter
@@ -167,6 +168,10 @@ func (c *ManagementV1Client) Machines() MachineInterface {
 
 func (c *ManagementV1Client) MachineConfigTemplates(namespace string) MachineConfigTemplateInterface {
 	return newMachineConfigTemplates(c, namespace)
+}
+
+func (c *ManagementV1Client) MachineGroupValidations() MachineGroupValidationInterface {
+	return newMachineGroupValidations(c)
 }
 
 func (c *ManagementV1Client) MachineValidationProfiles() MachineValidationProfileInterface {

@@ -461,6 +461,11 @@ func (in ConnectorStatus) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in ConnectorStorageS3Spec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.ConnectorStorageS3Spec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in ConnectorStorageSpec) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.ConnectorStorageSpec"
 }
@@ -741,58 +746,28 @@ func (in MachineConsoleList) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineHealth) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineHealth"
+func (in MachineGroupValidation) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineGroupValidation"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineHealthEvent) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineHealthEvent"
+func (in MachineGroupValidationList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineGroupValidationList"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineHealthList) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineHealthList"
+func (in MachineGroupValidationSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineGroupValidationSpec"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineHealthStatus) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineHealthStatus"
+func (in MachineGroupValidationStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineGroupValidationStatus"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in MachineList) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineList"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineNetworkMetrics) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkMetrics"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineNetworkMetricsList) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkMetricsList"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineNetworkMetricsOptions) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkMetricsOptions"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineNetworkMetricsStatus) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkMetricsStatus"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineNetworkSample) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkSample"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
-func (in MachineNetworkSeries) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.MachineNetworkSeries"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -1013,6 +988,171 @@ func (in NodeProviderExecStatus) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in NodeProviderList) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoCapacityClaim) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoCapacityClaim"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoCapacityNodeType) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoCapacityNodeType"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoCapacityQuota) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoCapacityQuota"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoCapacityResult) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoCapacityResult"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoDiagnosticsCheck) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoDiagnosticsCheck"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoDiagnosticsIPBlock) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoDiagnosticsIPBlock"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoDiagnosticsMachines) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoDiagnosticsMachines"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoDiagnosticsResult) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoDiagnosticsResult"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoDiagnosticsSummary) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoDiagnosticsSummary"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineAlert) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineAlert"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineArgs) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineArgs"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineBIOS) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineBIOS"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineBMC) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineBMC"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineConsumer) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineConsumer"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineHealth) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineHealth"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineInstance) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineInstance"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineInterface) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineInterface"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineNodeClaim) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineNodeClaim"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineResult) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineResult"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineSuccess) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineSuccess"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoMachineUsedBy) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoMachineUsedBy"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoNodeClaimTraceResult) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoNodeClaimTraceResult"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoNodeClaimTraceStep) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoNodeClaimTraceStep"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoObject) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoObject"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoSiteInventoryGoneMachine) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoSiteInventoryGoneMachine"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoSiteInventoryInstanceType) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoSiteInventoryInstanceType"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoSiteInventoryMachine) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoSiteInventoryMachine"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoSiteInventoryResult) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoSiteInventoryResult"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoSiteInventorySync) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoSiteInventorySync"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoTenantArgs) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoTenantArgs"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoTenantResult) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoTenantResult"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in NodeProviderNICoTenantStep) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.NodeProviderNICoTenantStep"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -1763,6 +1903,16 @@ func (in StorageProfileStatus) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in StorageVolume) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StorageVolume"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in StorageVolumeCredentials) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StorageVolumeCredentials"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in StorageVolumeCredentialsList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.management.v1.StorageVolumeCredentialsList"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.

@@ -30,6 +30,8 @@ type Interface interface {
 	ClusterRoleTemplates() ClusterRoleTemplateInformer
 	// Configs returns a ConfigInformer.
 	Configs() ConfigInformer
+	// Connectors returns a ConnectorInformer.
+	Connectors() ConnectorInformer
 	// ConvertVirtualClusterConfigs returns a ConvertVirtualClusterConfigInformer.
 	ConvertVirtualClusterConfigs() ConvertVirtualClusterConfigInformer
 	// DirectClusterEndpointTokens returns a DirectClusterEndpointTokenInformer.
@@ -48,6 +50,8 @@ type Interface interface {
 	Machines() MachineInformer
 	// MachineConfigTemplates returns a MachineConfigTemplateInformer.
 	MachineConfigTemplates() MachineConfigTemplateInformer
+	// MachineGroupValidations returns a MachineGroupValidationInformer.
+	MachineGroupValidations() MachineGroupValidationInformer
 	// MachineValidationProfiles returns a MachineValidationProfileInformer.
 	MachineValidationProfiles() MachineValidationProfileInformer
 	// NetworkEnvironments returns a NetworkEnvironmentInformer.
@@ -194,6 +198,11 @@ func (v *version) Configs() ConfigInformer {
 	return &configInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
+// Connectors returns a ConnectorInformer.
+func (v *version) Connectors() ConnectorInformer {
+	return &connectorInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
+}
+
 // ConvertVirtualClusterConfigs returns a ConvertVirtualClusterConfigInformer.
 func (v *version) ConvertVirtualClusterConfigs() ConvertVirtualClusterConfigInformer {
 	return &convertVirtualClusterConfigInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
@@ -237,6 +246,11 @@ func (v *version) Machines() MachineInformer {
 // MachineConfigTemplates returns a MachineConfigTemplateInformer.
 func (v *version) MachineConfigTemplates() MachineConfigTemplateInformer {
 	return &machineConfigTemplateInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+}
+
+// MachineGroupValidations returns a MachineGroupValidationInformer.
+func (v *version) MachineGroupValidations() MachineGroupValidationInformer {
+	return &machineGroupValidationInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
 // MachineValidationProfiles returns a MachineValidationProfileInformer.

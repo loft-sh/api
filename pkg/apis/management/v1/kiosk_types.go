@@ -37,11 +37,17 @@ type KioskSpec struct {
 	License License `json:"license,omitempty"`
 
 	// autoscaling
-	NodeProviderCalculateCostResult     NodeProviderCalculateCostResult     `json:"nodeProviderCalculateCostResult,omitempty"`
-	NodeProviderTerraformValidateResult NodeProviderTerraformValidateResult `json:"nodeProviderTerraformValidateResult,omitempty"`
-	NodeProviderExecResult              NodeProviderExecResult              `json:"nodeProviderExecResult,omitempty"`
-	NodeClaimData                       NodeClaimData                       `json:"nodeClaimData,omitempty"`
-	NetworkEnvironmentData              NetworkEnvironmentData              `json:"networkEnvironmentData,omitempty"`
+	NodeProviderCalculateCostResult      NodeProviderCalculateCostResult      `json:"nodeProviderCalculateCostResult,omitempty"`
+	NodeProviderTerraformValidateResult  NodeProviderTerraformValidateResult  `json:"nodeProviderTerraformValidateResult,omitempty"`
+	NodeProviderExecResult               NodeProviderExecResult               `json:"nodeProviderExecResult,omitempty"`
+	NodeProviderNICoDiagnosticsResult    NodeProviderNICoDiagnosticsResult    `json:"nodeProviderNICoDiagnosticsResult,omitempty"`
+	NodeProviderNICoSiteInventoryResult  NodeProviderNICoSiteInventoryResult  `json:"nodeProviderNICoSiteInventoryResult,omitempty"`
+	NodeProviderNICoMachineResult        NodeProviderNICoMachineResult        `json:"nodeProviderNICoMachineResult,omitempty"`
+	NodeProviderNICoNodeClaimTraceResult NodeProviderNICoNodeClaimTraceResult `json:"nodeProviderNICoNodeClaimTraceResult,omitempty"`
+	NodeProviderNICoTenantResult         NodeProviderNICoTenantResult         `json:"nodeProviderNICoTenantResult,omitempty"`
+	NodeProviderNICoCapacityResult       NodeProviderNICoCapacityResult       `json:"nodeProviderNICoCapacityResult,omitempty"`
+	NodeClaimData                        NodeClaimData                        `json:"nodeClaimData,omitempty"`
+	NetworkEnvironmentData               NetworkEnvironmentData               `json:"networkEnvironmentData,omitempty"`
 }
 
 type KioskStatus struct {

@@ -932,6 +932,16 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}); err != nil {
 		return err
 	}
+	if err := s.AddGeneratedConversionFunc((*ConnectorStorageS3Spec)(nil), (*management.ConnectorStorageS3Spec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_ConnectorStorageS3Spec_To_management_ConnectorStorageS3Spec(a.(*ConnectorStorageS3Spec), b.(*management.ConnectorStorageS3Spec), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.ConnectorStorageS3Spec)(nil), (*ConnectorStorageS3Spec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_ConnectorStorageS3Spec_To_v1_ConnectorStorageS3Spec(a.(*management.ConnectorStorageS3Spec), b.(*ConnectorStorageS3Spec), scope)
+	}); err != nil {
+		return err
+	}
 	if err := s.AddGeneratedConversionFunc((*ConnectorStorageSpec)(nil), (*management.ConnectorStorageSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_v1_ConnectorStorageSpec_To_management_ConnectorStorageSpec(a.(*ConnectorStorageSpec), b.(*management.ConnectorStorageSpec), scope)
 	}); err != nil {
@@ -1492,43 +1502,43 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*MachineHealth)(nil), (*management.MachineHealth)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineHealth_To_management_MachineHealth(a.(*MachineHealth), b.(*management.MachineHealth), scope)
+	if err := s.AddGeneratedConversionFunc((*MachineGroupValidation)(nil), (*management.MachineGroupValidation)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineGroupValidation_To_management_MachineGroupValidation(a.(*MachineGroupValidation), b.(*management.MachineGroupValidation), scope)
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineHealth)(nil), (*MachineHealth)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineHealth_To_v1_MachineHealth(a.(*management.MachineHealth), b.(*MachineHealth), scope)
+	if err := s.AddGeneratedConversionFunc((*management.MachineGroupValidation)(nil), (*MachineGroupValidation)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineGroupValidation_To_v1_MachineGroupValidation(a.(*management.MachineGroupValidation), b.(*MachineGroupValidation), scope)
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*MachineHealthEvent)(nil), (*management.MachineHealthEvent)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineHealthEvent_To_management_MachineHealthEvent(a.(*MachineHealthEvent), b.(*management.MachineHealthEvent), scope)
+	if err := s.AddGeneratedConversionFunc((*MachineGroupValidationList)(nil), (*management.MachineGroupValidationList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineGroupValidationList_To_management_MachineGroupValidationList(a.(*MachineGroupValidationList), b.(*management.MachineGroupValidationList), scope)
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineHealthEvent)(nil), (*MachineHealthEvent)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineHealthEvent_To_v1_MachineHealthEvent(a.(*management.MachineHealthEvent), b.(*MachineHealthEvent), scope)
+	if err := s.AddGeneratedConversionFunc((*management.MachineGroupValidationList)(nil), (*MachineGroupValidationList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineGroupValidationList_To_v1_MachineGroupValidationList(a.(*management.MachineGroupValidationList), b.(*MachineGroupValidationList), scope)
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*MachineHealthList)(nil), (*management.MachineHealthList)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineHealthList_To_management_MachineHealthList(a.(*MachineHealthList), b.(*management.MachineHealthList), scope)
+	if err := s.AddGeneratedConversionFunc((*MachineGroupValidationSpec)(nil), (*management.MachineGroupValidationSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineGroupValidationSpec_To_management_MachineGroupValidationSpec(a.(*MachineGroupValidationSpec), b.(*management.MachineGroupValidationSpec), scope)
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineHealthList)(nil), (*MachineHealthList)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineHealthList_To_v1_MachineHealthList(a.(*management.MachineHealthList), b.(*MachineHealthList), scope)
+	if err := s.AddGeneratedConversionFunc((*management.MachineGroupValidationSpec)(nil), (*MachineGroupValidationSpec)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineGroupValidationSpec_To_v1_MachineGroupValidationSpec(a.(*management.MachineGroupValidationSpec), b.(*MachineGroupValidationSpec), scope)
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*MachineHealthStatus)(nil), (*management.MachineHealthStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineHealthStatus_To_management_MachineHealthStatus(a.(*MachineHealthStatus), b.(*management.MachineHealthStatus), scope)
+	if err := s.AddGeneratedConversionFunc((*MachineGroupValidationStatus)(nil), (*management.MachineGroupValidationStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_MachineGroupValidationStatus_To_management_MachineGroupValidationStatus(a.(*MachineGroupValidationStatus), b.(*management.MachineGroupValidationStatus), scope)
 	}); err != nil {
 		return err
 	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineHealthStatus)(nil), (*MachineHealthStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineHealthStatus_To_v1_MachineHealthStatus(a.(*management.MachineHealthStatus), b.(*MachineHealthStatus), scope)
+	if err := s.AddGeneratedConversionFunc((*management.MachineGroupValidationStatus)(nil), (*MachineGroupValidationStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_MachineGroupValidationStatus_To_v1_MachineGroupValidationStatus(a.(*management.MachineGroupValidationStatus), b.(*MachineGroupValidationStatus), scope)
 	}); err != nil {
 		return err
 	}
@@ -1539,66 +1549,6 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.MachineList)(nil), (*MachineList)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_MachineList_To_v1_MachineList(a.(*management.MachineList), b.(*MachineList), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*MachineNetworkMetrics)(nil), (*management.MachineNetworkMetrics)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics(a.(*MachineNetworkMetrics), b.(*management.MachineNetworkMetrics), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkMetrics)(nil), (*MachineNetworkMetrics)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics(a.(*management.MachineNetworkMetrics), b.(*MachineNetworkMetrics), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*MachineNetworkMetricsList)(nil), (*management.MachineNetworkMetricsList)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList(a.(*MachineNetworkMetricsList), b.(*management.MachineNetworkMetricsList), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkMetricsList)(nil), (*MachineNetworkMetricsList)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList(a.(*management.MachineNetworkMetricsList), b.(*MachineNetworkMetricsList), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*MachineNetworkMetricsOptions)(nil), (*management.MachineNetworkMetricsOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions(a.(*MachineNetworkMetricsOptions), b.(*management.MachineNetworkMetricsOptions), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkMetricsOptions)(nil), (*MachineNetworkMetricsOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions(a.(*management.MachineNetworkMetricsOptions), b.(*MachineNetworkMetricsOptions), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*MachineNetworkMetricsStatus)(nil), (*management.MachineNetworkMetricsStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(a.(*MachineNetworkMetricsStatus), b.(*management.MachineNetworkMetricsStatus), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkMetricsStatus)(nil), (*MachineNetworkMetricsStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(a.(*management.MachineNetworkMetricsStatus), b.(*MachineNetworkMetricsStatus), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*MachineNetworkSample)(nil), (*management.MachineNetworkSample)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineNetworkSample_To_management_MachineNetworkSample(a.(*MachineNetworkSample), b.(*management.MachineNetworkSample), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkSample)(nil), (*MachineNetworkSample)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineNetworkSample_To_v1_MachineNetworkSample(a.(*management.MachineNetworkSample), b.(*MachineNetworkSample), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*MachineNetworkSeries)(nil), (*management.MachineNetworkSeries)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries(a.(*MachineNetworkSeries), b.(*management.MachineNetworkSeries), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*management.MachineNetworkSeries)(nil), (*MachineNetworkSeries)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries(a.(*management.MachineNetworkSeries), b.(*MachineNetworkSeries), scope)
 	}); err != nil {
 		return err
 	}
@@ -2029,6 +1979,316 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*management.NodeProviderList)(nil), (*NodeProviderList)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_management_NodeProviderList_To_v1_NodeProviderList(a.(*management.NodeProviderList), b.(*NodeProviderList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoCapacityClaim)(nil), (*management.NodeProviderNICoCapacityClaim)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoCapacityClaim_To_management_NodeProviderNICoCapacityClaim(a.(*NodeProviderNICoCapacityClaim), b.(*management.NodeProviderNICoCapacityClaim), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoCapacityClaim)(nil), (*NodeProviderNICoCapacityClaim)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoCapacityClaim_To_v1_NodeProviderNICoCapacityClaim(a.(*management.NodeProviderNICoCapacityClaim), b.(*NodeProviderNICoCapacityClaim), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoCapacityNodeType)(nil), (*management.NodeProviderNICoCapacityNodeType)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoCapacityNodeType_To_management_NodeProviderNICoCapacityNodeType(a.(*NodeProviderNICoCapacityNodeType), b.(*management.NodeProviderNICoCapacityNodeType), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoCapacityNodeType)(nil), (*NodeProviderNICoCapacityNodeType)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoCapacityNodeType_To_v1_NodeProviderNICoCapacityNodeType(a.(*management.NodeProviderNICoCapacityNodeType), b.(*NodeProviderNICoCapacityNodeType), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoCapacityQuota)(nil), (*management.NodeProviderNICoCapacityQuota)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoCapacityQuota_To_management_NodeProviderNICoCapacityQuota(a.(*NodeProviderNICoCapacityQuota), b.(*management.NodeProviderNICoCapacityQuota), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoCapacityQuota)(nil), (*NodeProviderNICoCapacityQuota)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoCapacityQuota_To_v1_NodeProviderNICoCapacityQuota(a.(*management.NodeProviderNICoCapacityQuota), b.(*NodeProviderNICoCapacityQuota), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoCapacityResult)(nil), (*management.NodeProviderNICoCapacityResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoCapacityResult_To_management_NodeProviderNICoCapacityResult(a.(*NodeProviderNICoCapacityResult), b.(*management.NodeProviderNICoCapacityResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoCapacityResult)(nil), (*NodeProviderNICoCapacityResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoCapacityResult_To_v1_NodeProviderNICoCapacityResult(a.(*management.NodeProviderNICoCapacityResult), b.(*NodeProviderNICoCapacityResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoDiagnosticsCheck)(nil), (*management.NodeProviderNICoDiagnosticsCheck)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoDiagnosticsCheck_To_management_NodeProviderNICoDiagnosticsCheck(a.(*NodeProviderNICoDiagnosticsCheck), b.(*management.NodeProviderNICoDiagnosticsCheck), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoDiagnosticsCheck)(nil), (*NodeProviderNICoDiagnosticsCheck)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoDiagnosticsCheck_To_v1_NodeProviderNICoDiagnosticsCheck(a.(*management.NodeProviderNICoDiagnosticsCheck), b.(*NodeProviderNICoDiagnosticsCheck), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoDiagnosticsIPBlock)(nil), (*management.NodeProviderNICoDiagnosticsIPBlock)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoDiagnosticsIPBlock_To_management_NodeProviderNICoDiagnosticsIPBlock(a.(*NodeProviderNICoDiagnosticsIPBlock), b.(*management.NodeProviderNICoDiagnosticsIPBlock), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoDiagnosticsIPBlock)(nil), (*NodeProviderNICoDiagnosticsIPBlock)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoDiagnosticsIPBlock_To_v1_NodeProviderNICoDiagnosticsIPBlock(a.(*management.NodeProviderNICoDiagnosticsIPBlock), b.(*NodeProviderNICoDiagnosticsIPBlock), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoDiagnosticsMachines)(nil), (*management.NodeProviderNICoDiagnosticsMachines)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoDiagnosticsMachines_To_management_NodeProviderNICoDiagnosticsMachines(a.(*NodeProviderNICoDiagnosticsMachines), b.(*management.NodeProviderNICoDiagnosticsMachines), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoDiagnosticsMachines)(nil), (*NodeProviderNICoDiagnosticsMachines)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoDiagnosticsMachines_To_v1_NodeProviderNICoDiagnosticsMachines(a.(*management.NodeProviderNICoDiagnosticsMachines), b.(*NodeProviderNICoDiagnosticsMachines), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoDiagnosticsResult)(nil), (*management.NodeProviderNICoDiagnosticsResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoDiagnosticsResult_To_management_NodeProviderNICoDiagnosticsResult(a.(*NodeProviderNICoDiagnosticsResult), b.(*management.NodeProviderNICoDiagnosticsResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoDiagnosticsResult)(nil), (*NodeProviderNICoDiagnosticsResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoDiagnosticsResult_To_v1_NodeProviderNICoDiagnosticsResult(a.(*management.NodeProviderNICoDiagnosticsResult), b.(*NodeProviderNICoDiagnosticsResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoDiagnosticsSummary)(nil), (*management.NodeProviderNICoDiagnosticsSummary)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoDiagnosticsSummary_To_management_NodeProviderNICoDiagnosticsSummary(a.(*NodeProviderNICoDiagnosticsSummary), b.(*management.NodeProviderNICoDiagnosticsSummary), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoDiagnosticsSummary)(nil), (*NodeProviderNICoDiagnosticsSummary)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoDiagnosticsSummary_To_v1_NodeProviderNICoDiagnosticsSummary(a.(*management.NodeProviderNICoDiagnosticsSummary), b.(*NodeProviderNICoDiagnosticsSummary), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineAlert)(nil), (*management.NodeProviderNICoMachineAlert)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineAlert_To_management_NodeProviderNICoMachineAlert(a.(*NodeProviderNICoMachineAlert), b.(*management.NodeProviderNICoMachineAlert), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineAlert)(nil), (*NodeProviderNICoMachineAlert)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineAlert_To_v1_NodeProviderNICoMachineAlert(a.(*management.NodeProviderNICoMachineAlert), b.(*NodeProviderNICoMachineAlert), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineBIOS)(nil), (*management.NodeProviderNICoMachineBIOS)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineBIOS_To_management_NodeProviderNICoMachineBIOS(a.(*NodeProviderNICoMachineBIOS), b.(*management.NodeProviderNICoMachineBIOS), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineBIOS)(nil), (*NodeProviderNICoMachineBIOS)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineBIOS_To_v1_NodeProviderNICoMachineBIOS(a.(*management.NodeProviderNICoMachineBIOS), b.(*NodeProviderNICoMachineBIOS), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineBMC)(nil), (*management.NodeProviderNICoMachineBMC)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineBMC_To_management_NodeProviderNICoMachineBMC(a.(*NodeProviderNICoMachineBMC), b.(*management.NodeProviderNICoMachineBMC), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineBMC)(nil), (*NodeProviderNICoMachineBMC)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineBMC_To_v1_NodeProviderNICoMachineBMC(a.(*management.NodeProviderNICoMachineBMC), b.(*NodeProviderNICoMachineBMC), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineConsumer)(nil), (*management.NodeProviderNICoMachineConsumer)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineConsumer_To_management_NodeProviderNICoMachineConsumer(a.(*NodeProviderNICoMachineConsumer), b.(*management.NodeProviderNICoMachineConsumer), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineConsumer)(nil), (*NodeProviderNICoMachineConsumer)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineConsumer_To_v1_NodeProviderNICoMachineConsumer(a.(*management.NodeProviderNICoMachineConsumer), b.(*NodeProviderNICoMachineConsumer), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineHealth)(nil), (*management.NodeProviderNICoMachineHealth)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineHealth_To_management_NodeProviderNICoMachineHealth(a.(*NodeProviderNICoMachineHealth), b.(*management.NodeProviderNICoMachineHealth), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineHealth)(nil), (*NodeProviderNICoMachineHealth)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineHealth_To_v1_NodeProviderNICoMachineHealth(a.(*management.NodeProviderNICoMachineHealth), b.(*NodeProviderNICoMachineHealth), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineInstance)(nil), (*management.NodeProviderNICoMachineInstance)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineInstance_To_management_NodeProviderNICoMachineInstance(a.(*NodeProviderNICoMachineInstance), b.(*management.NodeProviderNICoMachineInstance), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineInstance)(nil), (*NodeProviderNICoMachineInstance)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineInstance_To_v1_NodeProviderNICoMachineInstance(a.(*management.NodeProviderNICoMachineInstance), b.(*NodeProviderNICoMachineInstance), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineInterface)(nil), (*management.NodeProviderNICoMachineInterface)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineInterface_To_management_NodeProviderNICoMachineInterface(a.(*NodeProviderNICoMachineInterface), b.(*management.NodeProviderNICoMachineInterface), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineInterface)(nil), (*NodeProviderNICoMachineInterface)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineInterface_To_v1_NodeProviderNICoMachineInterface(a.(*management.NodeProviderNICoMachineInterface), b.(*NodeProviderNICoMachineInterface), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineNodeClaim)(nil), (*management.NodeProviderNICoMachineNodeClaim)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineNodeClaim_To_management_NodeProviderNICoMachineNodeClaim(a.(*NodeProviderNICoMachineNodeClaim), b.(*management.NodeProviderNICoMachineNodeClaim), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineNodeClaim)(nil), (*NodeProviderNICoMachineNodeClaim)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineNodeClaim_To_v1_NodeProviderNICoMachineNodeClaim(a.(*management.NodeProviderNICoMachineNodeClaim), b.(*NodeProviderNICoMachineNodeClaim), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineResult)(nil), (*management.NodeProviderNICoMachineResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineResult_To_management_NodeProviderNICoMachineResult(a.(*NodeProviderNICoMachineResult), b.(*management.NodeProviderNICoMachineResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineResult)(nil), (*NodeProviderNICoMachineResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineResult_To_v1_NodeProviderNICoMachineResult(a.(*management.NodeProviderNICoMachineResult), b.(*NodeProviderNICoMachineResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineStatus)(nil), (*management.NodeProviderNICoMachineStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineStatus_To_management_NodeProviderNICoMachineStatus(a.(*NodeProviderNICoMachineStatus), b.(*management.NodeProviderNICoMachineStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineStatus)(nil), (*NodeProviderNICoMachineStatus)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineStatus_To_v1_NodeProviderNICoMachineStatus(a.(*management.NodeProviderNICoMachineStatus), b.(*NodeProviderNICoMachineStatus), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineSuccess)(nil), (*management.NodeProviderNICoMachineSuccess)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineSuccess_To_management_NodeProviderNICoMachineSuccess(a.(*NodeProviderNICoMachineSuccess), b.(*management.NodeProviderNICoMachineSuccess), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineSuccess)(nil), (*NodeProviderNICoMachineSuccess)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineSuccess_To_v1_NodeProviderNICoMachineSuccess(a.(*management.NodeProviderNICoMachineSuccess), b.(*NodeProviderNICoMachineSuccess), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoMachineUsedBy)(nil), (*management.NodeProviderNICoMachineUsedBy)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoMachineUsedBy_To_management_NodeProviderNICoMachineUsedBy(a.(*NodeProviderNICoMachineUsedBy), b.(*management.NodeProviderNICoMachineUsedBy), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoMachineUsedBy)(nil), (*NodeProviderNICoMachineUsedBy)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoMachineUsedBy_To_v1_NodeProviderNICoMachineUsedBy(a.(*management.NodeProviderNICoMachineUsedBy), b.(*NodeProviderNICoMachineUsedBy), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoNodeClaimTraceResult)(nil), (*management.NodeProviderNICoNodeClaimTraceResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoNodeClaimTraceResult_To_management_NodeProviderNICoNodeClaimTraceResult(a.(*NodeProviderNICoNodeClaimTraceResult), b.(*management.NodeProviderNICoNodeClaimTraceResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoNodeClaimTraceResult)(nil), (*NodeProviderNICoNodeClaimTraceResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoNodeClaimTraceResult_To_v1_NodeProviderNICoNodeClaimTraceResult(a.(*management.NodeProviderNICoNodeClaimTraceResult), b.(*NodeProviderNICoNodeClaimTraceResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoNodeClaimTraceStep)(nil), (*management.NodeProviderNICoNodeClaimTraceStep)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoNodeClaimTraceStep_To_management_NodeProviderNICoNodeClaimTraceStep(a.(*NodeProviderNICoNodeClaimTraceStep), b.(*management.NodeProviderNICoNodeClaimTraceStep), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoNodeClaimTraceStep)(nil), (*NodeProviderNICoNodeClaimTraceStep)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoNodeClaimTraceStep_To_v1_NodeProviderNICoNodeClaimTraceStep(a.(*management.NodeProviderNICoNodeClaimTraceStep), b.(*NodeProviderNICoNodeClaimTraceStep), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoObject)(nil), (*management.NodeProviderNICoObject)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoObject_To_management_NodeProviderNICoObject(a.(*NodeProviderNICoObject), b.(*management.NodeProviderNICoObject), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoObject)(nil), (*NodeProviderNICoObject)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoObject_To_v1_NodeProviderNICoObject(a.(*management.NodeProviderNICoObject), b.(*NodeProviderNICoObject), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoSiteInventoryGoneMachine)(nil), (*management.NodeProviderNICoSiteInventoryGoneMachine)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoSiteInventoryGoneMachine_To_management_NodeProviderNICoSiteInventoryGoneMachine(a.(*NodeProviderNICoSiteInventoryGoneMachine), b.(*management.NodeProviderNICoSiteInventoryGoneMachine), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoSiteInventoryGoneMachine)(nil), (*NodeProviderNICoSiteInventoryGoneMachine)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoSiteInventoryGoneMachine_To_v1_NodeProviderNICoSiteInventoryGoneMachine(a.(*management.NodeProviderNICoSiteInventoryGoneMachine), b.(*NodeProviderNICoSiteInventoryGoneMachine), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoSiteInventoryInstanceType)(nil), (*management.NodeProviderNICoSiteInventoryInstanceType)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoSiteInventoryInstanceType_To_management_NodeProviderNICoSiteInventoryInstanceType(a.(*NodeProviderNICoSiteInventoryInstanceType), b.(*management.NodeProviderNICoSiteInventoryInstanceType), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoSiteInventoryInstanceType)(nil), (*NodeProviderNICoSiteInventoryInstanceType)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoSiteInventoryInstanceType_To_v1_NodeProviderNICoSiteInventoryInstanceType(a.(*management.NodeProviderNICoSiteInventoryInstanceType), b.(*NodeProviderNICoSiteInventoryInstanceType), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoSiteInventoryMachine)(nil), (*management.NodeProviderNICoSiteInventoryMachine)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoSiteInventoryMachine_To_management_NodeProviderNICoSiteInventoryMachine(a.(*NodeProviderNICoSiteInventoryMachine), b.(*management.NodeProviderNICoSiteInventoryMachine), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoSiteInventoryMachine)(nil), (*NodeProviderNICoSiteInventoryMachine)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoSiteInventoryMachine_To_v1_NodeProviderNICoSiteInventoryMachine(a.(*management.NodeProviderNICoSiteInventoryMachine), b.(*NodeProviderNICoSiteInventoryMachine), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoSiteInventoryResult)(nil), (*management.NodeProviderNICoSiteInventoryResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoSiteInventoryResult_To_management_NodeProviderNICoSiteInventoryResult(a.(*NodeProviderNICoSiteInventoryResult), b.(*management.NodeProviderNICoSiteInventoryResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoSiteInventoryResult)(nil), (*NodeProviderNICoSiteInventoryResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoSiteInventoryResult_To_v1_NodeProviderNICoSiteInventoryResult(a.(*management.NodeProviderNICoSiteInventoryResult), b.(*NodeProviderNICoSiteInventoryResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoSiteInventorySync)(nil), (*management.NodeProviderNICoSiteInventorySync)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoSiteInventorySync_To_management_NodeProviderNICoSiteInventorySync(a.(*NodeProviderNICoSiteInventorySync), b.(*management.NodeProviderNICoSiteInventorySync), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoSiteInventorySync)(nil), (*NodeProviderNICoSiteInventorySync)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoSiteInventorySync_To_v1_NodeProviderNICoSiteInventorySync(a.(*management.NodeProviderNICoSiteInventorySync), b.(*NodeProviderNICoSiteInventorySync), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoTenantResult)(nil), (*management.NodeProviderNICoTenantResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoTenantResult_To_management_NodeProviderNICoTenantResult(a.(*NodeProviderNICoTenantResult), b.(*management.NodeProviderNICoTenantResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoTenantResult)(nil), (*NodeProviderNICoTenantResult)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoTenantResult_To_v1_NodeProviderNICoTenantResult(a.(*management.NodeProviderNICoTenantResult), b.(*NodeProviderNICoTenantResult), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*NodeProviderNICoTenantStep)(nil), (*management.NodeProviderNICoTenantStep)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_NodeProviderNICoTenantStep_To_management_NodeProviderNICoTenantStep(a.(*NodeProviderNICoTenantStep), b.(*management.NodeProviderNICoTenantStep), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.NodeProviderNICoTenantStep)(nil), (*NodeProviderNICoTenantStep)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_NodeProviderNICoTenantStep_To_v1_NodeProviderNICoTenantStep(a.(*management.NodeProviderNICoTenantStep), b.(*NodeProviderNICoTenantStep), scope)
 	}); err != nil {
 		return err
 	}
@@ -3522,6 +3782,26 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}); err != nil {
 		return err
 	}
+	if err := s.AddGeneratedConversionFunc((*StorageVolumeCredentials)(nil), (*management.StorageVolumeCredentials)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_StorageVolumeCredentials_To_management_StorageVolumeCredentials(a.(*StorageVolumeCredentials), b.(*management.StorageVolumeCredentials), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.StorageVolumeCredentials)(nil), (*StorageVolumeCredentials)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_StorageVolumeCredentials_To_v1_StorageVolumeCredentials(a.(*management.StorageVolumeCredentials), b.(*StorageVolumeCredentials), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*StorageVolumeCredentialsList)(nil), (*management.StorageVolumeCredentialsList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_v1_StorageVolumeCredentialsList_To_management_StorageVolumeCredentialsList(a.(*StorageVolumeCredentialsList), b.(*management.StorageVolumeCredentialsList), scope)
+	}); err != nil {
+		return err
+	}
+	if err := s.AddGeneratedConversionFunc((*management.StorageVolumeCredentialsList)(nil), (*StorageVolumeCredentialsList)(nil), func(a, b interface{}, scope conversion.Scope) error {
+		return Convert_management_StorageVolumeCredentialsList_To_v1_StorageVolumeCredentialsList(a.(*management.StorageVolumeCredentialsList), b.(*StorageVolumeCredentialsList), scope)
+	}); err != nil {
+		return err
+	}
 	if err := s.AddGeneratedConversionFunc((*StorageVolumeList)(nil), (*management.StorageVolumeList)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_v1_StorageVolumeList_To_management_StorageVolumeList(a.(*StorageVolumeList), b.(*management.StorageVolumeList), scope)
 	}); err != nil {
@@ -4784,11 +5064,6 @@ func RegisterConversions(s *runtime.Scheme) error {
 	}
 	if err := s.AddGeneratedConversionFunc((*url.Values)(nil), (*ConsoleOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
 		return Convert_url_Values_To_v1_ConsoleOptions(a.(*url.Values), b.(*ConsoleOptions), scope)
-	}); err != nil {
-		return err
-	}
-	if err := s.AddGeneratedConversionFunc((*url.Values)(nil), (*MachineNetworkMetricsOptions)(nil), func(a, b interface{}, scope conversion.Scope) error {
-		return Convert_url_Values_To_v1_MachineNetworkMetricsOptions(a.(*url.Values), b.(*MachineNetworkMetricsOptions), scope)
 	}); err != nil {
 		return err
 	}
@@ -7213,6 +7488,28 @@ func Convert_management_ConnectorStatus_To_v1_ConnectorStatus(in *management.Con
 	return autoConvert_management_ConnectorStatus_To_v1_ConnectorStatus(in, out, s)
 }
 
+func autoConvert_v1_ConnectorStorageS3Spec_To_management_ConnectorStorageS3Spec(in *ConnectorStorageS3Spec, out *management.ConnectorStorageS3Spec, s conversion.Scope) error {
+	out.Endpoint = in.Endpoint
+	out.CAData = in.CAData
+	return nil
+}
+
+// Convert_v1_ConnectorStorageS3Spec_To_management_ConnectorStorageS3Spec is an autogenerated conversion function.
+func Convert_v1_ConnectorStorageS3Spec_To_management_ConnectorStorageS3Spec(in *ConnectorStorageS3Spec, out *management.ConnectorStorageS3Spec, s conversion.Scope) error {
+	return autoConvert_v1_ConnectorStorageS3Spec_To_management_ConnectorStorageS3Spec(in, out, s)
+}
+
+func autoConvert_management_ConnectorStorageS3Spec_To_v1_ConnectorStorageS3Spec(in *management.ConnectorStorageS3Spec, out *ConnectorStorageS3Spec, s conversion.Scope) error {
+	out.Endpoint = in.Endpoint
+	out.CAData = in.CAData
+	return nil
+}
+
+// Convert_management_ConnectorStorageS3Spec_To_v1_ConnectorStorageS3Spec is an autogenerated conversion function.
+func Convert_management_ConnectorStorageS3Spec_To_v1_ConnectorStorageS3Spec(in *management.ConnectorStorageS3Spec, out *ConnectorStorageS3Spec, s conversion.Scope) error {
+	return autoConvert_management_ConnectorStorageS3Spec_To_v1_ConnectorStorageS3Spec(in, out, s)
+}
+
 func autoConvert_v1_ConnectorStorageSpec_To_management_ConnectorStorageSpec(in *ConnectorStorageSpec, out *management.ConnectorStorageSpec, s conversion.Scope) error {
 	out.Provider = management.StorageConnectorProvider(in.Provider)
 	out.Weka = (*management.ConnectorStorageWekaSpec)(unsafe.Pointer(in.Weka))
@@ -7247,6 +7544,7 @@ func autoConvert_v1_ConnectorStorageVastSpec_To_management_ConnectorStorageVastS
 	out.VIPRange = in.VIPRange
 	out.VIPSubnetCIDR = in.VIPSubnetCIDR
 	out.VIPsPerPool = in.VIPsPerPool
+	out.S3 = (*management.ConnectorStorageS3Spec)(unsafe.Pointer(in.S3))
 	return nil
 }
 
@@ -7265,6 +7563,7 @@ func autoConvert_management_ConnectorStorageVastSpec_To_v1_ConnectorStorageVastS
 	out.VIPRange = in.VIPRange
 	out.VIPSubnetCIDR = in.VIPSubnetCIDR
 	out.VIPsPerPool = in.VIPsPerPool
+	out.S3 = (*ConnectorStorageS3Spec)(unsafe.Pointer(in.S3))
 	return nil
 }
 
@@ -7323,6 +7622,7 @@ func autoConvert_v1_ConnectorStorageWekaSpec_To_management_ConnectorStorageWekaS
 	out.CAData = in.CAData
 	out.TenantPrefix = in.TenantPrefix
 	out.Client = (*management.ConnectorStorageWekaClientSpec)(unsafe.Pointer(in.Client))
+	out.S3 = (*management.ConnectorStorageS3Spec)(unsafe.Pointer(in.S3))
 	return nil
 }
 
@@ -7339,6 +7639,7 @@ func autoConvert_management_ConnectorStorageWekaSpec_To_v1_ConnectorStorageWekaS
 	out.CAData = in.CAData
 	out.TenantPrefix = in.TenantPrefix
 	out.Client = (*ConnectorStorageWekaClientSpec)(unsafe.Pointer(in.Client))
+	out.S3 = (*ConnectorStorageS3Spec)(unsafe.Pointer(in.S3))
 	return nil
 }
 
@@ -8165,6 +8466,24 @@ func autoConvert_v1_KioskSpec_To_management_KioskSpec(in *KioskSpec, out *manage
 	if err := Convert_v1_NodeProviderExecResult_To_management_NodeProviderExecResult(&in.NodeProviderExecResult, &out.NodeProviderExecResult, s); err != nil {
 		return err
 	}
+	if err := Convert_v1_NodeProviderNICoDiagnosticsResult_To_management_NodeProviderNICoDiagnosticsResult(&in.NodeProviderNICoDiagnosticsResult, &out.NodeProviderNICoDiagnosticsResult, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_NodeProviderNICoSiteInventoryResult_To_management_NodeProviderNICoSiteInventoryResult(&in.NodeProviderNICoSiteInventoryResult, &out.NodeProviderNICoSiteInventoryResult, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_NodeProviderNICoMachineResult_To_management_NodeProviderNICoMachineResult(&in.NodeProviderNICoMachineResult, &out.NodeProviderNICoMachineResult, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_NodeProviderNICoNodeClaimTraceResult_To_management_NodeProviderNICoNodeClaimTraceResult(&in.NodeProviderNICoNodeClaimTraceResult, &out.NodeProviderNICoNodeClaimTraceResult, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_NodeProviderNICoTenantResult_To_management_NodeProviderNICoTenantResult(&in.NodeProviderNICoTenantResult, &out.NodeProviderNICoTenantResult, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_NodeProviderNICoCapacityResult_To_management_NodeProviderNICoCapacityResult(&in.NodeProviderNICoCapacityResult, &out.NodeProviderNICoCapacityResult, s); err != nil {
+		return err
+	}
 	if err := Convert_v1_NodeClaimData_To_management_NodeClaimData(&in.NodeClaimData, &out.NodeClaimData, s); err != nil {
 		return err
 	}
@@ -8194,6 +8513,24 @@ func autoConvert_management_KioskSpec_To_v1_KioskSpec(in *management.KioskSpec, 
 		return err
 	}
 	if err := Convert_management_NodeProviderExecResult_To_v1_NodeProviderExecResult(&in.NodeProviderExecResult, &out.NodeProviderExecResult, s); err != nil {
+		return err
+	}
+	if err := Convert_management_NodeProviderNICoDiagnosticsResult_To_v1_NodeProviderNICoDiagnosticsResult(&in.NodeProviderNICoDiagnosticsResult, &out.NodeProviderNICoDiagnosticsResult, s); err != nil {
+		return err
+	}
+	if err := Convert_management_NodeProviderNICoSiteInventoryResult_To_v1_NodeProviderNICoSiteInventoryResult(&in.NodeProviderNICoSiteInventoryResult, &out.NodeProviderNICoSiteInventoryResult, s); err != nil {
+		return err
+	}
+	if err := Convert_management_NodeProviderNICoMachineResult_To_v1_NodeProviderNICoMachineResult(&in.NodeProviderNICoMachineResult, &out.NodeProviderNICoMachineResult, s); err != nil {
+		return err
+	}
+	if err := Convert_management_NodeProviderNICoNodeClaimTraceResult_To_v1_NodeProviderNICoNodeClaimTraceResult(&in.NodeProviderNICoNodeClaimTraceResult, &out.NodeProviderNICoNodeClaimTraceResult, s); err != nil {
+		return err
+	}
+	if err := Convert_management_NodeProviderNICoTenantResult_To_v1_NodeProviderNICoTenantResult(&in.NodeProviderNICoTenantResult, &out.NodeProviderNICoTenantResult, s); err != nil {
+		return err
+	}
+	if err := Convert_management_NodeProviderNICoCapacityResult_To_v1_NodeProviderNICoCapacityResult(&in.NodeProviderNICoCapacityResult, &out.NodeProviderNICoCapacityResult, s); err != nil {
 		return err
 	}
 	if err := Convert_management_NodeClaimData_To_v1_NodeClaimData(&in.NodeClaimData, &out.NodeClaimData, s); err != nil {
@@ -8684,114 +9021,98 @@ func Convert_management_MachineConsoleList_To_v1_MachineConsoleList(in *manageme
 	return autoConvert_management_MachineConsoleList_To_v1_MachineConsoleList(in, out, s)
 }
 
-func autoConvert_v1_MachineHealth_To_management_MachineHealth(in *MachineHealth, out *management.MachineHealth, s conversion.Scope) error {
+func autoConvert_v1_MachineGroupValidation_To_management_MachineGroupValidation(in *MachineGroupValidation, out *management.MachineGroupValidation, s conversion.Scope) error {
 	out.ObjectMeta = in.ObjectMeta
-	if err := Convert_v1_MachineHealthStatus_To_management_MachineHealthStatus(&in.Status, &out.Status, s); err != nil {
+	if err := Convert_v1_MachineGroupValidationSpec_To_management_MachineGroupValidationSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_v1_MachineGroupValidationStatus_To_management_MachineGroupValidationStatus(&in.Status, &out.Status, s); err != nil {
 		return err
 	}
 	return nil
 }
 
-// Convert_v1_MachineHealth_To_management_MachineHealth is an autogenerated conversion function.
-func Convert_v1_MachineHealth_To_management_MachineHealth(in *MachineHealth, out *management.MachineHealth, s conversion.Scope) error {
-	return autoConvert_v1_MachineHealth_To_management_MachineHealth(in, out, s)
+// Convert_v1_MachineGroupValidation_To_management_MachineGroupValidation is an autogenerated conversion function.
+func Convert_v1_MachineGroupValidation_To_management_MachineGroupValidation(in *MachineGroupValidation, out *management.MachineGroupValidation, s conversion.Scope) error {
+	return autoConvert_v1_MachineGroupValidation_To_management_MachineGroupValidation(in, out, s)
 }
 
-func autoConvert_management_MachineHealth_To_v1_MachineHealth(in *management.MachineHealth, out *MachineHealth, s conversion.Scope) error {
+func autoConvert_management_MachineGroupValidation_To_v1_MachineGroupValidation(in *management.MachineGroupValidation, out *MachineGroupValidation, s conversion.Scope) error {
 	out.ObjectMeta = in.ObjectMeta
-	if err := Convert_management_MachineHealthStatus_To_v1_MachineHealthStatus(&in.Status, &out.Status, s); err != nil {
+	if err := Convert_management_MachineGroupValidationSpec_To_v1_MachineGroupValidationSpec(&in.Spec, &out.Spec, s); err != nil {
+		return err
+	}
+	if err := Convert_management_MachineGroupValidationStatus_To_v1_MachineGroupValidationStatus(&in.Status, &out.Status, s); err != nil {
 		return err
 	}
 	return nil
 }
 
-// Convert_management_MachineHealth_To_v1_MachineHealth is an autogenerated conversion function.
-func Convert_management_MachineHealth_To_v1_MachineHealth(in *management.MachineHealth, out *MachineHealth, s conversion.Scope) error {
-	return autoConvert_management_MachineHealth_To_v1_MachineHealth(in, out, s)
+// Convert_management_MachineGroupValidation_To_v1_MachineGroupValidation is an autogenerated conversion function.
+func Convert_management_MachineGroupValidation_To_v1_MachineGroupValidation(in *management.MachineGroupValidation, out *MachineGroupValidation, s conversion.Scope) error {
+	return autoConvert_management_MachineGroupValidation_To_v1_MachineGroupValidation(in, out, s)
 }
 
-func autoConvert_v1_MachineHealthEvent_To_management_MachineHealthEvent(in *MachineHealthEvent, out *management.MachineHealthEvent, s conversion.Scope) error {
-	out.Source = in.Source
-	out.Time = (*metav1.Time)(unsafe.Pointer(in.Time))
-	out.Type = in.Type
-	out.Severity = in.Severity
-	out.Machine = in.Machine
-	out.Reason = in.Reason
-	out.Component = in.Component
-	out.Message = in.Message
-	out.Classifications = *(*[]string)(unsafe.Pointer(&in.Classifications))
-	return nil
-}
-
-// Convert_v1_MachineHealthEvent_To_management_MachineHealthEvent is an autogenerated conversion function.
-func Convert_v1_MachineHealthEvent_To_management_MachineHealthEvent(in *MachineHealthEvent, out *management.MachineHealthEvent, s conversion.Scope) error {
-	return autoConvert_v1_MachineHealthEvent_To_management_MachineHealthEvent(in, out, s)
-}
-
-func autoConvert_management_MachineHealthEvent_To_v1_MachineHealthEvent(in *management.MachineHealthEvent, out *MachineHealthEvent, s conversion.Scope) error {
-	out.Source = in.Source
-	out.Time = (*metav1.Time)(unsafe.Pointer(in.Time))
-	out.Type = in.Type
-	out.Severity = in.Severity
-	out.Machine = in.Machine
-	out.Reason = in.Reason
-	out.Component = in.Component
-	out.Message = in.Message
-	out.Classifications = *(*[]string)(unsafe.Pointer(&in.Classifications))
-	return nil
-}
-
-// Convert_management_MachineHealthEvent_To_v1_MachineHealthEvent is an autogenerated conversion function.
-func Convert_management_MachineHealthEvent_To_v1_MachineHealthEvent(in *management.MachineHealthEvent, out *MachineHealthEvent, s conversion.Scope) error {
-	return autoConvert_management_MachineHealthEvent_To_v1_MachineHealthEvent(in, out, s)
-}
-
-func autoConvert_v1_MachineHealthList_To_management_MachineHealthList(in *MachineHealthList, out *management.MachineHealthList, s conversion.Scope) error {
+func autoConvert_v1_MachineGroupValidationList_To_management_MachineGroupValidationList(in *MachineGroupValidationList, out *management.MachineGroupValidationList, s conversion.Scope) error {
 	out.ListMeta = in.ListMeta
-	out.Items = *(*[]management.MachineHealth)(unsafe.Pointer(&in.Items))
+	out.Items = *(*[]management.MachineGroupValidation)(unsafe.Pointer(&in.Items))
 	return nil
 }
 
-// Convert_v1_MachineHealthList_To_management_MachineHealthList is an autogenerated conversion function.
-func Convert_v1_MachineHealthList_To_management_MachineHealthList(in *MachineHealthList, out *management.MachineHealthList, s conversion.Scope) error {
-	return autoConvert_v1_MachineHealthList_To_management_MachineHealthList(in, out, s)
+// Convert_v1_MachineGroupValidationList_To_management_MachineGroupValidationList is an autogenerated conversion function.
+func Convert_v1_MachineGroupValidationList_To_management_MachineGroupValidationList(in *MachineGroupValidationList, out *management.MachineGroupValidationList, s conversion.Scope) error {
+	return autoConvert_v1_MachineGroupValidationList_To_management_MachineGroupValidationList(in, out, s)
 }
 
-func autoConvert_management_MachineHealthList_To_v1_MachineHealthList(in *management.MachineHealthList, out *MachineHealthList, s conversion.Scope) error {
+func autoConvert_management_MachineGroupValidationList_To_v1_MachineGroupValidationList(in *management.MachineGroupValidationList, out *MachineGroupValidationList, s conversion.Scope) error {
 	out.ListMeta = in.ListMeta
-	out.Items = *(*[]MachineHealth)(unsafe.Pointer(&in.Items))
+	out.Items = *(*[]MachineGroupValidation)(unsafe.Pointer(&in.Items))
 	return nil
 }
 
-// Convert_management_MachineHealthList_To_v1_MachineHealthList is an autogenerated conversion function.
-func Convert_management_MachineHealthList_To_v1_MachineHealthList(in *management.MachineHealthList, out *MachineHealthList, s conversion.Scope) error {
-	return autoConvert_management_MachineHealthList_To_v1_MachineHealthList(in, out, s)
+// Convert_management_MachineGroupValidationList_To_v1_MachineGroupValidationList is an autogenerated conversion function.
+func Convert_management_MachineGroupValidationList_To_v1_MachineGroupValidationList(in *management.MachineGroupValidationList, out *MachineGroupValidationList, s conversion.Scope) error {
+	return autoConvert_management_MachineGroupValidationList_To_v1_MachineGroupValidationList(in, out, s)
 }
 
-func autoConvert_v1_MachineHealthStatus_To_management_MachineHealthStatus(in *MachineHealthStatus, out *management.MachineHealthStatus, s conversion.Scope) error {
-	out.Source = in.Source
-	out.ObservedAt = (*metav1.Time)(unsafe.Pointer(in.ObservedAt))
-	out.RetrievedAt = in.RetrievedAt
-	out.Events = *(*[]management.MachineHealthEvent)(unsafe.Pointer(&in.Events))
+func autoConvert_v1_MachineGroupValidationSpec_To_management_MachineGroupValidationSpec(in *MachineGroupValidationSpec, out *management.MachineGroupValidationSpec, s conversion.Scope) error {
+	out.MachineGroupValidationSpec = in.MachineGroupValidationSpec
 	return nil
 }
 
-// Convert_v1_MachineHealthStatus_To_management_MachineHealthStatus is an autogenerated conversion function.
-func Convert_v1_MachineHealthStatus_To_management_MachineHealthStatus(in *MachineHealthStatus, out *management.MachineHealthStatus, s conversion.Scope) error {
-	return autoConvert_v1_MachineHealthStatus_To_management_MachineHealthStatus(in, out, s)
+// Convert_v1_MachineGroupValidationSpec_To_management_MachineGroupValidationSpec is an autogenerated conversion function.
+func Convert_v1_MachineGroupValidationSpec_To_management_MachineGroupValidationSpec(in *MachineGroupValidationSpec, out *management.MachineGroupValidationSpec, s conversion.Scope) error {
+	return autoConvert_v1_MachineGroupValidationSpec_To_management_MachineGroupValidationSpec(in, out, s)
 }
 
-func autoConvert_management_MachineHealthStatus_To_v1_MachineHealthStatus(in *management.MachineHealthStatus, out *MachineHealthStatus, s conversion.Scope) error {
-	out.Source = in.Source
-	out.ObservedAt = (*metav1.Time)(unsafe.Pointer(in.ObservedAt))
-	out.RetrievedAt = in.RetrievedAt
-	out.Events = *(*[]MachineHealthEvent)(unsafe.Pointer(&in.Events))
+func autoConvert_management_MachineGroupValidationSpec_To_v1_MachineGroupValidationSpec(in *management.MachineGroupValidationSpec, out *MachineGroupValidationSpec, s conversion.Scope) error {
+	out.MachineGroupValidationSpec = in.MachineGroupValidationSpec
 	return nil
 }
 
-// Convert_management_MachineHealthStatus_To_v1_MachineHealthStatus is an autogenerated conversion function.
-func Convert_management_MachineHealthStatus_To_v1_MachineHealthStatus(in *management.MachineHealthStatus, out *MachineHealthStatus, s conversion.Scope) error {
-	return autoConvert_management_MachineHealthStatus_To_v1_MachineHealthStatus(in, out, s)
+// Convert_management_MachineGroupValidationSpec_To_v1_MachineGroupValidationSpec is an autogenerated conversion function.
+func Convert_management_MachineGroupValidationSpec_To_v1_MachineGroupValidationSpec(in *management.MachineGroupValidationSpec, out *MachineGroupValidationSpec, s conversion.Scope) error {
+	return autoConvert_management_MachineGroupValidationSpec_To_v1_MachineGroupValidationSpec(in, out, s)
+}
+
+func autoConvert_v1_MachineGroupValidationStatus_To_management_MachineGroupValidationStatus(in *MachineGroupValidationStatus, out *management.MachineGroupValidationStatus, s conversion.Scope) error {
+	out.MachineGroupValidationStatus = in.MachineGroupValidationStatus
+	return nil
+}
+
+// Convert_v1_MachineGroupValidationStatus_To_management_MachineGroupValidationStatus is an autogenerated conversion function.
+func Convert_v1_MachineGroupValidationStatus_To_management_MachineGroupValidationStatus(in *MachineGroupValidationStatus, out *management.MachineGroupValidationStatus, s conversion.Scope) error {
+	return autoConvert_v1_MachineGroupValidationStatus_To_management_MachineGroupValidationStatus(in, out, s)
+}
+
+func autoConvert_management_MachineGroupValidationStatus_To_v1_MachineGroupValidationStatus(in *management.MachineGroupValidationStatus, out *MachineGroupValidationStatus, s conversion.Scope) error {
+	out.MachineGroupValidationStatus = in.MachineGroupValidationStatus
+	return nil
+}
+
+// Convert_management_MachineGroupValidationStatus_To_v1_MachineGroupValidationStatus is an autogenerated conversion function.
+func Convert_management_MachineGroupValidationStatus_To_v1_MachineGroupValidationStatus(in *management.MachineGroupValidationStatus, out *MachineGroupValidationStatus, s conversion.Scope) error {
+	return autoConvert_management_MachineGroupValidationStatus_To_v1_MachineGroupValidationStatus(in, out, s)
 }
 
 func autoConvert_v1_MachineList_To_management_MachineList(in *MachineList, out *management.MachineList, s conversion.Scope) error {
@@ -8814,187 +9135,6 @@ func autoConvert_management_MachineList_To_v1_MachineList(in *management.Machine
 // Convert_management_MachineList_To_v1_MachineList is an autogenerated conversion function.
 func Convert_management_MachineList_To_v1_MachineList(in *management.MachineList, out *MachineList, s conversion.Scope) error {
 	return autoConvert_management_MachineList_To_v1_MachineList(in, out, s)
-}
-
-func autoConvert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics(in *MachineNetworkMetrics, out *management.MachineNetworkMetrics, s conversion.Scope) error {
-	out.ObjectMeta = in.ObjectMeta
-	if err := Convert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(&in.Status, &out.Status, s); err != nil {
-		return err
-	}
-	return nil
-}
-
-// Convert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics is an autogenerated conversion function.
-func Convert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics(in *MachineNetworkMetrics, out *management.MachineNetworkMetrics, s conversion.Scope) error {
-	return autoConvert_v1_MachineNetworkMetrics_To_management_MachineNetworkMetrics(in, out, s)
-}
-
-func autoConvert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics(in *management.MachineNetworkMetrics, out *MachineNetworkMetrics, s conversion.Scope) error {
-	out.ObjectMeta = in.ObjectMeta
-	if err := Convert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(&in.Status, &out.Status, s); err != nil {
-		return err
-	}
-	return nil
-}
-
-// Convert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics is an autogenerated conversion function.
-func Convert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics(in *management.MachineNetworkMetrics, out *MachineNetworkMetrics, s conversion.Scope) error {
-	return autoConvert_management_MachineNetworkMetrics_To_v1_MachineNetworkMetrics(in, out, s)
-}
-
-func autoConvert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList(in *MachineNetworkMetricsList, out *management.MachineNetworkMetricsList, s conversion.Scope) error {
-	out.ListMeta = in.ListMeta
-	out.Items = *(*[]management.MachineNetworkMetrics)(unsafe.Pointer(&in.Items))
-	return nil
-}
-
-// Convert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList is an autogenerated conversion function.
-func Convert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList(in *MachineNetworkMetricsList, out *management.MachineNetworkMetricsList, s conversion.Scope) error {
-	return autoConvert_v1_MachineNetworkMetricsList_To_management_MachineNetworkMetricsList(in, out, s)
-}
-
-func autoConvert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList(in *management.MachineNetworkMetricsList, out *MachineNetworkMetricsList, s conversion.Scope) error {
-	out.ListMeta = in.ListMeta
-	out.Items = *(*[]MachineNetworkMetrics)(unsafe.Pointer(&in.Items))
-	return nil
-}
-
-// Convert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList is an autogenerated conversion function.
-func Convert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList(in *management.MachineNetworkMetricsList, out *MachineNetworkMetricsList, s conversion.Scope) error {
-	return autoConvert_management_MachineNetworkMetricsList_To_v1_MachineNetworkMetricsList(in, out, s)
-}
-
-func autoConvert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions(in *MachineNetworkMetricsOptions, out *management.MachineNetworkMetricsOptions, s conversion.Scope) error {
-	out.WindowSeconds = in.WindowSeconds
-	out.StepSeconds = in.StepSeconds
-	return nil
-}
-
-// Convert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions is an autogenerated conversion function.
-func Convert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions(in *MachineNetworkMetricsOptions, out *management.MachineNetworkMetricsOptions, s conversion.Scope) error {
-	return autoConvert_v1_MachineNetworkMetricsOptions_To_management_MachineNetworkMetricsOptions(in, out, s)
-}
-
-func autoConvert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions(in *management.MachineNetworkMetricsOptions, out *MachineNetworkMetricsOptions, s conversion.Scope) error {
-	out.WindowSeconds = in.WindowSeconds
-	out.StepSeconds = in.StepSeconds
-	return nil
-}
-
-// Convert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions is an autogenerated conversion function.
-func Convert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions(in *management.MachineNetworkMetricsOptions, out *MachineNetworkMetricsOptions, s conversion.Scope) error {
-	return autoConvert_management_MachineNetworkMetricsOptions_To_v1_MachineNetworkMetricsOptions(in, out, s)
-}
-
-func autoConvert_url_Values_To_v1_MachineNetworkMetricsOptions(in *url.Values, out *MachineNetworkMetricsOptions, s conversion.Scope) error {
-	// WARNING: Field TypeMeta does not have json tag, skipping.
-
-	if values, ok := map[string][]string(*in)["windowSeconds"]; ok && len(values) > 0 {
-		if err := runtime.Convert_Slice_string_To_int64(&values, &out.WindowSeconds, s); err != nil {
-			return err
-		}
-	} else {
-		out.WindowSeconds = 0
-	}
-	if values, ok := map[string][]string(*in)["stepSeconds"]; ok && len(values) > 0 {
-		if err := runtime.Convert_Slice_string_To_int64(&values, &out.StepSeconds, s); err != nil {
-			return err
-		}
-	} else {
-		out.StepSeconds = 0
-	}
-	return nil
-}
-
-// Convert_url_Values_To_v1_MachineNetworkMetricsOptions is an autogenerated conversion function.
-func Convert_url_Values_To_v1_MachineNetworkMetricsOptions(in *url.Values, out *MachineNetworkMetricsOptions, s conversion.Scope) error {
-	return autoConvert_url_Values_To_v1_MachineNetworkMetricsOptions(in, out, s)
-}
-
-func autoConvert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(in *MachineNetworkMetricsStatus, out *management.MachineNetworkMetricsStatus, s conversion.Scope) error {
-	out.Source = in.Source
-	out.TelemetryNamespace = in.TelemetryNamespace
-	out.RetrievedAt = in.RetrievedAt
-	out.WindowSeconds = in.WindowSeconds
-	out.StepSeconds = in.StepSeconds
-	out.DPUs = *(*[]string)(unsafe.Pointer(&in.DPUs))
-	out.Series = *(*[]management.MachineNetworkSeries)(unsafe.Pointer(&in.Series))
-	return nil
-}
-
-// Convert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus is an autogenerated conversion function.
-func Convert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(in *MachineNetworkMetricsStatus, out *management.MachineNetworkMetricsStatus, s conversion.Scope) error {
-	return autoConvert_v1_MachineNetworkMetricsStatus_To_management_MachineNetworkMetricsStatus(in, out, s)
-}
-
-func autoConvert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(in *management.MachineNetworkMetricsStatus, out *MachineNetworkMetricsStatus, s conversion.Scope) error {
-	out.Source = in.Source
-	out.TelemetryNamespace = in.TelemetryNamespace
-	out.RetrievedAt = in.RetrievedAt
-	out.WindowSeconds = in.WindowSeconds
-	out.StepSeconds = in.StepSeconds
-	out.DPUs = *(*[]string)(unsafe.Pointer(&in.DPUs))
-	out.Series = *(*[]MachineNetworkSeries)(unsafe.Pointer(&in.Series))
-	return nil
-}
-
-// Convert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus is an autogenerated conversion function.
-func Convert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(in *management.MachineNetworkMetricsStatus, out *MachineNetworkMetricsStatus, s conversion.Scope) error {
-	return autoConvert_management_MachineNetworkMetricsStatus_To_v1_MachineNetworkMetricsStatus(in, out, s)
-}
-
-func autoConvert_v1_MachineNetworkSample_To_management_MachineNetworkSample(in *MachineNetworkSample, out *management.MachineNetworkSample, s conversion.Scope) error {
-	out.Time = in.Time
-	out.Value = in.Value
-	return nil
-}
-
-// Convert_v1_MachineNetworkSample_To_management_MachineNetworkSample is an autogenerated conversion function.
-func Convert_v1_MachineNetworkSample_To_management_MachineNetworkSample(in *MachineNetworkSample, out *management.MachineNetworkSample, s conversion.Scope) error {
-	return autoConvert_v1_MachineNetworkSample_To_management_MachineNetworkSample(in, out, s)
-}
-
-func autoConvert_management_MachineNetworkSample_To_v1_MachineNetworkSample(in *management.MachineNetworkSample, out *MachineNetworkSample, s conversion.Scope) error {
-	out.Time = in.Time
-	out.Value = in.Value
-	return nil
-}
-
-// Convert_management_MachineNetworkSample_To_v1_MachineNetworkSample is an autogenerated conversion function.
-func Convert_management_MachineNetworkSample_To_v1_MachineNetworkSample(in *management.MachineNetworkSample, out *MachineNetworkSample, s conversion.Scope) error {
-	return autoConvert_management_MachineNetworkSample_To_v1_MachineNetworkSample(in, out, s)
-}
-
-func autoConvert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries(in *MachineNetworkSeries, out *management.MachineNetworkSeries, s conversion.Scope) error {
-	out.Name = in.Name
-	out.Category = in.Category
-	out.Unit = in.Unit
-	out.Source = in.Source
-	out.DPU = in.DPU
-	out.Device = in.Device
-	out.Samples = *(*[]management.MachineNetworkSample)(unsafe.Pointer(&in.Samples))
-	return nil
-}
-
-// Convert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries is an autogenerated conversion function.
-func Convert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries(in *MachineNetworkSeries, out *management.MachineNetworkSeries, s conversion.Scope) error {
-	return autoConvert_v1_MachineNetworkSeries_To_management_MachineNetworkSeries(in, out, s)
-}
-
-func autoConvert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries(in *management.MachineNetworkSeries, out *MachineNetworkSeries, s conversion.Scope) error {
-	out.Name = in.Name
-	out.Category = in.Category
-	out.Unit = in.Unit
-	out.Source = in.Source
-	out.DPU = in.DPU
-	out.Device = in.Device
-	out.Samples = *(*[]MachineNetworkSample)(unsafe.Pointer(&in.Samples))
-	return nil
-}
-
-// Convert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries is an autogenerated conversion function.
-func Convert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries(in *management.MachineNetworkSeries, out *MachineNetworkSeries, s conversion.Scope) error {
-	return autoConvert_management_MachineNetworkSeries_To_v1_MachineNetworkSeries(in, out, s)
 }
 
 func autoConvert_v1_MachineSpec_To_management_MachineSpec(in *MachineSpec, out *management.MachineSpec, s conversion.Scope) error {
@@ -10015,6 +10155,862 @@ func autoConvert_management_NodeProviderList_To_v1_NodeProviderList(in *manageme
 // Convert_management_NodeProviderList_To_v1_NodeProviderList is an autogenerated conversion function.
 func Convert_management_NodeProviderList_To_v1_NodeProviderList(in *management.NodeProviderList, out *NodeProviderList, s conversion.Scope) error {
 	return autoConvert_management_NodeProviderList_To_v1_NodeProviderList(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoCapacityClaim_To_management_NodeProviderNICoCapacityClaim(in *NodeProviderNICoCapacityClaim, out *management.NodeProviderNICoCapacityClaim, s conversion.Scope) error {
+	out.Namespace = in.Namespace
+	out.Name = in.Name
+	out.NodeType = in.NodeType
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoCapacityClaim_To_management_NodeProviderNICoCapacityClaim is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoCapacityClaim_To_management_NodeProviderNICoCapacityClaim(in *NodeProviderNICoCapacityClaim, out *management.NodeProviderNICoCapacityClaim, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoCapacityClaim_To_management_NodeProviderNICoCapacityClaim(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoCapacityClaim_To_v1_NodeProviderNICoCapacityClaim(in *management.NodeProviderNICoCapacityClaim, out *NodeProviderNICoCapacityClaim, s conversion.Scope) error {
+	out.Namespace = in.Namespace
+	out.Name = in.Name
+	out.NodeType = in.NodeType
+	return nil
+}
+
+// Convert_management_NodeProviderNICoCapacityClaim_To_v1_NodeProviderNICoCapacityClaim is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoCapacityClaim_To_v1_NodeProviderNICoCapacityClaim(in *management.NodeProviderNICoCapacityClaim, out *NodeProviderNICoCapacityClaim, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoCapacityClaim_To_v1_NodeProviderNICoCapacityClaim(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoCapacityNodeType_To_management_NodeProviderNICoCapacityNodeType(in *NodeProviderNICoCapacityNodeType, out *management.NodeProviderNICoCapacityNodeType, s conversion.Scope) error {
+	out.Name = in.Name
+	out.Quota = (*management.NodeProviderNICoCapacityQuota)(unsafe.Pointer(in.Quota))
+	out.FreeMachines = in.FreeMachines
+	out.BlockedBy = management.NICoCapacityBlocker(in.BlockedBy)
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoCapacityNodeType_To_management_NodeProviderNICoCapacityNodeType is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoCapacityNodeType_To_management_NodeProviderNICoCapacityNodeType(in *NodeProviderNICoCapacityNodeType, out *management.NodeProviderNICoCapacityNodeType, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoCapacityNodeType_To_management_NodeProviderNICoCapacityNodeType(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoCapacityNodeType_To_v1_NodeProviderNICoCapacityNodeType(in *management.NodeProviderNICoCapacityNodeType, out *NodeProviderNICoCapacityNodeType, s conversion.Scope) error {
+	out.Name = in.Name
+	out.Quota = (*NodeProviderNICoCapacityQuota)(unsafe.Pointer(in.Quota))
+	out.FreeMachines = in.FreeMachines
+	out.BlockedBy = NICoCapacityBlocker(in.BlockedBy)
+	return nil
+}
+
+// Convert_management_NodeProviderNICoCapacityNodeType_To_v1_NodeProviderNICoCapacityNodeType is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoCapacityNodeType_To_v1_NodeProviderNICoCapacityNodeType(in *management.NodeProviderNICoCapacityNodeType, out *NodeProviderNICoCapacityNodeType, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoCapacityNodeType_To_v1_NodeProviderNICoCapacityNodeType(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoCapacityQuota_To_management_NodeProviderNICoCapacityQuota(in *NodeProviderNICoCapacityQuota, out *management.NodeProviderNICoCapacityQuota, s conversion.Scope) error {
+	out.Used = in.Used
+	out.Limit = in.Limit
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoCapacityQuota_To_management_NodeProviderNICoCapacityQuota is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoCapacityQuota_To_management_NodeProviderNICoCapacityQuota(in *NodeProviderNICoCapacityQuota, out *management.NodeProviderNICoCapacityQuota, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoCapacityQuota_To_management_NodeProviderNICoCapacityQuota(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoCapacityQuota_To_v1_NodeProviderNICoCapacityQuota(in *management.NodeProviderNICoCapacityQuota, out *NodeProviderNICoCapacityQuota, s conversion.Scope) error {
+	out.Used = in.Used
+	out.Limit = in.Limit
+	return nil
+}
+
+// Convert_management_NodeProviderNICoCapacityQuota_To_v1_NodeProviderNICoCapacityQuota is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoCapacityQuota_To_v1_NodeProviderNICoCapacityQuota(in *management.NodeProviderNICoCapacityQuota, out *NodeProviderNICoCapacityQuota, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoCapacityQuota_To_v1_NodeProviderNICoCapacityQuota(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoCapacityResult_To_management_NodeProviderNICoCapacityResult(in *NodeProviderNICoCapacityResult, out *management.NodeProviderNICoCapacityResult, s conversion.Scope) error {
+	out.NodeTypes = *(*[]management.NodeProviderNICoCapacityNodeType)(unsafe.Pointer(&in.NodeTypes))
+	out.WaitingClaims = *(*[]management.NodeProviderNICoCapacityClaim)(unsafe.Pointer(&in.WaitingClaims))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoCapacityResult_To_management_NodeProviderNICoCapacityResult is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoCapacityResult_To_management_NodeProviderNICoCapacityResult(in *NodeProviderNICoCapacityResult, out *management.NodeProviderNICoCapacityResult, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoCapacityResult_To_management_NodeProviderNICoCapacityResult(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoCapacityResult_To_v1_NodeProviderNICoCapacityResult(in *management.NodeProviderNICoCapacityResult, out *NodeProviderNICoCapacityResult, s conversion.Scope) error {
+	out.NodeTypes = *(*[]NodeProviderNICoCapacityNodeType)(unsafe.Pointer(&in.NodeTypes))
+	out.WaitingClaims = *(*[]NodeProviderNICoCapacityClaim)(unsafe.Pointer(&in.WaitingClaims))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoCapacityResult_To_v1_NodeProviderNICoCapacityResult is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoCapacityResult_To_v1_NodeProviderNICoCapacityResult(in *management.NodeProviderNICoCapacityResult, out *NodeProviderNICoCapacityResult, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoCapacityResult_To_v1_NodeProviderNICoCapacityResult(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoDiagnosticsCheck_To_management_NodeProviderNICoDiagnosticsCheck(in *NodeProviderNICoDiagnosticsCheck, out *management.NodeProviderNICoDiagnosticsCheck, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Name = in.Name
+	out.Result = management.NICoDiagnosticsCheckResult(in.Result)
+	out.Detail = in.Detail
+	out.Cause = in.Cause
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoDiagnosticsCheck_To_management_NodeProviderNICoDiagnosticsCheck is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoDiagnosticsCheck_To_management_NodeProviderNICoDiagnosticsCheck(in *NodeProviderNICoDiagnosticsCheck, out *management.NodeProviderNICoDiagnosticsCheck, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoDiagnosticsCheck_To_management_NodeProviderNICoDiagnosticsCheck(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoDiagnosticsCheck_To_v1_NodeProviderNICoDiagnosticsCheck(in *management.NodeProviderNICoDiagnosticsCheck, out *NodeProviderNICoDiagnosticsCheck, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Name = in.Name
+	out.Result = NICoDiagnosticsCheckResult(in.Result)
+	out.Detail = in.Detail
+	out.Cause = in.Cause
+	return nil
+}
+
+// Convert_management_NodeProviderNICoDiagnosticsCheck_To_v1_NodeProviderNICoDiagnosticsCheck is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoDiagnosticsCheck_To_v1_NodeProviderNICoDiagnosticsCheck(in *management.NodeProviderNICoDiagnosticsCheck, out *NodeProviderNICoDiagnosticsCheck, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoDiagnosticsCheck_To_v1_NodeProviderNICoDiagnosticsCheck(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoDiagnosticsIPBlock_To_management_NodeProviderNICoDiagnosticsIPBlock(in *NodeProviderNICoDiagnosticsIPBlock, out *management.NodeProviderNICoDiagnosticsIPBlock, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Name = in.Name
+	out.SiteID = in.SiteID
+	out.TenantID = in.TenantID
+	out.RoutingType = in.RoutingType
+	out.Prefix = in.Prefix
+	out.PrefixLength = in.PrefixLength
+	out.ProtocolVersion = in.ProtocolVersion
+	out.Status = in.Status
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoDiagnosticsIPBlock_To_management_NodeProviderNICoDiagnosticsIPBlock is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoDiagnosticsIPBlock_To_management_NodeProviderNICoDiagnosticsIPBlock(in *NodeProviderNICoDiagnosticsIPBlock, out *management.NodeProviderNICoDiagnosticsIPBlock, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoDiagnosticsIPBlock_To_management_NodeProviderNICoDiagnosticsIPBlock(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoDiagnosticsIPBlock_To_v1_NodeProviderNICoDiagnosticsIPBlock(in *management.NodeProviderNICoDiagnosticsIPBlock, out *NodeProviderNICoDiagnosticsIPBlock, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Name = in.Name
+	out.SiteID = in.SiteID
+	out.TenantID = in.TenantID
+	out.RoutingType = in.RoutingType
+	out.Prefix = in.Prefix
+	out.PrefixLength = in.PrefixLength
+	out.ProtocolVersion = in.ProtocolVersion
+	out.Status = in.Status
+	return nil
+}
+
+// Convert_management_NodeProviderNICoDiagnosticsIPBlock_To_v1_NodeProviderNICoDiagnosticsIPBlock is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoDiagnosticsIPBlock_To_v1_NodeProviderNICoDiagnosticsIPBlock(in *management.NodeProviderNICoDiagnosticsIPBlock, out *NodeProviderNICoDiagnosticsIPBlock, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoDiagnosticsIPBlock_To_v1_NodeProviderNICoDiagnosticsIPBlock(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoDiagnosticsMachines_To_management_NodeProviderNICoDiagnosticsMachines(in *NodeProviderNICoDiagnosticsMachines, out *management.NodeProviderNICoDiagnosticsMachines, s conversion.Scope) error {
+	out.Total = in.Total
+	out.Ready = in.Ready
+	out.Error = in.Error
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoDiagnosticsMachines_To_management_NodeProviderNICoDiagnosticsMachines is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoDiagnosticsMachines_To_management_NodeProviderNICoDiagnosticsMachines(in *NodeProviderNICoDiagnosticsMachines, out *management.NodeProviderNICoDiagnosticsMachines, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoDiagnosticsMachines_To_management_NodeProviderNICoDiagnosticsMachines(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoDiagnosticsMachines_To_v1_NodeProviderNICoDiagnosticsMachines(in *management.NodeProviderNICoDiagnosticsMachines, out *NodeProviderNICoDiagnosticsMachines, s conversion.Scope) error {
+	out.Total = in.Total
+	out.Ready = in.Ready
+	out.Error = in.Error
+	return nil
+}
+
+// Convert_management_NodeProviderNICoDiagnosticsMachines_To_v1_NodeProviderNICoDiagnosticsMachines is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoDiagnosticsMachines_To_v1_NodeProviderNICoDiagnosticsMachines(in *management.NodeProviderNICoDiagnosticsMachines, out *NodeProviderNICoDiagnosticsMachines, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoDiagnosticsMachines_To_v1_NodeProviderNICoDiagnosticsMachines(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoDiagnosticsResult_To_management_NodeProviderNICoDiagnosticsResult(in *NodeProviderNICoDiagnosticsResult, out *management.NodeProviderNICoDiagnosticsResult, s conversion.Scope) error {
+	out.ReadTime = in.ReadTime
+	out.Checks = *(*[]management.NodeProviderNICoDiagnosticsCheck)(unsafe.Pointer(&in.Checks))
+	if err := Convert_v1_NodeProviderNICoDiagnosticsSummary_To_management_NodeProviderNICoDiagnosticsSummary(&in.NICo, &out.NICo, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoDiagnosticsResult_To_management_NodeProviderNICoDiagnosticsResult is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoDiagnosticsResult_To_management_NodeProviderNICoDiagnosticsResult(in *NodeProviderNICoDiagnosticsResult, out *management.NodeProviderNICoDiagnosticsResult, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoDiagnosticsResult_To_management_NodeProviderNICoDiagnosticsResult(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoDiagnosticsResult_To_v1_NodeProviderNICoDiagnosticsResult(in *management.NodeProviderNICoDiagnosticsResult, out *NodeProviderNICoDiagnosticsResult, s conversion.Scope) error {
+	out.ReadTime = in.ReadTime
+	out.Checks = *(*[]NodeProviderNICoDiagnosticsCheck)(unsafe.Pointer(&in.Checks))
+	if err := Convert_management_NodeProviderNICoDiagnosticsSummary_To_v1_NodeProviderNICoDiagnosticsSummary(&in.NICo, &out.NICo, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_NodeProviderNICoDiagnosticsResult_To_v1_NodeProviderNICoDiagnosticsResult is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoDiagnosticsResult_To_v1_NodeProviderNICoDiagnosticsResult(in *management.NodeProviderNICoDiagnosticsResult, out *NodeProviderNICoDiagnosticsResult, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoDiagnosticsResult_To_v1_NodeProviderNICoDiagnosticsResult(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoDiagnosticsSummary_To_management_NodeProviderNICoDiagnosticsSummary(in *NodeProviderNICoDiagnosticsSummary, out *management.NodeProviderNICoDiagnosticsSummary, s conversion.Scope) error {
+	out.SiteID = in.SiteID
+	out.SiteName = in.SiteName
+	out.NetworkMode = in.NetworkMode
+	out.Machines = (*management.NodeProviderNICoDiagnosticsMachines)(unsafe.Pointer(in.Machines))
+	out.SiteIPBlock = (*management.NodeProviderNICoDiagnosticsIPBlock)(unsafe.Pointer(in.SiteIPBlock))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoDiagnosticsSummary_To_management_NodeProviderNICoDiagnosticsSummary is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoDiagnosticsSummary_To_management_NodeProviderNICoDiagnosticsSummary(in *NodeProviderNICoDiagnosticsSummary, out *management.NodeProviderNICoDiagnosticsSummary, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoDiagnosticsSummary_To_management_NodeProviderNICoDiagnosticsSummary(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoDiagnosticsSummary_To_v1_NodeProviderNICoDiagnosticsSummary(in *management.NodeProviderNICoDiagnosticsSummary, out *NodeProviderNICoDiagnosticsSummary, s conversion.Scope) error {
+	out.SiteID = in.SiteID
+	out.SiteName = in.SiteName
+	out.NetworkMode = in.NetworkMode
+	out.Machines = (*NodeProviderNICoDiagnosticsMachines)(unsafe.Pointer(in.Machines))
+	out.SiteIPBlock = (*NodeProviderNICoDiagnosticsIPBlock)(unsafe.Pointer(in.SiteIPBlock))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoDiagnosticsSummary_To_v1_NodeProviderNICoDiagnosticsSummary is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoDiagnosticsSummary_To_v1_NodeProviderNICoDiagnosticsSummary(in *management.NodeProviderNICoDiagnosticsSummary, out *NodeProviderNICoDiagnosticsSummary, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoDiagnosticsSummary_To_v1_NodeProviderNICoDiagnosticsSummary(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineAlert_To_management_NodeProviderNICoMachineAlert(in *NodeProviderNICoMachineAlert, out *management.NodeProviderNICoMachineAlert, s conversion.Scope) error {
+	out.ID = in.ID
+	out.On = management.NICoMachineAlertOn(in.On)
+	out.Target = in.Target
+	out.Message = in.Message
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineAlert_To_management_NodeProviderNICoMachineAlert is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineAlert_To_management_NodeProviderNICoMachineAlert(in *NodeProviderNICoMachineAlert, out *management.NodeProviderNICoMachineAlert, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineAlert_To_management_NodeProviderNICoMachineAlert(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineAlert_To_v1_NodeProviderNICoMachineAlert(in *management.NodeProviderNICoMachineAlert, out *NodeProviderNICoMachineAlert, s conversion.Scope) error {
+	out.ID = in.ID
+	out.On = NICoMachineAlertOn(in.On)
+	out.Target = in.Target
+	out.Message = in.Message
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineAlert_To_v1_NodeProviderNICoMachineAlert is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineAlert_To_v1_NodeProviderNICoMachineAlert(in *management.NodeProviderNICoMachineAlert, out *NodeProviderNICoMachineAlert, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineAlert_To_v1_NodeProviderNICoMachineAlert(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineBIOS_To_management_NodeProviderNICoMachineBIOS(in *NodeProviderNICoMachineBIOS, out *management.NodeProviderNICoMachineBIOS, s conversion.Scope) error {
+	out.Version = in.Version
+	out.Date = in.Date
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineBIOS_To_management_NodeProviderNICoMachineBIOS is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineBIOS_To_management_NodeProviderNICoMachineBIOS(in *NodeProviderNICoMachineBIOS, out *management.NodeProviderNICoMachineBIOS, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineBIOS_To_management_NodeProviderNICoMachineBIOS(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineBIOS_To_v1_NodeProviderNICoMachineBIOS(in *management.NodeProviderNICoMachineBIOS, out *NodeProviderNICoMachineBIOS, s conversion.Scope) error {
+	out.Version = in.Version
+	out.Date = in.Date
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineBIOS_To_v1_NodeProviderNICoMachineBIOS is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineBIOS_To_v1_NodeProviderNICoMachineBIOS(in *management.NodeProviderNICoMachineBIOS, out *NodeProviderNICoMachineBIOS, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineBIOS_To_v1_NodeProviderNICoMachineBIOS(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineBMC_To_management_NodeProviderNICoMachineBMC(in *NodeProviderNICoMachineBMC, out *management.NodeProviderNICoMachineBMC, s conversion.Scope) error {
+	out.IP = in.IP
+	out.MAC = in.MAC
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineBMC_To_management_NodeProviderNICoMachineBMC is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineBMC_To_management_NodeProviderNICoMachineBMC(in *NodeProviderNICoMachineBMC, out *management.NodeProviderNICoMachineBMC, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineBMC_To_management_NodeProviderNICoMachineBMC(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineBMC_To_v1_NodeProviderNICoMachineBMC(in *management.NodeProviderNICoMachineBMC, out *NodeProviderNICoMachineBMC, s conversion.Scope) error {
+	out.IP = in.IP
+	out.MAC = in.MAC
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineBMC_To_v1_NodeProviderNICoMachineBMC is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineBMC_To_v1_NodeProviderNICoMachineBMC(in *management.NodeProviderNICoMachineBMC, out *NodeProviderNICoMachineBMC, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineBMC_To_v1_NodeProviderNICoMachineBMC(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineConsumer_To_management_NodeProviderNICoMachineConsumer(in *NodeProviderNICoMachineConsumer, out *management.NodeProviderNICoMachineConsumer, s conversion.Scope) error {
+	out.Kind = management.NICoMachineConsumerKind(in.Kind)
+	out.Name = in.Name
+	out.DisplayName = in.DisplayName
+	out.NodePool = in.NodePool
+	out.ControlPlane = in.ControlPlane
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineConsumer_To_management_NodeProviderNICoMachineConsumer is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineConsumer_To_management_NodeProviderNICoMachineConsumer(in *NodeProviderNICoMachineConsumer, out *management.NodeProviderNICoMachineConsumer, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineConsumer_To_management_NodeProviderNICoMachineConsumer(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineConsumer_To_v1_NodeProviderNICoMachineConsumer(in *management.NodeProviderNICoMachineConsumer, out *NodeProviderNICoMachineConsumer, s conversion.Scope) error {
+	out.Kind = NICoMachineConsumerKind(in.Kind)
+	out.Name = in.Name
+	out.DisplayName = in.DisplayName
+	out.NodePool = in.NodePool
+	out.ControlPlane = in.ControlPlane
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineConsumer_To_v1_NodeProviderNICoMachineConsumer is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineConsumer_To_v1_NodeProviderNICoMachineConsumer(in *management.NodeProviderNICoMachineConsumer, out *NodeProviderNICoMachineConsumer, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineConsumer_To_v1_NodeProviderNICoMachineConsumer(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineHealth_To_management_NodeProviderNICoMachineHealth(in *NodeProviderNICoMachineHealth, out *management.NodeProviderNICoMachineHealth, s conversion.Scope) error {
+	out.Successes = *(*[]management.NodeProviderNICoMachineSuccess)(unsafe.Pointer(&in.Successes))
+	out.Alerts = *(*[]management.NodeProviderNICoMachineAlert)(unsafe.Pointer(&in.Alerts))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineHealth_To_management_NodeProviderNICoMachineHealth is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineHealth_To_management_NodeProviderNICoMachineHealth(in *NodeProviderNICoMachineHealth, out *management.NodeProviderNICoMachineHealth, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineHealth_To_management_NodeProviderNICoMachineHealth(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineHealth_To_v1_NodeProviderNICoMachineHealth(in *management.NodeProviderNICoMachineHealth, out *NodeProviderNICoMachineHealth, s conversion.Scope) error {
+	out.Successes = *(*[]NodeProviderNICoMachineSuccess)(unsafe.Pointer(&in.Successes))
+	out.Alerts = *(*[]NodeProviderNICoMachineAlert)(unsafe.Pointer(&in.Alerts))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineHealth_To_v1_NodeProviderNICoMachineHealth is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineHealth_To_v1_NodeProviderNICoMachineHealth(in *management.NodeProviderNICoMachineHealth, out *NodeProviderNICoMachineHealth, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineHealth_To_v1_NodeProviderNICoMachineHealth(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineInstance_To_management_NodeProviderNICoMachineInstance(in *NodeProviderNICoMachineInstance, out *management.NodeProviderNICoMachineInstance, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Name = in.Name
+	out.Status = in.Status
+	out.IPs = *(*[]string)(unsafe.Pointer(&in.IPs))
+	out.Error = in.Error
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineInstance_To_management_NodeProviderNICoMachineInstance is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineInstance_To_management_NodeProviderNICoMachineInstance(in *NodeProviderNICoMachineInstance, out *management.NodeProviderNICoMachineInstance, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineInstance_To_management_NodeProviderNICoMachineInstance(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineInstance_To_v1_NodeProviderNICoMachineInstance(in *management.NodeProviderNICoMachineInstance, out *NodeProviderNICoMachineInstance, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Name = in.Name
+	out.Status = in.Status
+	out.IPs = *(*[]string)(unsafe.Pointer(&in.IPs))
+	out.Error = in.Error
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineInstance_To_v1_NodeProviderNICoMachineInstance is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineInstance_To_v1_NodeProviderNICoMachineInstance(in *management.NodeProviderNICoMachineInstance, out *NodeProviderNICoMachineInstance, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineInstance_To_v1_NodeProviderNICoMachineInstance(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineInterface_To_management_NodeProviderNICoMachineInterface(in *NodeProviderNICoMachineInterface, out *management.NodeProviderNICoMachineInterface, s conversion.Scope) error {
+	out.MAC = in.MAC
+	out.IPs = *(*[]string)(unsafe.Pointer(&in.IPs))
+	out.Primary = in.Primary
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineInterface_To_management_NodeProviderNICoMachineInterface is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineInterface_To_management_NodeProviderNICoMachineInterface(in *NodeProviderNICoMachineInterface, out *management.NodeProviderNICoMachineInterface, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineInterface_To_management_NodeProviderNICoMachineInterface(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineInterface_To_v1_NodeProviderNICoMachineInterface(in *management.NodeProviderNICoMachineInterface, out *NodeProviderNICoMachineInterface, s conversion.Scope) error {
+	out.MAC = in.MAC
+	out.IPs = *(*[]string)(unsafe.Pointer(&in.IPs))
+	out.Primary = in.Primary
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineInterface_To_v1_NodeProviderNICoMachineInterface is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineInterface_To_v1_NodeProviderNICoMachineInterface(in *management.NodeProviderNICoMachineInterface, out *NodeProviderNICoMachineInterface, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineInterface_To_v1_NodeProviderNICoMachineInterface(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineNodeClaim_To_management_NodeProviderNICoMachineNodeClaim(in *NodeProviderNICoMachineNodeClaim, out *management.NodeProviderNICoMachineNodeClaim, s conversion.Scope) error {
+	out.Namespace = in.Namespace
+	out.Name = in.Name
+	out.Phase = in.Phase
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineNodeClaim_To_management_NodeProviderNICoMachineNodeClaim is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineNodeClaim_To_management_NodeProviderNICoMachineNodeClaim(in *NodeProviderNICoMachineNodeClaim, out *management.NodeProviderNICoMachineNodeClaim, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineNodeClaim_To_management_NodeProviderNICoMachineNodeClaim(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineNodeClaim_To_v1_NodeProviderNICoMachineNodeClaim(in *management.NodeProviderNICoMachineNodeClaim, out *NodeProviderNICoMachineNodeClaim, s conversion.Scope) error {
+	out.Namespace = in.Namespace
+	out.Name = in.Name
+	out.Phase = in.Phase
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineNodeClaim_To_v1_NodeProviderNICoMachineNodeClaim is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineNodeClaim_To_v1_NodeProviderNICoMachineNodeClaim(in *management.NodeProviderNICoMachineNodeClaim, out *NodeProviderNICoMachineNodeClaim, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineNodeClaim_To_v1_NodeProviderNICoMachineNodeClaim(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineResult_To_management_NodeProviderNICoMachineResult(in *NodeProviderNICoMachineResult, out *management.NodeProviderNICoMachineResult, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Hostname = in.Hostname
+	out.Status = in.Status
+	out.StatusSince = (*metav1.Time)(unsafe.Pointer(in.StatusSince))
+	out.MaintenanceMessage = in.MaintenanceMessage
+	out.InstanceTypeID = in.InstanceTypeID
+	out.InstanceTypeName = in.InstanceTypeName
+	out.NodeTypes = *(*[]string)(unsafe.Pointer(&in.NodeTypes))
+	out.Machine = in.Machine
+	out.BMC = (*management.NodeProviderNICoMachineBMC)(unsafe.Pointer(in.BMC))
+	out.BIOS = (*management.NodeProviderNICoMachineBIOS)(unsafe.Pointer(in.BIOS))
+	out.Interfaces = *(*[]management.NodeProviderNICoMachineInterface)(unsafe.Pointer(&in.Interfaces))
+	if err := Convert_v1_NodeProviderNICoMachineHealth_To_management_NodeProviderNICoMachineHealth(&in.Health, &out.Health, s); err != nil {
+		return err
+	}
+	out.History = *(*[]management.NodeProviderNICoMachineStatus)(unsafe.Pointer(&in.History))
+	if err := Convert_v1_NodeProviderNICoMachineUsedBy_To_management_NodeProviderNICoMachineUsedBy(&in.UsedBy, &out.UsedBy, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineResult_To_management_NodeProviderNICoMachineResult is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineResult_To_management_NodeProviderNICoMachineResult(in *NodeProviderNICoMachineResult, out *management.NodeProviderNICoMachineResult, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineResult_To_management_NodeProviderNICoMachineResult(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineResult_To_v1_NodeProviderNICoMachineResult(in *management.NodeProviderNICoMachineResult, out *NodeProviderNICoMachineResult, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Hostname = in.Hostname
+	out.Status = in.Status
+	out.StatusSince = (*metav1.Time)(unsafe.Pointer(in.StatusSince))
+	out.MaintenanceMessage = in.MaintenanceMessage
+	out.InstanceTypeID = in.InstanceTypeID
+	out.InstanceTypeName = in.InstanceTypeName
+	out.NodeTypes = *(*[]string)(unsafe.Pointer(&in.NodeTypes))
+	out.Machine = in.Machine
+	out.BMC = (*NodeProviderNICoMachineBMC)(unsafe.Pointer(in.BMC))
+	out.BIOS = (*NodeProviderNICoMachineBIOS)(unsafe.Pointer(in.BIOS))
+	out.Interfaces = *(*[]NodeProviderNICoMachineInterface)(unsafe.Pointer(&in.Interfaces))
+	if err := Convert_management_NodeProviderNICoMachineHealth_To_v1_NodeProviderNICoMachineHealth(&in.Health, &out.Health, s); err != nil {
+		return err
+	}
+	out.History = *(*[]NodeProviderNICoMachineStatus)(unsafe.Pointer(&in.History))
+	if err := Convert_management_NodeProviderNICoMachineUsedBy_To_v1_NodeProviderNICoMachineUsedBy(&in.UsedBy, &out.UsedBy, s); err != nil {
+		return err
+	}
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineResult_To_v1_NodeProviderNICoMachineResult is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineResult_To_v1_NodeProviderNICoMachineResult(in *management.NodeProviderNICoMachineResult, out *NodeProviderNICoMachineResult, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineResult_To_v1_NodeProviderNICoMachineResult(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineStatus_To_management_NodeProviderNICoMachineStatus(in *NodeProviderNICoMachineStatus, out *management.NodeProviderNICoMachineStatus, s conversion.Scope) error {
+	out.Status = in.Status
+	out.Message = in.Message
+	out.Since = in.Since
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineStatus_To_management_NodeProviderNICoMachineStatus is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineStatus_To_management_NodeProviderNICoMachineStatus(in *NodeProviderNICoMachineStatus, out *management.NodeProviderNICoMachineStatus, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineStatus_To_management_NodeProviderNICoMachineStatus(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineStatus_To_v1_NodeProviderNICoMachineStatus(in *management.NodeProviderNICoMachineStatus, out *NodeProviderNICoMachineStatus, s conversion.Scope) error {
+	out.Status = in.Status
+	out.Message = in.Message
+	out.Since = in.Since
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineStatus_To_v1_NodeProviderNICoMachineStatus is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineStatus_To_v1_NodeProviderNICoMachineStatus(in *management.NodeProviderNICoMachineStatus, out *NodeProviderNICoMachineStatus, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineStatus_To_v1_NodeProviderNICoMachineStatus(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineSuccess_To_management_NodeProviderNICoMachineSuccess(in *NodeProviderNICoMachineSuccess, out *management.NodeProviderNICoMachineSuccess, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Target = in.Target
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineSuccess_To_management_NodeProviderNICoMachineSuccess is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineSuccess_To_management_NodeProviderNICoMachineSuccess(in *NodeProviderNICoMachineSuccess, out *management.NodeProviderNICoMachineSuccess, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineSuccess_To_management_NodeProviderNICoMachineSuccess(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineSuccess_To_v1_NodeProviderNICoMachineSuccess(in *management.NodeProviderNICoMachineSuccess, out *NodeProviderNICoMachineSuccess, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Target = in.Target
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineSuccess_To_v1_NodeProviderNICoMachineSuccess is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineSuccess_To_v1_NodeProviderNICoMachineSuccess(in *management.NodeProviderNICoMachineSuccess, out *NodeProviderNICoMachineSuccess, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineSuccess_To_v1_NodeProviderNICoMachineSuccess(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoMachineUsedBy_To_management_NodeProviderNICoMachineUsedBy(in *NodeProviderNICoMachineUsedBy, out *management.NodeProviderNICoMachineUsedBy, s conversion.Scope) error {
+	out.Tenant = in.Tenant
+	out.Project = in.Project
+	out.Consumer = (*management.NodeProviderNICoMachineConsumer)(unsafe.Pointer(in.Consumer))
+	out.NodeClaim = (*management.NodeProviderNICoMachineNodeClaim)(unsafe.Pointer(in.NodeClaim))
+	out.Instance = (*management.NodeProviderNICoMachineInstance)(unsafe.Pointer(in.Instance))
+	out.NICoTenantID = in.NICoTenantID
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoMachineUsedBy_To_management_NodeProviderNICoMachineUsedBy is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoMachineUsedBy_To_management_NodeProviderNICoMachineUsedBy(in *NodeProviderNICoMachineUsedBy, out *management.NodeProviderNICoMachineUsedBy, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoMachineUsedBy_To_management_NodeProviderNICoMachineUsedBy(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoMachineUsedBy_To_v1_NodeProviderNICoMachineUsedBy(in *management.NodeProviderNICoMachineUsedBy, out *NodeProviderNICoMachineUsedBy, s conversion.Scope) error {
+	out.Tenant = in.Tenant
+	out.Project = in.Project
+	out.Consumer = (*NodeProviderNICoMachineConsumer)(unsafe.Pointer(in.Consumer))
+	out.NodeClaim = (*NodeProviderNICoMachineNodeClaim)(unsafe.Pointer(in.NodeClaim))
+	out.Instance = (*NodeProviderNICoMachineInstance)(unsafe.Pointer(in.Instance))
+	out.NICoTenantID = in.NICoTenantID
+	return nil
+}
+
+// Convert_management_NodeProviderNICoMachineUsedBy_To_v1_NodeProviderNICoMachineUsedBy is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoMachineUsedBy_To_v1_NodeProviderNICoMachineUsedBy(in *management.NodeProviderNICoMachineUsedBy, out *NodeProviderNICoMachineUsedBy, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoMachineUsedBy_To_v1_NodeProviderNICoMachineUsedBy(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoNodeClaimTraceResult_To_management_NodeProviderNICoNodeClaimTraceResult(in *NodeProviderNICoNodeClaimTraceResult, out *management.NodeProviderNICoNodeClaimTraceResult, s conversion.Scope) error {
+	out.Phase = in.Phase
+	out.Consumer = (*management.NodeProviderNICoMachineConsumer)(unsafe.Pointer(in.Consumer))
+	out.StuckStep = management.NICoNodeClaimTraceStepID(in.StuckStep)
+	out.Steps = *(*[]management.NodeProviderNICoNodeClaimTraceStep)(unsafe.Pointer(&in.Steps))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoNodeClaimTraceResult_To_management_NodeProviderNICoNodeClaimTraceResult is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoNodeClaimTraceResult_To_management_NodeProviderNICoNodeClaimTraceResult(in *NodeProviderNICoNodeClaimTraceResult, out *management.NodeProviderNICoNodeClaimTraceResult, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoNodeClaimTraceResult_To_management_NodeProviderNICoNodeClaimTraceResult(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoNodeClaimTraceResult_To_v1_NodeProviderNICoNodeClaimTraceResult(in *management.NodeProviderNICoNodeClaimTraceResult, out *NodeProviderNICoNodeClaimTraceResult, s conversion.Scope) error {
+	out.Phase = in.Phase
+	out.Consumer = (*NodeProviderNICoMachineConsumer)(unsafe.Pointer(in.Consumer))
+	out.StuckStep = NICoNodeClaimTraceStepID(in.StuckStep)
+	out.Steps = *(*[]NodeProviderNICoNodeClaimTraceStep)(unsafe.Pointer(&in.Steps))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoNodeClaimTraceResult_To_v1_NodeProviderNICoNodeClaimTraceResult is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoNodeClaimTraceResult_To_v1_NodeProviderNICoNodeClaimTraceResult(in *management.NodeProviderNICoNodeClaimTraceResult, out *NodeProviderNICoNodeClaimTraceResult, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoNodeClaimTraceResult_To_v1_NodeProviderNICoNodeClaimTraceResult(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoNodeClaimTraceStep_To_management_NodeProviderNICoNodeClaimTraceStep(in *NodeProviderNICoNodeClaimTraceStep, out *management.NodeProviderNICoNodeClaimTraceStep, s conversion.Scope) error {
+	out.ID = management.NICoNodeClaimTraceStepID(in.ID)
+	out.Name = in.Name
+	out.Result = management.NICoNodeClaimTraceStepResult(in.Result)
+	out.Detail = in.Detail
+	out.Addresses = *(*[]string)(unsafe.Pointer(&in.Addresses))
+	out.Reason = in.Reason
+	out.Message = in.Message
+	out.Since = (*metav1.Time)(unsafe.Pointer(in.Since))
+	out.Objects = *(*[]management.NodeProviderNICoObject)(unsafe.Pointer(&in.Objects))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoNodeClaimTraceStep_To_management_NodeProviderNICoNodeClaimTraceStep is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoNodeClaimTraceStep_To_management_NodeProviderNICoNodeClaimTraceStep(in *NodeProviderNICoNodeClaimTraceStep, out *management.NodeProviderNICoNodeClaimTraceStep, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoNodeClaimTraceStep_To_management_NodeProviderNICoNodeClaimTraceStep(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoNodeClaimTraceStep_To_v1_NodeProviderNICoNodeClaimTraceStep(in *management.NodeProviderNICoNodeClaimTraceStep, out *NodeProviderNICoNodeClaimTraceStep, s conversion.Scope) error {
+	out.ID = NICoNodeClaimTraceStepID(in.ID)
+	out.Name = in.Name
+	out.Result = NICoNodeClaimTraceStepResult(in.Result)
+	out.Detail = in.Detail
+	out.Addresses = *(*[]string)(unsafe.Pointer(&in.Addresses))
+	out.Reason = in.Reason
+	out.Message = in.Message
+	out.Since = (*metav1.Time)(unsafe.Pointer(in.Since))
+	out.Objects = *(*[]NodeProviderNICoObject)(unsafe.Pointer(&in.Objects))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoNodeClaimTraceStep_To_v1_NodeProviderNICoNodeClaimTraceStep is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoNodeClaimTraceStep_To_v1_NodeProviderNICoNodeClaimTraceStep(in *management.NodeProviderNICoNodeClaimTraceStep, out *NodeProviderNICoNodeClaimTraceStep, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoNodeClaimTraceStep_To_v1_NodeProviderNICoNodeClaimTraceStep(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoObject_To_management_NodeProviderNICoObject(in *NodeProviderNICoObject, out *management.NodeProviderNICoObject, s conversion.Scope) error {
+	out.Kind = in.Kind
+	out.ID = in.ID
+	out.Name = in.Name
+	out.Status = in.Status
+	out.StatusHistory = *(*[]management.NodeProviderNICoMachineStatus)(unsafe.Pointer(&in.StatusHistory))
+	out.Error = in.Error
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoObject_To_management_NodeProviderNICoObject is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoObject_To_management_NodeProviderNICoObject(in *NodeProviderNICoObject, out *management.NodeProviderNICoObject, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoObject_To_management_NodeProviderNICoObject(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoObject_To_v1_NodeProviderNICoObject(in *management.NodeProviderNICoObject, out *NodeProviderNICoObject, s conversion.Scope) error {
+	out.Kind = in.Kind
+	out.ID = in.ID
+	out.Name = in.Name
+	out.Status = in.Status
+	out.StatusHistory = *(*[]NodeProviderNICoMachineStatus)(unsafe.Pointer(&in.StatusHistory))
+	out.Error = in.Error
+	return nil
+}
+
+// Convert_management_NodeProviderNICoObject_To_v1_NodeProviderNICoObject is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoObject_To_v1_NodeProviderNICoObject(in *management.NodeProviderNICoObject, out *NodeProviderNICoObject, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoObject_To_v1_NodeProviderNICoObject(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoSiteInventoryGoneMachine_To_management_NodeProviderNICoSiteInventoryGoneMachine(in *NodeProviderNICoSiteInventoryGoneMachine, out *management.NodeProviderNICoSiteInventoryGoneMachine, s conversion.Scope) error {
+	out.Name = in.Name
+	out.Phase = in.Phase
+	out.HeldBy = management.NICoSiteInventoryHeldBy(in.HeldBy)
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoSiteInventoryGoneMachine_To_management_NodeProviderNICoSiteInventoryGoneMachine is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoSiteInventoryGoneMachine_To_management_NodeProviderNICoSiteInventoryGoneMachine(in *NodeProviderNICoSiteInventoryGoneMachine, out *management.NodeProviderNICoSiteInventoryGoneMachine, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoSiteInventoryGoneMachine_To_management_NodeProviderNICoSiteInventoryGoneMachine(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoSiteInventoryGoneMachine_To_v1_NodeProviderNICoSiteInventoryGoneMachine(in *management.NodeProviderNICoSiteInventoryGoneMachine, out *NodeProviderNICoSiteInventoryGoneMachine, s conversion.Scope) error {
+	out.Name = in.Name
+	out.Phase = in.Phase
+	out.HeldBy = NICoSiteInventoryHeldBy(in.HeldBy)
+	return nil
+}
+
+// Convert_management_NodeProviderNICoSiteInventoryGoneMachine_To_v1_NodeProviderNICoSiteInventoryGoneMachine is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoSiteInventoryGoneMachine_To_v1_NodeProviderNICoSiteInventoryGoneMachine(in *management.NodeProviderNICoSiteInventoryGoneMachine, out *NodeProviderNICoSiteInventoryGoneMachine, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoSiteInventoryGoneMachine_To_v1_NodeProviderNICoSiteInventoryGoneMachine(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoSiteInventoryInstanceType_To_management_NodeProviderNICoSiteInventoryInstanceType(in *NodeProviderNICoSiteInventoryInstanceType, out *management.NodeProviderNICoSiteInventoryInstanceType, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Name = in.Name
+	out.NodeTypes = *(*[]string)(unsafe.Pointer(&in.NodeTypes))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoSiteInventoryInstanceType_To_management_NodeProviderNICoSiteInventoryInstanceType is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoSiteInventoryInstanceType_To_management_NodeProviderNICoSiteInventoryInstanceType(in *NodeProviderNICoSiteInventoryInstanceType, out *management.NodeProviderNICoSiteInventoryInstanceType, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoSiteInventoryInstanceType_To_management_NodeProviderNICoSiteInventoryInstanceType(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoSiteInventoryInstanceType_To_v1_NodeProviderNICoSiteInventoryInstanceType(in *management.NodeProviderNICoSiteInventoryInstanceType, out *NodeProviderNICoSiteInventoryInstanceType, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Name = in.Name
+	out.NodeTypes = *(*[]string)(unsafe.Pointer(&in.NodeTypes))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoSiteInventoryInstanceType_To_v1_NodeProviderNICoSiteInventoryInstanceType is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoSiteInventoryInstanceType_To_v1_NodeProviderNICoSiteInventoryInstanceType(in *management.NodeProviderNICoSiteInventoryInstanceType, out *NodeProviderNICoSiteInventoryInstanceType, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoSiteInventoryInstanceType_To_v1_NodeProviderNICoSiteInventoryInstanceType(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoSiteInventoryMachine_To_management_NodeProviderNICoSiteInventoryMachine(in *NodeProviderNICoSiteInventoryMachine, out *management.NodeProviderNICoSiteInventoryMachine, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Hostname = in.Hostname
+	out.Status = in.Status
+	out.AlertCount = in.AlertCount
+	out.InstanceTypeID = in.InstanceTypeID
+	out.InstanceTypeName = in.InstanceTypeName
+	out.NodeTypes = *(*[]string)(unsafe.Pointer(&in.NodeTypes))
+	out.Machine = in.Machine
+	out.Phase = in.Phase
+	out.NodeClaim = in.NodeClaim
+	out.Flags = *(*[]management.NICoSiteInventoryMachineFlag)(unsafe.Pointer(&in.Flags))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoSiteInventoryMachine_To_management_NodeProviderNICoSiteInventoryMachine is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoSiteInventoryMachine_To_management_NodeProviderNICoSiteInventoryMachine(in *NodeProviderNICoSiteInventoryMachine, out *management.NodeProviderNICoSiteInventoryMachine, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoSiteInventoryMachine_To_management_NodeProviderNICoSiteInventoryMachine(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoSiteInventoryMachine_To_v1_NodeProviderNICoSiteInventoryMachine(in *management.NodeProviderNICoSiteInventoryMachine, out *NodeProviderNICoSiteInventoryMachine, s conversion.Scope) error {
+	out.ID = in.ID
+	out.Hostname = in.Hostname
+	out.Status = in.Status
+	out.AlertCount = in.AlertCount
+	out.InstanceTypeID = in.InstanceTypeID
+	out.InstanceTypeName = in.InstanceTypeName
+	out.NodeTypes = *(*[]string)(unsafe.Pointer(&in.NodeTypes))
+	out.Machine = in.Machine
+	out.Phase = in.Phase
+	out.NodeClaim = in.NodeClaim
+	out.Flags = *(*[]NICoSiteInventoryMachineFlag)(unsafe.Pointer(&in.Flags))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoSiteInventoryMachine_To_v1_NodeProviderNICoSiteInventoryMachine is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoSiteInventoryMachine_To_v1_NodeProviderNICoSiteInventoryMachine(in *management.NodeProviderNICoSiteInventoryMachine, out *NodeProviderNICoSiteInventoryMachine, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoSiteInventoryMachine_To_v1_NodeProviderNICoSiteInventoryMachine(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoSiteInventoryResult_To_management_NodeProviderNICoSiteInventoryResult(in *NodeProviderNICoSiteInventoryResult, out *management.NodeProviderNICoSiteInventoryResult, s conversion.Scope) error {
+	out.ReadTime = in.ReadTime
+	out.InstanceTypesRead = in.InstanceTypesRead
+	out.InstanceTypes = *(*[]management.NodeProviderNICoSiteInventoryInstanceType)(unsafe.Pointer(&in.InstanceTypes))
+	out.Machines = *(*[]management.NodeProviderNICoSiteInventoryMachine)(unsafe.Pointer(&in.Machines))
+	if err := Convert_v1_NodeProviderNICoSiteInventorySync_To_management_NodeProviderNICoSiteInventorySync(&in.Sync, &out.Sync, s); err != nil {
+		return err
+	}
+	out.GoneMachines = *(*[]management.NodeProviderNICoSiteInventoryGoneMachine)(unsafe.Pointer(&in.GoneMachines))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoSiteInventoryResult_To_management_NodeProviderNICoSiteInventoryResult is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoSiteInventoryResult_To_management_NodeProviderNICoSiteInventoryResult(in *NodeProviderNICoSiteInventoryResult, out *management.NodeProviderNICoSiteInventoryResult, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoSiteInventoryResult_To_management_NodeProviderNICoSiteInventoryResult(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoSiteInventoryResult_To_v1_NodeProviderNICoSiteInventoryResult(in *management.NodeProviderNICoSiteInventoryResult, out *NodeProviderNICoSiteInventoryResult, s conversion.Scope) error {
+	out.ReadTime = in.ReadTime
+	out.InstanceTypesRead = in.InstanceTypesRead
+	out.InstanceTypes = *(*[]NodeProviderNICoSiteInventoryInstanceType)(unsafe.Pointer(&in.InstanceTypes))
+	out.Machines = *(*[]NodeProviderNICoSiteInventoryMachine)(unsafe.Pointer(&in.Machines))
+	if err := Convert_management_NodeProviderNICoSiteInventorySync_To_v1_NodeProviderNICoSiteInventorySync(&in.Sync, &out.Sync, s); err != nil {
+		return err
+	}
+	out.GoneMachines = *(*[]NodeProviderNICoSiteInventoryGoneMachine)(unsafe.Pointer(&in.GoneMachines))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoSiteInventoryResult_To_v1_NodeProviderNICoSiteInventoryResult is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoSiteInventoryResult_To_v1_NodeProviderNICoSiteInventoryResult(in *management.NodeProviderNICoSiteInventoryResult, out *NodeProviderNICoSiteInventoryResult, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoSiteInventoryResult_To_v1_NodeProviderNICoSiteInventoryResult(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoSiteInventorySync_To_management_NodeProviderNICoSiteInventorySync(in *NodeProviderNICoSiteInventorySync, out *management.NodeProviderNICoSiteInventorySync, s conversion.Scope) error {
+	out.Synced = in.Synced
+	out.Reason = in.Reason
+	out.LastSyncTime = (*metav1.Time)(unsafe.Pointer(in.LastSyncTime))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoSiteInventorySync_To_management_NodeProviderNICoSiteInventorySync is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoSiteInventorySync_To_management_NodeProviderNICoSiteInventorySync(in *NodeProviderNICoSiteInventorySync, out *management.NodeProviderNICoSiteInventorySync, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoSiteInventorySync_To_management_NodeProviderNICoSiteInventorySync(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoSiteInventorySync_To_v1_NodeProviderNICoSiteInventorySync(in *management.NodeProviderNICoSiteInventorySync, out *NodeProviderNICoSiteInventorySync, s conversion.Scope) error {
+	out.Synced = in.Synced
+	out.Reason = in.Reason
+	out.LastSyncTime = (*metav1.Time)(unsafe.Pointer(in.LastSyncTime))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoSiteInventorySync_To_v1_NodeProviderNICoSiteInventorySync is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoSiteInventorySync_To_v1_NodeProviderNICoSiteInventorySync(in *management.NodeProviderNICoSiteInventorySync, out *NodeProviderNICoSiteInventorySync, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoSiteInventorySync_To_v1_NodeProviderNICoSiteInventorySync(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoTenantResult_To_management_NodeProviderNICoTenantResult(in *NodeProviderNICoTenantResult, out *management.NodeProviderNICoTenantResult, s conversion.Scope) error {
+	out.StuckStep = management.NICoTenantStepID(in.StuckStep)
+	out.Steps = *(*[]management.NodeProviderNICoTenantStep)(unsafe.Pointer(&in.Steps))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoTenantResult_To_management_NodeProviderNICoTenantResult is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoTenantResult_To_management_NodeProviderNICoTenantResult(in *NodeProviderNICoTenantResult, out *management.NodeProviderNICoTenantResult, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoTenantResult_To_management_NodeProviderNICoTenantResult(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoTenantResult_To_v1_NodeProviderNICoTenantResult(in *management.NodeProviderNICoTenantResult, out *NodeProviderNICoTenantResult, s conversion.Scope) error {
+	out.StuckStep = NICoTenantStepID(in.StuckStep)
+	out.Steps = *(*[]NodeProviderNICoTenantStep)(unsafe.Pointer(&in.Steps))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoTenantResult_To_v1_NodeProviderNICoTenantResult is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoTenantResult_To_v1_NodeProviderNICoTenantResult(in *management.NodeProviderNICoTenantResult, out *NodeProviderNICoTenantResult, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoTenantResult_To_v1_NodeProviderNICoTenantResult(in, out, s)
+}
+
+func autoConvert_v1_NodeProviderNICoTenantStep_To_management_NodeProviderNICoTenantStep(in *NodeProviderNICoTenantStep, out *management.NodeProviderNICoTenantStep, s conversion.Scope) error {
+	out.ID = management.NICoTenantStepID(in.ID)
+	out.Name = in.Name
+	out.Result = management.NICoTenantStepResult(in.Result)
+	out.Reason = in.Reason
+	out.Message = in.Message
+	out.Objects = *(*[]management.NodeProviderNICoObject)(unsafe.Pointer(&in.Objects))
+	return nil
+}
+
+// Convert_v1_NodeProviderNICoTenantStep_To_management_NodeProviderNICoTenantStep is an autogenerated conversion function.
+func Convert_v1_NodeProviderNICoTenantStep_To_management_NodeProviderNICoTenantStep(in *NodeProviderNICoTenantStep, out *management.NodeProviderNICoTenantStep, s conversion.Scope) error {
+	return autoConvert_v1_NodeProviderNICoTenantStep_To_management_NodeProviderNICoTenantStep(in, out, s)
+}
+
+func autoConvert_management_NodeProviderNICoTenantStep_To_v1_NodeProviderNICoTenantStep(in *management.NodeProviderNICoTenantStep, out *NodeProviderNICoTenantStep, s conversion.Scope) error {
+	out.ID = NICoTenantStepID(in.ID)
+	out.Name = in.Name
+	out.Result = NICoTenantStepResult(in.Result)
+	out.Reason = in.Reason
+	out.Message = in.Message
+	out.Objects = *(*[]NodeProviderNICoObject)(unsafe.Pointer(&in.Objects))
+	return nil
+}
+
+// Convert_management_NodeProviderNICoTenantStep_To_v1_NodeProviderNICoTenantStep is an autogenerated conversion function.
+func Convert_management_NodeProviderNICoTenantStep_To_v1_NodeProviderNICoTenantStep(in *management.NodeProviderNICoTenantStep, out *NodeProviderNICoTenantStep, s conversion.Scope) error {
+	return autoConvert_management_NodeProviderNICoTenantStep_To_v1_NodeProviderNICoTenantStep(in, out, s)
 }
 
 func autoConvert_v1_NodeProviderSpec_To_management_NodeProviderSpec(in *NodeProviderSpec, out *management.NodeProviderSpec, s conversion.Scope) error {
@@ -13734,6 +14730,58 @@ func autoConvert_management_StorageVolume_To_v1_StorageVolume(in *management.Sto
 // Convert_management_StorageVolume_To_v1_StorageVolume is an autogenerated conversion function.
 func Convert_management_StorageVolume_To_v1_StorageVolume(in *management.StorageVolume, out *StorageVolume, s conversion.Scope) error {
 	return autoConvert_management_StorageVolume_To_v1_StorageVolume(in, out, s)
+}
+
+func autoConvert_v1_StorageVolumeCredentials_To_management_StorageVolumeCredentials(in *StorageVolumeCredentials, out *management.StorageVolumeCredentials, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	out.Endpoint = in.Endpoint
+	out.Bucket = in.Bucket
+	out.AccessKey = in.AccessKey
+	out.SecretKey = in.SecretKey
+	out.CAData = in.CAData
+	return nil
+}
+
+// Convert_v1_StorageVolumeCredentials_To_management_StorageVolumeCredentials is an autogenerated conversion function.
+func Convert_v1_StorageVolumeCredentials_To_management_StorageVolumeCredentials(in *StorageVolumeCredentials, out *management.StorageVolumeCredentials, s conversion.Scope) error {
+	return autoConvert_v1_StorageVolumeCredentials_To_management_StorageVolumeCredentials(in, out, s)
+}
+
+func autoConvert_management_StorageVolumeCredentials_To_v1_StorageVolumeCredentials(in *management.StorageVolumeCredentials, out *StorageVolumeCredentials, s conversion.Scope) error {
+	out.ObjectMeta = in.ObjectMeta
+	out.Endpoint = in.Endpoint
+	out.Bucket = in.Bucket
+	out.AccessKey = in.AccessKey
+	out.SecretKey = in.SecretKey
+	out.CAData = in.CAData
+	return nil
+}
+
+// Convert_management_StorageVolumeCredentials_To_v1_StorageVolumeCredentials is an autogenerated conversion function.
+func Convert_management_StorageVolumeCredentials_To_v1_StorageVolumeCredentials(in *management.StorageVolumeCredentials, out *StorageVolumeCredentials, s conversion.Scope) error {
+	return autoConvert_management_StorageVolumeCredentials_To_v1_StorageVolumeCredentials(in, out, s)
+}
+
+func autoConvert_v1_StorageVolumeCredentialsList_To_management_StorageVolumeCredentialsList(in *StorageVolumeCredentialsList, out *management.StorageVolumeCredentialsList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]management.StorageVolumeCredentials)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_v1_StorageVolumeCredentialsList_To_management_StorageVolumeCredentialsList is an autogenerated conversion function.
+func Convert_v1_StorageVolumeCredentialsList_To_management_StorageVolumeCredentialsList(in *StorageVolumeCredentialsList, out *management.StorageVolumeCredentialsList, s conversion.Scope) error {
+	return autoConvert_v1_StorageVolumeCredentialsList_To_management_StorageVolumeCredentialsList(in, out, s)
+}
+
+func autoConvert_management_StorageVolumeCredentialsList_To_v1_StorageVolumeCredentialsList(in *management.StorageVolumeCredentialsList, out *StorageVolumeCredentialsList, s conversion.Scope) error {
+	out.ListMeta = in.ListMeta
+	out.Items = *(*[]StorageVolumeCredentials)(unsafe.Pointer(&in.Items))
+	return nil
+}
+
+// Convert_management_StorageVolumeCredentialsList_To_v1_StorageVolumeCredentialsList is an autogenerated conversion function.
+func Convert_management_StorageVolumeCredentialsList_To_v1_StorageVolumeCredentialsList(in *management.StorageVolumeCredentialsList, out *StorageVolumeCredentialsList, s conversion.Scope) error {
+	return autoConvert_management_StorageVolumeCredentialsList_To_v1_StorageVolumeCredentialsList(in, out, s)
 }
 
 func autoConvert_v1_StorageVolumeList_To_management_StorageVolumeList(in *StorageVolumeList, out *management.StorageVolumeList, s conversion.Scope) error {

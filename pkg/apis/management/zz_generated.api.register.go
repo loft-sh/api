@@ -267,7 +267,17 @@ var (
 	NewMachineConfigTemplateREST = func(getter generic.RESTOptionsGetter) rest.Storage {
 		return NewMachineConfigTemplateRESTFunc(Factory)
 	}
-	NewMachineConfigTemplateRESTFunc          NewRESTFunc
+	NewMachineConfigTemplateRESTFunc        NewRESTFunc
+	ManagementMachineGroupValidationStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
+		InternalMachineGroupValidation,
+		func() runtime.Object { return &MachineGroupValidation{} },     // Register versioned resource
+		func() runtime.Object { return &MachineGroupValidationList{} }, // Register versioned resource list
+		NewMachineGroupValidationREST,
+	)
+	NewMachineGroupValidationREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewMachineGroupValidationRESTFunc(Factory)
+	}
+	NewMachineGroupValidationRESTFunc         NewRESTFunc
 	ManagementMachineValidationProfileStorage = builders.NewApiResourceWithStorage( // Resource status endpoint
 		InternalMachineValidationProfile,
 		func() runtime.Object { return &MachineValidationProfile{} },     // Register versioned resource
@@ -1063,24 +1073,8 @@ var (
 	NewMachineConsoleREST = func(getter generic.RESTOptionsGetter) rest.Storage {
 		return NewMachineConsoleRESTFunc(Factory)
 	}
-	NewMachineConsoleRESTFunc NewRESTFunc
-	InternalMachineHealthREST = builders.NewInternalSubresource(
-		"machines", "MachineHealth", "health",
-		func() runtime.Object { return &MachineHealth{} },
-	)
-	NewMachineHealthREST = func(getter generic.RESTOptionsGetter) rest.Storage {
-		return NewMachineHealthRESTFunc(Factory)
-	}
-	NewMachineHealthRESTFunc          NewRESTFunc
-	InternalMachineNetworkMetricsREST = builders.NewInternalSubresource(
-		"machines", "MachineNetworkMetrics", "network-metrics",
-		func() runtime.Object { return &MachineNetworkMetrics{} },
-	)
-	NewMachineNetworkMetricsREST = func(getter generic.RESTOptionsGetter) rest.Storage {
-		return NewMachineNetworkMetricsRESTFunc(Factory)
-	}
-	NewMachineNetworkMetricsRESTFunc NewRESTFunc
-	InternalMachineConfigTemplate    = builders.NewInternalResource(
+	NewMachineConsoleRESTFunc     NewRESTFunc
+	InternalMachineConfigTemplate = builders.NewInternalResource(
 		"machineconfigtemplates",
 		"MachineConfigTemplate",
 		func() runtime.Object { return &MachineConfigTemplate{} },
@@ -1091,6 +1085,18 @@ var (
 		"MachineConfigTemplateStatus",
 		func() runtime.Object { return &MachineConfigTemplate{} },
 		func() runtime.Object { return &MachineConfigTemplateList{} },
+	)
+	InternalMachineGroupValidation = builders.NewInternalResource(
+		"machinegroupvalidations",
+		"MachineGroupValidation",
+		func() runtime.Object { return &MachineGroupValidation{} },
+		func() runtime.Object { return &MachineGroupValidationList{} },
+	)
+	InternalMachineGroupValidationStatus = builders.NewInternalResourceStatus(
+		"machinegroupvalidations",
+		"MachineGroupValidationStatus",
+		func() runtime.Object { return &MachineGroupValidation{} },
+		func() runtime.Object { return &MachineGroupValidationList{} },
 	)
 	InternalMachineValidationProfile = builders.NewInternalResource(
 		"machinevalidationprofiles",
@@ -1576,7 +1582,15 @@ var (
 		func() runtime.Object { return &StorageVolume{} },
 		func() runtime.Object { return &StorageVolumeList{} },
 	)
-	InternalSubjectAccessReview = builders.NewInternalResource(
+	InternalStorageVolumeCredentialsREST = builders.NewInternalSubresource(
+		"storagevolumes", "StorageVolumeCredentials", "credentials",
+		func() runtime.Object { return &StorageVolumeCredentials{} },
+	)
+	NewStorageVolumeCredentialsREST = func(getter generic.RESTOptionsGetter) rest.Storage {
+		return NewStorageVolumeCredentialsRESTFunc(Factory)
+	}
+	NewStorageVolumeCredentialsRESTFunc NewRESTFunc
+	InternalSubjectAccessReview         = builders.NewInternalResource(
 		"subjectaccessreviews",
 		"SubjectAccessReview",
 		func() runtime.Object { return &SubjectAccessReview{} },
@@ -1933,10 +1947,10 @@ var (
 		InternalMachine,
 		InternalMachineStatus,
 		InternalMachineConsoleREST,
-		InternalMachineHealthREST,
-		InternalMachineNetworkMetricsREST,
 		InternalMachineConfigTemplate,
 		InternalMachineConfigTemplateStatus,
+		InternalMachineGroupValidation,
+		InternalMachineGroupValidationStatus,
 		InternalMachineValidationProfile,
 		InternalMachineValidationProfileStatus,
 		InternalNetworkEnvironment,
@@ -2013,6 +2027,7 @@ var (
 		InternalStorageProfileStatus,
 		InternalStorageVolume,
 		InternalStorageVolumeStatus,
+		InternalStorageVolumeCredentialsREST,
 		InternalSubjectAccessReview,
 		InternalSubjectAccessReviewStatus,
 		InternalTeam,
@@ -2082,6 +2097,16 @@ func Resource(resource string) schema.GroupResource {
 type AccessKeyType string
 type ImageStoreProtocol string
 type Level string
+type NICoCapacityBlocker string
+type NICoDiagnosticsCheckResult string
+type NICoMachineAlertOn string
+type NICoMachineConsumerKind string
+type NICoNodeClaimTraceStepID string
+type NICoNodeClaimTraceStepResult string
+type NICoSiteInventoryHeldBy string
+type NICoSiteInventoryMachineFlag string
+type NICoTenantStepID string
+type NICoTenantStepResult string
 type OperationPhase string
 type RequestTarget string
 type SharedDatabaseDialect string
@@ -2609,6 +2634,11 @@ type ConnectorStatus struct {
 	Observability *ConnectorObservabilityStatus `json:"observability,omitempty"`
 }
 
+type ConnectorStorageS3Spec struct {
+	Endpoint string `json:"endpoint,omitempty"`
+	CAData   string `json:"caData,omitempty"`
+}
+
 type ConnectorStorageSpec struct {
 	Provider StorageConnectorProvider  `json:"provider"`
 	Weka     *ConnectorStorageWekaSpec `json:"weka,omitempty"`
@@ -2616,15 +2646,16 @@ type ConnectorStorageSpec struct {
 }
 
 type ConnectorStorageVastSpec struct {
-	Endpoint              string `json:"endpoint"`
-	Username              string `json:"username"`
-	Password              string `json:"password,omitempty"`
-	InsecureSkipTLSVerify bool   `json:"insecureSkipTLSVerify,omitempty"`
-	CAData                string `json:"caData,omitempty"`
-	TenantPrefix          string `json:"tenantPrefix,omitempty"`
-	VIPRange              string `json:"vipRange"`
-	VIPSubnetCIDR         int32  `json:"vipSubnetCIDR"`
-	VIPsPerPool           int32  `json:"vipsPerPool,omitempty"`
+	Endpoint              string                  `json:"endpoint"`
+	Username              string                  `json:"username"`
+	Password              string                  `json:"password,omitempty"`
+	InsecureSkipTLSVerify bool                    `json:"insecureSkipTLSVerify,omitempty"`
+	CAData                string                  `json:"caData,omitempty"`
+	TenantPrefix          string                  `json:"tenantPrefix,omitempty"`
+	VIPRange              string                  `json:"vipRange"`
+	VIPSubnetCIDR         int32                   `json:"vipSubnetCIDR"`
+	VIPsPerPool           int32                   `json:"vipsPerPool,omitempty"`
+	S3                    *ConnectorStorageS3Spec `json:"s3,omitempty"`
 }
 
 type ConnectorStorageWekaClientSpec struct {
@@ -2650,6 +2681,7 @@ type ConnectorStorageWekaSpec struct {
 	CAData                string                          `json:"caData,omitempty"`
 	TenantPrefix          string                          `json:"tenantPrefix,omitempty"`
 	Client                *ConnectorStorageWekaClientSpec `json:"client,omitempty"`
+	S3                    *ConnectorStorageS3Spec         `json:"s3,omitempty"`
 }
 
 // +genclient
@@ -2813,16 +2845,22 @@ type Kiosk struct {
 }
 
 type KioskSpec struct {
-	SleepModeConfig                     clusterv1.SleepModeConfig           `json:"sleepModeConfig,omitempty"`
-	StorageClusterQuota                 agentstoragev1.ClusterQuota         `json:"storageClusterQuota,omitempty"`
-	AccessKey                           storagev1.AccessKey                 `json:"accessKey,omitempty"`
-	UISettings                          uiv1.UISettings                     `json:"UISettings,omitempty"`
-	License                             License                             `json:"license,omitempty"`
-	NodeProviderCalculateCostResult     NodeProviderCalculateCostResult     `json:"nodeProviderCalculateCostResult,omitempty"`
-	NodeProviderTerraformValidateResult NodeProviderTerraformValidateResult `json:"nodeProviderTerraformValidateResult,omitempty"`
-	NodeProviderExecResult              NodeProviderExecResult              `json:"nodeProviderExecResult,omitempty"`
-	NodeClaimData                       NodeClaimData                       `json:"nodeClaimData,omitempty"`
-	NetworkEnvironmentData              NetworkEnvironmentData              `json:"networkEnvironmentData,omitempty"`
+	SleepModeConfig                      clusterv1.SleepModeConfig            `json:"sleepModeConfig,omitempty"`
+	StorageClusterQuota                  agentstoragev1.ClusterQuota          `json:"storageClusterQuota,omitempty"`
+	AccessKey                            storagev1.AccessKey                  `json:"accessKey,omitempty"`
+	UISettings                           uiv1.UISettings                      `json:"UISettings,omitempty"`
+	License                              License                              `json:"license,omitempty"`
+	NodeProviderCalculateCostResult      NodeProviderCalculateCostResult      `json:"nodeProviderCalculateCostResult,omitempty"`
+	NodeProviderTerraformValidateResult  NodeProviderTerraformValidateResult  `json:"nodeProviderTerraformValidateResult,omitempty"`
+	NodeProviderExecResult               NodeProviderExecResult               `json:"nodeProviderExecResult,omitempty"`
+	NodeProviderNICoDiagnosticsResult    NodeProviderNICoDiagnosticsResult    `json:"nodeProviderNICoDiagnosticsResult,omitempty"`
+	NodeProviderNICoSiteInventoryResult  NodeProviderNICoSiteInventoryResult  `json:"nodeProviderNICoSiteInventoryResult,omitempty"`
+	NodeProviderNICoMachineResult        NodeProviderNICoMachineResult        `json:"nodeProviderNICoMachineResult,omitempty"`
+	NodeProviderNICoNodeClaimTraceResult NodeProviderNICoNodeClaimTraceResult `json:"nodeProviderNICoNodeClaimTraceResult,omitempty"`
+	NodeProviderNICoTenantResult         NodeProviderNICoTenantResult         `json:"nodeProviderNICoTenantResult,omitempty"`
+	NodeProviderNICoCapacityResult       NodeProviderNICoCapacityResult       `json:"nodeProviderNICoCapacityResult,omitempty"`
+	NodeClaimData                        NodeClaimData                        `json:"nodeClaimData,omitempty"`
+	NetworkEnvironmentData               NetworkEnvironmentData               `json:"networkEnvironmentData,omitempty"`
 }
 
 type KioskStatus struct {
@@ -2923,64 +2961,23 @@ type MachineConsole struct {
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 }
 
+// +genclient
+// +genclient:nonNamespaced
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 
-type MachineHealth struct {
+type MachineGroupValidation struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
-	Status            MachineHealthStatus `json:"status,omitempty"`
+	Spec              MachineGroupValidationSpec   `json:"spec,omitempty"`
+	Status            MachineGroupValidationStatus `json:"status,omitempty"`
 }
 
-type MachineHealthEvent struct {
-	Source          string       `json:"source"`
-	Time            *metav1.Time `json:"time,omitempty"`
-	Type            string       `json:"type"`
-	Severity        string       `json:"severity"`
-	Machine         string       `json:"machine"`
-	Reason          string       `json:"reason,omitempty"`
-	Component       string       `json:"component,omitempty"`
-	Message         string       `json:"message,omitempty"`
-	Classifications []string     `json:"classifications,omitempty"`
+type MachineGroupValidationSpec struct {
+	storagev1.MachineGroupValidationSpec `json:",inline"`
 }
 
-type MachineHealthStatus struct {
-	Source      string               `json:"source,omitempty"`
-	ObservedAt  *metav1.Time         `json:"observedAt,omitempty"`
-	RetrievedAt metav1.Time          `json:"retrievedAt"`
-	Events      []MachineHealthEvent `json:"events,omitempty"`
-}
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type MachineNetworkMetrics struct {
-	metav1.TypeMeta   `json:",inline"`
-	metav1.ObjectMeta `json:"metadata,omitempty"`
-	Status            MachineNetworkMetricsStatus `json:"status,omitempty"`
-}
-
-type MachineNetworkMetricsStatus struct {
-	Source             string                 `json:"source,omitempty"`
-	TelemetryNamespace string                 `json:"telemetryNamespace,omitempty"`
-	RetrievedAt        metav1.Time            `json:"retrievedAt"`
-	WindowSeconds      int64                  `json:"windowSeconds"`
-	StepSeconds        int64                  `json:"stepSeconds"`
-	DPUs               []string               `json:"dpus,omitempty"`
-	Series             []MachineNetworkSeries `json:"series,omitempty"`
-}
-
-type MachineNetworkSample struct {
-	Time  metav1.Time `json:"time"`
-	Value string      `json:"value"`
-}
-
-type MachineNetworkSeries struct {
-	Name     string                 `json:"name"`
-	Category string                 `json:"category"`
-	Unit     string                 `json:"unit"`
-	Source   string                 `json:"source"`
-	DPU      string                 `json:"dpu"`
-	Device   string                 `json:"device,omitempty"`
-	Samples  []MachineNetworkSample `json:"samples,omitempty"`
+type MachineGroupValidationStatus struct {
+	storagev1.MachineGroupValidationStatus `json:",inline"`
 }
 
 type MachineSpec struct {
@@ -3178,6 +3175,240 @@ type NodeProviderExecSpec struct {
 
 type NodeProviderExecStatus struct {
 	Result pkgruntime.RawExtension `json:"result,omitempty"`
+}
+
+type NodeProviderNICoCapacityClaim struct {
+	Namespace string `json:"namespace"`
+	Name      string `json:"name"`
+	NodeType  string `json:"nodeType,omitempty"`
+}
+
+type NodeProviderNICoCapacityNodeType struct {
+	Name         string                         `json:"name"`
+	Quota        *NodeProviderNICoCapacityQuota `json:"quota,omitempty"`
+	FreeMachines int                            `json:"freeMachines"`
+	BlockedBy    NICoCapacityBlocker            `json:"blockedBy,omitempty"`
+}
+
+type NodeProviderNICoCapacityQuota struct {
+	Used  int `json:"used"`
+	Limit int `json:"limit"`
+}
+
+type NodeProviderNICoCapacityResult struct {
+	NodeTypes     []NodeProviderNICoCapacityNodeType `json:"nodeTypes"`
+	WaitingClaims []NodeProviderNICoCapacityClaim    `json:"waitingClaims,omitempty"`
+}
+
+type NodeProviderNICoDiagnosticsCheck struct {
+	ID     string                     `json:"id"`
+	Name   string                     `json:"name"`
+	Result NICoDiagnosticsCheckResult `json:"result"`
+	Detail string                     `json:"detail,omitempty"`
+	Cause  string                     `json:"cause,omitempty"`
+}
+
+type NodeProviderNICoDiagnosticsIPBlock struct {
+	ID              string `json:"id,omitempty"`
+	Name            string `json:"name,omitempty"`
+	SiteID          string `json:"siteId,omitempty"`
+	TenantID        string `json:"tenantId,omitempty"`
+	RoutingType     string `json:"routingType,omitempty"`
+	Prefix          string `json:"prefix,omitempty"`
+	PrefixLength    int    `json:"prefixLength,omitempty"`
+	ProtocolVersion string `json:"protocolVersion,omitempty"`
+	Status          string `json:"status,omitempty"`
+}
+
+type NodeProviderNICoDiagnosticsMachines struct {
+	Total int `json:"total"`
+	Ready int `json:"ready"`
+	Error int `json:"error"`
+}
+
+type NodeProviderNICoDiagnosticsResult struct {
+	ReadTime metav1.Time                        `json:"readTime"`
+	Checks   []NodeProviderNICoDiagnosticsCheck `json:"checks"`
+	NICo     NodeProviderNICoDiagnosticsSummary `json:"nico,omitempty"`
+}
+
+type NodeProviderNICoDiagnosticsSummary struct {
+	SiteID      string                               `json:"siteId,omitempty"`
+	SiteName    string                               `json:"siteName,omitempty"`
+	NetworkMode string                               `json:"networkMode,omitempty"`
+	Machines    *NodeProviderNICoDiagnosticsMachines `json:"machines,omitempty"`
+	SiteIPBlock *NodeProviderNICoDiagnosticsIPBlock  `json:"siteIPBlock,omitempty"`
+}
+
+type NodeProviderNICoMachineAlert struct {
+	ID      string             `json:"id"`
+	On      NICoMachineAlertOn `json:"on"`
+	Target  string             `json:"target,omitempty"`
+	Message string             `json:"message,omitempty"`
+}
+
+type NodeProviderNICoMachineBIOS struct {
+	Version string `json:"version,omitempty"`
+	Date    string `json:"date,omitempty"`
+}
+
+type NodeProviderNICoMachineBMC struct {
+	IP  string `json:"ip,omitempty"`
+	MAC string `json:"mac,omitempty"`
+}
+
+type NodeProviderNICoMachineConsumer struct {
+	Kind         NICoMachineConsumerKind `json:"kind"`
+	Name         string                  `json:"name"`
+	DisplayName  string                  `json:"displayName,omitempty"`
+	NodePool     string                  `json:"nodePool,omitempty"`
+	ControlPlane bool                    `json:"controlPlane,omitempty"`
+}
+
+type NodeProviderNICoMachineHealth struct {
+	Successes []NodeProviderNICoMachineSuccess `json:"successes,omitempty"`
+	Alerts    []NodeProviderNICoMachineAlert   `json:"alerts,omitempty"`
+}
+
+type NodeProviderNICoMachineInstance struct {
+	ID     string   `json:"id"`
+	Name   string   `json:"name,omitempty"`
+	Status string   `json:"status,omitempty"`
+	IPs    []string `json:"ips,omitempty"`
+	Error  string   `json:"error,omitempty"`
+}
+
+type NodeProviderNICoMachineInterface struct {
+	MAC     string   `json:"mac,omitempty"`
+	IPs     []string `json:"ips,omitempty"`
+	Primary bool     `json:"primary,omitempty"`
+}
+
+type NodeProviderNICoMachineNodeClaim struct {
+	Namespace string `json:"namespace"`
+	Name      string `json:"name"`
+	Phase     string `json:"phase,omitempty"`
+}
+
+type NodeProviderNICoMachineResult struct {
+	ID                 string                             `json:"id"`
+	Hostname           string                             `json:"hostname,omitempty"`
+	Status             string                             `json:"status,omitempty"`
+	StatusSince        *metav1.Time                       `json:"statusSince,omitempty"`
+	MaintenanceMessage string                             `json:"maintenanceMessage,omitempty"`
+	InstanceTypeID     string                             `json:"instanceTypeId,omitempty"`
+	InstanceTypeName   string                             `json:"instanceTypeName,omitempty"`
+	NodeTypes          []string                           `json:"nodeTypes,omitempty"`
+	Machine            string                             `json:"machine,omitempty"`
+	BMC                *NodeProviderNICoMachineBMC        `json:"bmc,omitempty"`
+	BIOS               *NodeProviderNICoMachineBIOS       `json:"bios,omitempty"`
+	Interfaces         []NodeProviderNICoMachineInterface `json:"interfaces,omitempty"`
+	Health             NodeProviderNICoMachineHealth      `json:"health"`
+	History            []NodeProviderNICoMachineStatus    `json:"history,omitempty"`
+	UsedBy             NodeProviderNICoMachineUsedBy      `json:"usedBy"`
+}
+
+type NodeProviderNICoMachineStatus struct {
+	Status  string      `json:"status"`
+	Message string      `json:"message,omitempty"`
+	Since   metav1.Time `json:"since"`
+}
+
+type NodeProviderNICoMachineSuccess struct {
+	ID     string `json:"id"`
+	Target string `json:"target,omitempty"`
+}
+
+type NodeProviderNICoMachineUsedBy struct {
+	Tenant       string                            `json:"tenant,omitempty"`
+	Project      string                            `json:"project,omitempty"`
+	Consumer     *NodeProviderNICoMachineConsumer  `json:"consumer,omitempty"`
+	NodeClaim    *NodeProviderNICoMachineNodeClaim `json:"nodeClaim,omitempty"`
+	Instance     *NodeProviderNICoMachineInstance  `json:"instance,omitempty"`
+	NICoTenantID string                            `json:"nicoTenantId,omitempty"`
+}
+
+type NodeProviderNICoNodeClaimTraceResult struct {
+	Phase     string                               `json:"phase,omitempty"`
+	Consumer  *NodeProviderNICoMachineConsumer     `json:"consumer,omitempty"`
+	StuckStep NICoNodeClaimTraceStepID             `json:"stuckStep,omitempty"`
+	Steps     []NodeProviderNICoNodeClaimTraceStep `json:"steps"`
+}
+
+type NodeProviderNICoNodeClaimTraceStep struct {
+	ID        NICoNodeClaimTraceStepID     `json:"id"`
+	Name      string                       `json:"name"`
+	Result    NICoNodeClaimTraceStepResult `json:"result"`
+	Detail    string                       `json:"detail,omitempty"`
+	Addresses []string                     `json:"addresses,omitempty"`
+	Reason    string                       `json:"reason,omitempty"`
+	Message   string                       `json:"message,omitempty"`
+	Since     *metav1.Time                 `json:"since,omitempty"`
+	Objects   []NodeProviderNICoObject     `json:"objects,omitempty"`
+}
+
+type NodeProviderNICoObject struct {
+	Kind          string                          `json:"kind"`
+	ID            string                          `json:"id"`
+	Name          string                          `json:"name,omitempty"`
+	Status        string                          `json:"status,omitempty"`
+	StatusHistory []NodeProviderNICoMachineStatus `json:"statusHistory,omitempty"`
+	Error         string                          `json:"error,omitempty"`
+}
+
+type NodeProviderNICoSiteInventoryGoneMachine struct {
+	Name   string                  `json:"name"`
+	Phase  string                  `json:"phase,omitempty"`
+	HeldBy NICoSiteInventoryHeldBy `json:"heldBy"`
+}
+
+type NodeProviderNICoSiteInventoryInstanceType struct {
+	ID        string   `json:"id"`
+	Name      string   `json:"name,omitempty"`
+	NodeTypes []string `json:"nodeTypes,omitempty"`
+}
+
+type NodeProviderNICoSiteInventoryMachine struct {
+	ID               string                         `json:"id"`
+	Hostname         string                         `json:"hostname,omitempty"`
+	Status           string                         `json:"status,omitempty"`
+	AlertCount       int                            `json:"alertCount"`
+	InstanceTypeID   string                         `json:"instanceTypeId,omitempty"`
+	InstanceTypeName string                         `json:"instanceTypeName,omitempty"`
+	NodeTypes        []string                       `json:"nodeTypes,omitempty"`
+	Machine          string                         `json:"machine,omitempty"`
+	Phase            string                         `json:"phase,omitempty"`
+	NodeClaim        string                         `json:"nodeClaim,omitempty"`
+	Flags            []NICoSiteInventoryMachineFlag `json:"flags,omitempty"`
+}
+
+type NodeProviderNICoSiteInventoryResult struct {
+	ReadTime          metav1.Time                                 `json:"readTime"`
+	InstanceTypesRead bool                                        `json:"instanceTypesRead"`
+	InstanceTypes     []NodeProviderNICoSiteInventoryInstanceType `json:"instanceTypes"`
+	Machines          []NodeProviderNICoSiteInventoryMachine      `json:"machines"`
+	Sync              NodeProviderNICoSiteInventorySync           `json:"sync"`
+	GoneMachines      []NodeProviderNICoSiteInventoryGoneMachine  `json:"goneMachines,omitempty"`
+}
+
+type NodeProviderNICoSiteInventorySync struct {
+	Synced       bool         `json:"synced"`
+	Reason       string       `json:"reason,omitempty"`
+	LastSyncTime *metav1.Time `json:"lastSyncTime,omitempty"`
+}
+
+type NodeProviderNICoTenantResult struct {
+	StuckStep NICoTenantStepID             `json:"stuckStep,omitempty"`
+	Steps     []NodeProviderNICoTenantStep `json:"steps"`
+}
+
+type NodeProviderNICoTenantStep struct {
+	ID      NICoTenantStepID         `json:"id"`
+	Name    string                   `json:"name"`
+	Result  NICoTenantStepResult     `json:"result"`
+	Reason  string                   `json:"reason,omitempty"`
+	Message string                   `json:"message,omitempty"`
+	Objects []NodeProviderNICoObject `json:"objects,omitempty"`
 }
 
 type NodeProviderSpec struct {
@@ -3958,6 +4189,18 @@ type StorageVolume struct {
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	Spec              StorageVolumeSpec   `json:"spec,omitempty"`
 	Status            StorageVolumeStatus `json:"status,omitempty"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type StorageVolumeCredentials struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Endpoint          string `json:"endpoint,omitempty"`
+	Bucket            string `json:"bucket,omitempty"`
+	AccessKey         string `json:"accessKey,omitempty"`
+	SecretKey         string `json:"secretKey,omitempty"`
+	CAData            string `json:"caData,omitempty"`
 }
 
 type StorageVolumeSpec struct {
@@ -7139,22 +7382,6 @@ type MachineConsoleList struct {
 	Items           []MachineConsole `json:"items"`
 }
 
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type MachineHealthList struct {
-	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []MachineHealth `json:"items"`
-}
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type MachineNetworkMetricsList struct {
-	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []MachineNetworkMetrics `json:"items"`
-}
-
 func (Machine) NewStatus() interface{} {
 	return MachineStatus{}
 }
@@ -7368,6 +7595,125 @@ func (s *storageMachineConfigTemplate) UpdateMachineConfigTemplate(ctx context.C
 }
 
 func (s *storageMachineConfigTemplate) DeleteMachineConfigTemplate(ctx context.Context, id string) (bool, error) {
+	st := s.GetStandardStorage()
+	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
+	return sync, err
+}
+
+// MachineGroupValidation Functions and Structs
+//
+// +k8s:deepcopy-gen=false
+type MachineGroupValidationStrategy struct {
+	builders.DefaultStorageStrategy
+}
+
+// +k8s:deepcopy-gen=false
+type MachineGroupValidationStatusStrategy struct {
+	builders.DefaultStatusStorageStrategy
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineGroupValidationList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineGroupValidation `json:"items"`
+}
+
+func (MachineGroupValidation) NewStatus() interface{} {
+	return MachineGroupValidationStatus{}
+}
+
+func (pc *MachineGroupValidation) GetStatus() interface{} {
+	return pc.Status
+}
+
+func (pc *MachineGroupValidation) SetStatus(s interface{}) {
+	pc.Status = s.(MachineGroupValidationStatus)
+}
+
+func (pc *MachineGroupValidation) GetSpec() interface{} {
+	return pc.Spec
+}
+
+func (pc *MachineGroupValidation) SetSpec(s interface{}) {
+	pc.Spec = s.(MachineGroupValidationSpec)
+}
+
+func (pc *MachineGroupValidation) GetObjectMeta() *metav1.ObjectMeta {
+	return &pc.ObjectMeta
+}
+
+func (pc *MachineGroupValidation) SetGeneration(generation int64) {
+	pc.ObjectMeta.Generation = generation
+}
+
+func (pc MachineGroupValidation) GetGeneration() int64 {
+	return pc.ObjectMeta.Generation
+}
+
+// Registry is an interface for things that know how to store MachineGroupValidation.
+// +k8s:deepcopy-gen=false
+type MachineGroupValidationRegistry interface {
+	ListMachineGroupValidations(ctx context.Context, options *internalversion.ListOptions) (*MachineGroupValidationList, error)
+	GetMachineGroupValidation(ctx context.Context, id string, options *metav1.GetOptions) (*MachineGroupValidation, error)
+	CreateMachineGroupValidation(ctx context.Context, id *MachineGroupValidation) (*MachineGroupValidation, error)
+	UpdateMachineGroupValidation(ctx context.Context, id *MachineGroupValidation) (*MachineGroupValidation, error)
+	DeleteMachineGroupValidation(ctx context.Context, id string) (bool, error)
+}
+
+// NewRegistry returns a new Registry interface for the given Storage. Any mismatched types will panic.
+func NewMachineGroupValidationRegistry(sp builders.StandardStorageProvider) MachineGroupValidationRegistry {
+	return &storageMachineGroupValidation{sp}
+}
+
+// Implement Registry
+// storage puts strong typing around storage calls
+// +k8s:deepcopy-gen=false
+type storageMachineGroupValidation struct {
+	builders.StandardStorageProvider
+}
+
+func (s *storageMachineGroupValidation) ListMachineGroupValidations(ctx context.Context, options *internalversion.ListOptions) (*MachineGroupValidationList, error) {
+	if options != nil && options.FieldSelector != nil && !options.FieldSelector.Empty() {
+		return nil, fmt.Errorf("field selector not supported yet")
+	}
+	st := s.GetStandardStorage()
+	obj, err := st.List(ctx, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*MachineGroupValidationList), err
+}
+
+func (s *storageMachineGroupValidation) GetMachineGroupValidation(ctx context.Context, id string, options *metav1.GetOptions) (*MachineGroupValidation, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Get(ctx, id, options)
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*MachineGroupValidation), nil
+}
+
+func (s *storageMachineGroupValidation) CreateMachineGroupValidation(ctx context.Context, object *MachineGroupValidation) (*MachineGroupValidation, error) {
+	st := s.GetStandardStorage()
+	obj, err := st.Create(ctx, object, nil, &metav1.CreateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*MachineGroupValidation), nil
+}
+
+func (s *storageMachineGroupValidation) UpdateMachineGroupValidation(ctx context.Context, object *MachineGroupValidation) (*MachineGroupValidation, error) {
+	st := s.GetStandardStorage()
+	obj, _, err := st.Update(ctx, object.Name, rest.DefaultUpdatedObjectInfo(object), nil, nil, false, &metav1.UpdateOptions{})
+	if err != nil {
+		return nil, err
+	}
+	return obj.(*MachineGroupValidation), nil
+}
+
+func (s *storageMachineGroupValidation) DeleteMachineGroupValidation(ctx context.Context, id string) (bool, error) {
 	st := s.GetStandardStorage()
 	_, sync, err := st.Delete(ctx, id, nil, &metav1.DeleteOptions{})
 	return sync, err
@@ -11073,6 +11419,14 @@ type StorageVolumeList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []StorageVolume `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type StorageVolumeCredentialsList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []StorageVolumeCredentials `json:"items"`
 }
 
 func (StorageVolume) NewStatus() interface{} {

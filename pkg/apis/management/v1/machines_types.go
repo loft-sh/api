@@ -15,8 +15,6 @@ import (
 // +k8s:openapi-gen=true
 // +resource:path=machines,rest=MachineREST
 // +subresource:request=MachineConsole,path=console,kind=MachineConsole,rest=MachineConsoleREST
-// +subresource:request=MachineHealth,path=health,kind=MachineHealth,rest=MachineHealthREST
-// +subresource:request=MachineNetworkMetrics,path=network-metrics,kind=MachineNetworkMetrics,rest=MachineNetworkMetricsREST
 type Machine struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`

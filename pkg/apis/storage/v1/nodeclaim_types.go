@@ -20,8 +20,6 @@ const (
 	// NodeClaimConditionTypePreferredDeletion indicates the NodeClaim is a preferred candidate for deletion.
 	NodeClaimConditionTypePreferredDeletion = "PreferredDeletion"
 	NodeClaimReasonMachineLeftNodeType      = "MachineLeftNodeType"
-	// NodeClaimConditionTypeNVLinkPartitionJoined reports whether every GPU of the claim joined its NVLink partition.
-	NodeClaimConditionTypeNVLinkPartitionJoined = "NVLinkPartitionJoined"
 )
 
 var (
@@ -195,17 +193,6 @@ type NodeClaimStatus struct {
 	// Power describes the observed power state of the machine.
 	// +optional
 	Power *NodeClaimPower `json:"power,omitempty"`
-
-	// NVLink describes the NVLink state of the machine backing the claim.
-	// +optional
-	NVLink *NodeClaimNVLinkStatus `json:"nvLink,omitempty"`
-}
-
-// NodeClaimNVLinkStatus is the observed NVLink state of a claimed machine.
-type NodeClaimNVLinkStatus struct {
-	// DomainUUID is the NVLink domain UUID the provider reports for the machine's GPUs.
-	// +optional
-	DomainUUID string `json:"domainUUID,omitempty"`
 }
 
 // NodeClaimPowerState is the power state of a machine.
@@ -242,17 +229,6 @@ const NodeClaimValidationTaintKey = "machines.vcluster.com/validation"
 // per-provider keys written before this one are read as a fallback through
 // provider.Descriptor.LegacyClaimMachineIDAnnotation.
 const ClaimMachineIDAnnotation = "machines.vcluster.com/machine-id"
-
-// NodeClaimPlacementGroupLabel, on a NodeClaim, makes it a member of a placement
-// group: the claims in one namespace with the same value are placed all or
-// nothing. NodeClaimPlacementGroupSizeAnnotation says how many claims the group
-// holds. Providers that do not support placement groups place each claim alone.
-const NodeClaimPlacementGroupLabel = "machines.vcluster.com/placement-group"
-
-// NodeClaimPlacementGroupSizeAnnotation, on a member of a placement group, is the
-// number of claims in the group. No member is placed until that many exist and
-// all of them fit.
-const NodeClaimPlacementGroupSizeAnnotation = "machines.vcluster.com/placement-group-size"
 
 type NodeClaimPower struct {
 	// State is the power state.

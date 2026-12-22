@@ -52,6 +52,10 @@ func (c *FakeStorageV1) MachineConfigTemplates(namespace string) v1.MachineConfi
 	return newFakeMachineConfigTemplates(c, namespace)
 }
 
+func (c *FakeStorageV1) MachineGroupValidations() v1.MachineGroupValidationInterface {
+	return newFakeMachineGroupValidations(c)
+}
+
 func (c *FakeStorageV1) MachineValidationProfiles() v1.MachineValidationProfileInterface {
 	return newFakeMachineValidationProfiles(c)
 }

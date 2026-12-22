@@ -22,6 +22,8 @@ type MachineExpansion interface{}
 
 type MachineConfigTemplateExpansion interface{}
 
+type MachineGroupValidationExpansion interface{}
+
 type MachineValidationProfileExpansion interface{}
 
 type NetworkEnvironmentExpansion interface{}

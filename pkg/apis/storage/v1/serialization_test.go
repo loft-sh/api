@@ -58,6 +58,35 @@ func TestMachineValidationFieldsOmitWhatIsUnset(t *testing.T) {
 	}
 }
 
+func TestMachineNodeTypeKeepsSelectingNoMachineApartFromSelectingAll(t *testing.T) {
+	for name, test := range map[string]struct {
+		stored   string
+		selector bool
+	}{
+		"no machines block":        {stored: `{}`},
+		"a block with no selector": {stored: `{"machines":{}}`},
+		"an empty selector":        {stored: `{"machines":{"selector":{}}}`, selector: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			spec := MachineNodeTypeSpec{}
+			if err := json.Unmarshal([]byte(test.stored), &spec); err != nil {
+				t.Fatal(err)
+			}
+			encoded, err := json.Marshal(spec)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var roundTrip MachineNodeTypeSpec
+			if err := json.Unmarshal(encoded, &roundTrip); err != nil {
+				t.Fatal(err)
+			}
+			if got := roundTrip.Machines.Selector != nil; got != test.selector {
+				t.Fatalf("selector set = %t, want %t", got, test.selector)
+			}
+		})
+	}
+}
+
 func TestMachineValidationProfileKeepsSelectingNoMachineApartFromSelectingAll(t *testing.T) {
 	for name, test := range map[string]struct {
 		stored   string

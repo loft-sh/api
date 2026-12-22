@@ -8,6 +8,7 @@ import (
 
 // StorageProtocol is one way tenants reach a tier's data. A tier may offer several, for example
 // file and object access to the same data.
+// +enum
 type StorageProtocol string
 
 const (
@@ -101,7 +102,8 @@ type StorageProfileSpec struct {
 	ConnectorRef string `json:"connectorRef"`
 
 	// Protocols is how tenants reach the tier's data: posix (the vendor's native file client), nfs,
-	// smb, s3 or block, one or several for the same data. WEKA serves posix today, VAST nfs.
+	// smb, s3 or block, one or several for the same data. WEKA serves posix and s3, VAST nfs and s3.
+	// s3 is only valid next to the file protocol: it adds a bucket over the storage's volume.
 	// +optional
 	Protocols []StorageProtocol `json:"protocols,omitempty"`
 
@@ -168,8 +170,9 @@ type VastVolumeSection struct {
 	// +optional
 	ViewPolicy *runtime.RawExtension `json:"viewPolicy,omitempty"`
 
-	// View is the body of POST /views/ minus name, path, policy_id and tenant_id. The path is
-	// /<tenant>/<storage>; protocols defaults to NFS and create_dir to true.
+	// View is the body of POST /views/ minus name, path, policy_id, tenant_id, bucket and
+	// bucket_owner. The path is /<tenant>/<storage>; protocols defaults to NFS, may not list S3,
+	// which the platform adds when spec.protocols lists s3, and create_dir defaults to true.
 	// +optional
 	View *runtime.RawExtension `json:"view,omitempty"`
 
@@ -241,6 +244,12 @@ type WekaTenantSection struct {
 	// username and password. The role defaults to Regular, which a mount token needs.
 	// +optional
 	MountUser *runtime.RawExtension `json:"mountUser,omitempty"`
+
+	// S3User is the body of POST /users for the tenant's S3 identity, minus username, password,
+	// role (always S3) and org. posix_uid and posix_gid, the owner of objects written over S3,
+	// default to 0.
+	// +optional
+	S3User *runtime.RawExtension `json:"s3User,omitempty"`
 }
 
 // WekaVolumeSection holds the documents that describe one volume, a filesystem on WEKA.
@@ -259,7 +268,7 @@ func (s *WekaStorageSection) TenantPart() *WekaTenantSection {
 	if s == nil {
 		return nil
 	}
-	return &WekaTenantSection{Tenant: copyRaw(s.Tenant), CSIUser: copyRaw(s.CSIUser), MountUser: copyRaw(s.MountUser)}
+	return &WekaTenantSection{Tenant: copyRaw(s.Tenant), CSIUser: copyRaw(s.CSIUser), MountUser: copyRaw(s.MountUser), S3User: copyRaw(s.S3User)}
 }
 
 // VolumePart is a copy of the volume-level documents, nil for a nil section.

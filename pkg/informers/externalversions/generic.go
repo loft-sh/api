@@ -60,6 +60,8 @@ func (f *sharedInformerFactory) ForResource(resource schema.GroupVersionResource
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Management().V1().ClusterRoleTemplates().Informer()}, nil
 	case v1.SchemeGroupVersion.WithResource("configs"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Management().V1().Configs().Informer()}, nil
+	case v1.SchemeGroupVersion.WithResource("connectors"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Management().V1().Connectors().Informer()}, nil
 	case v1.SchemeGroupVersion.WithResource("convertvirtualclusterconfigs"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Management().V1().ConvertVirtualClusterConfigs().Informer()}, nil
 	case v1.SchemeGroupVersion.WithResource("directclusterendpointtokens"):
@@ -78,6 +80,8 @@ func (f *sharedInformerFactory) ForResource(resource schema.GroupVersionResource
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Management().V1().Machines().Informer()}, nil
 	case v1.SchemeGroupVersion.WithResource("machineconfigtemplates"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Management().V1().MachineConfigTemplates().Informer()}, nil
+	case v1.SchemeGroupVersion.WithResource("machinegroupvalidations"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Management().V1().MachineGroupValidations().Informer()}, nil
 	case v1.SchemeGroupVersion.WithResource("machinevalidationprofiles"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Management().V1().MachineValidationProfiles().Informer()}, nil
 	case v1.SchemeGroupVersion.WithResource("networkenvironments"):
@@ -178,6 +182,8 @@ func (f *sharedInformerFactory) ForResource(resource schema.GroupVersionResource
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Storage().V1().Machines().Informer()}, nil
 	case storagev1.SchemeGroupVersion.WithResource("machineconfigtemplates"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Storage().V1().MachineConfigTemplates().Informer()}, nil
+	case storagev1.SchemeGroupVersion.WithResource("machinegroupvalidations"):
+		return &genericInformer{resource: resource.GroupResource(), informer: f.Storage().V1().MachineGroupValidations().Informer()}, nil
 	case storagev1.SchemeGroupVersion.WithResource("machinevalidationprofiles"):
 		return &genericInformer{resource: resource.GroupResource(), informer: f.Storage().V1().MachineValidationProfiles().Informer()}, nil
 	case storagev1.SchemeGroupVersion.WithResource("networkenvironments"):

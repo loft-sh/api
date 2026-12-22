@@ -68,10 +68,10 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&Machine{},
 		&MachineList{},
 		&MachineConsole{},
-		&MachineHealth{},
-		&MachineNetworkMetrics{},
 		&MachineConfigTemplate{},
 		&MachineConfigTemplateList{},
+		&MachineGroupValidation{},
+		&MachineGroupValidationList{},
 		&MachineValidationProfile{},
 		&MachineValidationProfileList{},
 		&NetworkEnvironment{},
@@ -148,6 +148,7 @@ func addKnownTypes(scheme *runtime.Scheme) error {
 		&StorageProfileList{},
 		&StorageVolume{},
 		&StorageVolumeList{},
+		&StorageVolumeCredentials{},
 		&SubjectAccessReview{},
 		&SubjectAccessReviewList{},
 		&Team{},
@@ -294,19 +295,8 @@ var (
 			nil,
 			management.NewMachineConsoleREST,
 		),
-		builders.NewApiResourceWithStorage(
-			management.InternalMachineHealthREST,
-			func() runtime.Object { return &MachineHealth{} }, // Register versioned resource
-			nil,
-			management.NewMachineHealthREST,
-		),
-		builders.NewApiResourceWithStorage(
-			management.InternalMachineNetworkMetricsREST,
-			func() runtime.Object { return &MachineNetworkMetrics{} }, // Register versioned resource
-			nil,
-			management.NewMachineNetworkMetricsREST,
-		),
 		management.ManagementMachineConfigTemplateStorage,
+		management.ManagementMachineGroupValidationStorage,
 		management.ManagementMachineValidationProfileStorage,
 		management.ManagementNetworkEnvironmentStorage,
 		builders.NewApiResourceWithStorage(
@@ -477,6 +467,12 @@ var (
 			func() runtime.Object { return &StorageVolume{} },     // Register versioned resource
 			func() runtime.Object { return &StorageVolumeList{} }, // Register versioned resource list
 			management.NewStorageVolumeStatusREST),
+		builders.NewApiResourceWithStorage(
+			management.InternalStorageVolumeCredentialsREST,
+			func() runtime.Object { return &StorageVolumeCredentials{} }, // Register versioned resource
+			nil,
+			management.NewStorageVolumeCredentialsREST,
+		),
 		management.ManagementSubjectAccessReviewStorage,
 		management.ManagementTeamStorage,
 		builders.NewApiResourceWithStorage(
@@ -927,26 +923,18 @@ type MachineConsoleList struct {
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 
-type MachineHealthList struct {
-	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []MachineHealth `json:"items"`
-}
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-type MachineNetworkMetricsList struct {
-	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
-	Items           []MachineNetworkMetrics `json:"items"`
-}
-
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
 type MachineConfigTemplateList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []MachineConfigTemplate `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type MachineGroupValidationList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []MachineGroupValidation `json:"items"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
@@ -1307,6 +1295,14 @@ type StorageVolumeList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []StorageVolume `json:"items"`
+}
+
+// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
+
+type StorageVolumeCredentialsList struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items           []StorageVolumeCredentials `json:"items"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object

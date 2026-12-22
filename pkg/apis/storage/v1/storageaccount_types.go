@@ -17,12 +17,17 @@ const (
 	// the keys of the tenant's encrypted storages; the message names its type and scope. Storages
 	// the platform creates with encryption are refused without one; an imported one is not checked.
 	StorageAccountConditionTypeKMSConfigured = "KMSConfigured"
+	// StorageAccountConditionTypeObjectIdentity is true once the tenant's S3 identity and its keys
+	// exist, false with the storage system's answer when minting them failed. Absent until a storage
+	// of the tenant on the connector offers s3; the storages read it to report ObjectReady.
+	StorageAccountConditionTypeObjectIdentity = "ObjectIdentity"
 )
 
 var StorageAccountConditions = []agentstoragev1.ConditionType{
 	StorageAccountConditionTypeProvisioned,
 	StorageAccountConditionTypeSynced,
 	StorageAccountConditionTypeKMSConfigured,
+	StorageAccountConditionTypeObjectIdentity,
 }
 
 // StorageAccountPhase is where a StorageAccount is in its lifecycle.
@@ -229,6 +234,10 @@ type StorageAccountIdentities struct {
 	// Mount is the mount-only identity machines mount with.
 	// +optional
 	Mount string `json:"mount,omitempty"`
+	// S3 is the tenant's S3 identity, which this account mints once a storage of the tenant on the
+	// connector offers s3, and reports from the pass that mints it. Its keys stay in the Secret.
+	// +optional
+	S3 string `json:"s3,omitempty"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object

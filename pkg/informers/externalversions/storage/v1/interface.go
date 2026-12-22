@@ -28,6 +28,8 @@ type Interface interface {
 	Machines() MachineInformer
 	// MachineConfigTemplates returns a MachineConfigTemplateInformer.
 	MachineConfigTemplates() MachineConfigTemplateInformer
+	// MachineGroupValidations returns a MachineGroupValidationInformer.
+	MachineGroupValidations() MachineGroupValidationInformer
 	// MachineValidationProfiles returns a MachineValidationProfileInformer.
 	MachineValidationProfiles() MachineValidationProfileInformer
 	// NetworkEnvironments returns a NetworkEnvironmentInformer.
@@ -143,6 +145,11 @@ func (v *version) Machines() MachineInformer {
 // MachineConfigTemplates returns a MachineConfigTemplateInformer.
 func (v *version) MachineConfigTemplates() MachineConfigTemplateInformer {
 	return &machineConfigTemplateInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
+}
+
+// MachineGroupValidations returns a MachineGroupValidationInformer.
+func (v *version) MachineGroupValidations() MachineGroupValidationInformer {
+	return &machineGroupValidationInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
 // MachineValidationProfiles returns a MachineValidationProfileInformer.

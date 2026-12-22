@@ -219,25 +219,6 @@ type ConsoleOptions struct {
 	Encryption bool `json:"encryption,omitempty"`
 }
 
-// +k8s:conversion-gen:explicit-from=net/url.Values
-// +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
-
-// MachineNetworkMetricsOptions are the query parameters of machines/network-metrics: how far back
-// the samples go and how far apart they are. Zero values take the defaults.
-type MachineNetworkMetricsOptions struct {
-	metav1.TypeMeta `json:",inline"`
-
-	// WindowSeconds is how far back from now the samples go: 900 when unset, at least 60 and at
-	// most 21600 (6 hours).
-	// +optional
-	WindowSeconds int64 `json:"windowSeconds,omitempty"`
-
-	// StepSeconds is the time between two samples: 30 when unset, at least 10 and at most the
-	// window. A step that would give more than 1000 samples per series is raised to fit.
-	// +optional
-	StepSeconds int64 `json:"stepSeconds,omitempty"`
-}
-
 func InstallOptions(scheme *runtime.Scheme) error {
 	return addKnownOptionsTypes(scheme)
 }
@@ -255,7 +236,6 @@ func addKnownOptionsTypes(scheme *runtime.Scheme) error {
 		&PodExecOptions{},
 		&NetworkPeerDebugOptions{},
 		&ConsoleOptions{},
-		&MachineNetworkMetricsOptions{},
 	)
 	return nil
 }

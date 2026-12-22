@@ -22,12 +22,17 @@ const (
 	// volume's encryption at rest otherwise than spec.encrypted, as for an adopted volume or one on
 	// a storage system that encrypts every volume. The volume stays usable. Absent while they agree.
 	StorageVolumeConditionTypeEncryptionMatched = "EncryptionMatched"
+	// StorageVolumeConditionTypeObjectReady is true once the storage's bucket and the tenant's S3
+	// identity exist. Only present when spec.protocols lists s3, or while the storage gives up a
+	// bucket it had; file access does not depend on it.
+	StorageVolumeConditionTypeObjectReady = "ObjectReady"
 )
 
 var StorageVolumeConditions = []agentstoragev1.ConditionType{
 	StorageVolumeConditionTypeProvisioned,
 	StorageVolumeConditionTypeSynced,
 	StorageVolumeConditionTypeEncryptionMatched,
+	StorageVolumeConditionTypeObjectReady,
 }
 
 // StorageVolumePhase is where a StorageVolume is in its lifecycle.
@@ -192,6 +197,14 @@ type StorageVolumeSpec struct {
 	// +optional
 	Vast *VastVolumeSection `json:"vast,omitempty"`
 
+	// Protocols are the protocols the storage offers, recorded from its profile when the storage is
+	// created next to its copy of the vendor section, so a later edit of the profile's protocols
+	// only affects storages created after it. s3 here gives the storage a bucket over its volume.
+	// Fixed once recorded. A storage created before the record existed gets it from its profile on
+	// its next reconcile.
+	// +optional
+	Protocols []StorageProtocol `json:"protocols,omitempty"`
+
 	// Import adopts a volume that exists already instead of creating it, and creates the tenant's
 	// StorageAccount in import mode when it does not exist yet. The platform never deletes what it
 	// did not create.
@@ -266,23 +279,36 @@ type StorageVolumeStatus struct {
 	// +optional
 	Encrypted *bool `json:"encrypted,omitempty"`
 
-	// UsedBy lists the clusters the storage is delivered to, written by the platform from what each
-	// cluster's storage stack delivers. A tenant reads only the clusters it can see, and at most
-	// the first 100 of them.
+	// UsedBy lists the clusters the storage is delivered to, then the machines that mount it. The
+	// platform writes the clusters from what each cluster's storage stack delivers; the machines,
+	// NodeClaims whose vcluster.com/storage-mounts property names the storage, are listed when it is
+	// served, by namespace and name. A tenant reads only the consumers it can see, and at most the
+	// first 100 of them.
 	// +optional
 	UsedBy []StorageVolumeUser `json:"usedBy,omitempty"`
 
 	// UsedByCount is how many consumers usedBy holds before it is cut to 100 entries.
 	// +optional
 	UsedByCount int `json:"usedByCount,omitempty"`
+
+	// Object is the S3 bucket over the volume, recorded once object access is ready. It stays
+	// recorded for the delete when object access fails, and while the storage system still serves a
+	// bucket the storage gives up; a tenant reads it only while ObjectReady is True. Only for a
+	// storage whose spec.protocols lists s3.
+	// +optional
+	Object *StorageVolumeObject `json:"object,omitempty"`
 }
 
 // StorageVolumeUserKindCluster is the kind of a cluster in usedBy.
 const StorageVolumeUserKindCluster = "VirtualClusterInstance"
 
+// StorageVolumeUserKindMachine is the kind of a machine outside a cluster in usedBy: the NodeClaim
+// it is requested with.
+const StorageVolumeUserKindMachine = "NodeClaim"
+
 // StorageVolumeUser is one consumer a storage volume is delivered to.
 type StorageVolumeUser struct {
-	// Kind is the consumer's kind, VirtualClusterInstance for a cluster.
+	// Kind is the consumer's kind, VirtualClusterInstance for a cluster and NodeClaim for a machine.
 	Kind string `json:"kind"`
 
 	// Namespace is the consumer's namespace, its project's namespace.
@@ -301,13 +327,27 @@ type StorageVolumeUser struct {
 	// +optional
 	DisplayName string `json:"displayName,omitempty"`
 
-	// StorageClass is the class claims in the cluster name to use the storage.
+	// StorageClass is the class claims in the cluster name to use the storage. Empty for a machine.
 	// +optional
 	StorageClass string `json:"storageClass,omitempty"`
 
-	// Default is true when that class is the cluster's default StorageClass.
+	// Default is true when that class is the cluster's default StorageClass. False for a machine.
 	// +optional
 	Default bool `json:"default,omitempty"`
+}
+
+// StorageVolumeObject is where a storage's data is reached over S3.
+type StorageVolumeObject struct {
+	// Endpoint is the S3 endpoint URL: the connector's S3 endpoint, or on VAST without one, the
+	// first VIP of the tenant's pool.
+	// +optional
+	Endpoint string `json:"endpoint,omitempty"`
+	// Bucket is the bucket over the storage's volume.
+	// +optional
+	Bucket string `json:"bucket,omitempty"`
+	// PathStyle is true when clients address the bucket in the path rather than the host name.
+	// +optional
+	PathStyle bool `json:"pathStyle,omitempty"`
 }
 
 // StorageVolumeVendor identifies the vendor objects behind a StorageVolume.

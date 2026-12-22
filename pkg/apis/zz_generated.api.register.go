@@ -53,6 +53,7 @@ func GetManagementAPIBuilder() *builders.APIGroupBuilder {
 			"License",
 			"LoftUpgrade",
 			"Machine",
+			"MachineGroupValidation",
 			"MachineValidationProfile",
 			"NetworkEnvironment",
 			"NetworkPeer",

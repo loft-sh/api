@@ -183,6 +183,14 @@ type NodeProviderValidationTier struct {
 	// +optional
 	SetupTimeout *metav1.Duration `json:"setupTimeout,omitempty"`
 
+	// GroupWaitTimeout is how long a group of machines, such as a rack, waits to become complete,
+	// counted from when the first of its waiting machines was held for it, at its pass or its move
+	// into the group. A group that runs out of time stays held as TimedOut. A machine that passes or
+	// moves into it later waits a fresh timeout, and starts the group test if it completes the group.
+	// Defaults to 24h.
+	// +optional
+	GroupWaitTimeout *metav1.Duration `json:"groupWaitTimeout,omitempty"`
+
 	// CertificationPollInterval is how often the platform checks the running Certification for its
 	// result. A Certification that runs for hours can be checked less often. Defaults to 1m.
 	// +optional
@@ -810,7 +818,6 @@ type MachineNodeTypeSpec struct {
 	NamedNodeTypeSpec `json:",inline"`
 
 	// Machines selects the provider's Machines this NodeType draws from.
-	// Unset or empty selects every Machine of the provider.
 	// +optional
 	Machines MachineSelection `json:"machines,omitempty"`
 }
@@ -819,6 +826,7 @@ type Metal3NodeTypeSpec struct {
 	MachineNodeTypeSpec `json:",inline"`
 
 	// Deprecated: use machines.selector. Read only while machines.selector is unset.
+	// A node type with neither selector selects no Machine.
 	// +optional
 	BareMetalHosts Metal3BareMetalHosts `json:"bareMetalHosts,omitempty"`
 }
@@ -827,6 +835,7 @@ type Metal3NodeTypeSpec struct {
 type MachineSelection struct {
 	// Selector is matched against Machine labels. A Machine carries its provider record's
 	// labels (BareMetalHost, NICo machine) except platform keys, plus labels set on the Machine itself.
+	// Unset selects no Machine; an empty selector ({}) selects every Machine.
 	// +optional
 	Selector *metav1.LabelSelector `json:"selector,omitempty"`
 }
@@ -862,16 +871,16 @@ type NodeProviderStatus struct {
 
 // NodeProviderNICoStatus is what a NICo node provider publishes about itself.
 type NodeProviderNICoStatus struct {
+	// API holds the last version read from NICo's REST API. It is absent if the platform
+	// has never read the version.
+	// +optional
+	API *NodeProviderNICoAPIStatus `json:"api,omitempty"`
+
 	// BMCProxy is what the site has to trust and grant before the platform can read this provider's
 	// machines through nico-bmc-proxy. It is published while spec.nico.endpoints.bmcProxy is set
 	// and cleared when it is removed.
 	// +optional
 	BMCProxy *NodeProviderNICoBMCProxyStatus `json:"bmcProxy,omitempty"`
-
-	// NVLinkDomains is the NVLink domain inventory of the provider's site, one entry per domain
-	// key. It is only published when the site reports NVLink partitioning and Flow.
-	// +optional
-	NVLinkDomains []NodeProviderNICoNVLinkDomain `json:"nvLinkDomains,omitempty"`
 
 	// SSHConsole is what the site has to trust before the platform can open serial consoles through
 	// nico-ssh-console-rs. It is published while spec.nico.endpoints.sshConsole is set and cleared
@@ -880,17 +889,19 @@ type NodeProviderNICoStatus struct {
 	SSHConsole *NodeProviderNICoSSHConsoleStatus `json:"sshConsole,omitempty"`
 }
 
-// NodeProviderNICoNVLinkDomain counts the machines of one NVLink domain.
-type NodeProviderNICoNVLinkDomain struct {
-	// Key is the opaque domain key that machines of this domain carry in the
-	// nico.vcluster.com/nvlink-domain label.
-	Key string `json:"key"`
+// NodeProviderNICoAPIStatus describes the version of NICo's REST API.
+type NodeProviderNICoAPIStatus struct {
+	// Version is the release NICo's REST API reports. It is empty when NICo answered
+	// without a usable release.
+	// +optional
+	Version string `json:"version,omitempty"`
 
-	// Machines is the number of machines in the domain.
-	Machines int `json:"machines"`
+	// Since is when the platform first saw this value of Version.
+	Since metav1.Time `json:"since"`
 
-	// Free is the number of machines in the domain that no NodeClaim holds.
-	Free int `json:"free"`
+	// ObservedGeneration is the NodeProvider generation whose spec the platform used
+	// to read the version.
+	ObservedGeneration int64 `json:"observedGeneration"`
 }
 
 // NodeProviderNICoSSHConsoleStatus is the SSH console configuration the site team copies from the

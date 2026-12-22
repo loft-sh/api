@@ -34,9 +34,10 @@ const (
 // selects the machines it applies to by label. A machine is picked for a node type only once it
 // matches the out-of-band checks of every profile that selects it. An attempt of its node
 // provider's validation tier runs the in-band checks of the profiles with such a check that select
-// it, in one Certification, and passes only if every one passed. A change to the profiles that
-// select a machine starts no new attempt. Profiles apply across node providers. Only platform
-// admins manage it.
+// it, in one Certification, and passes only if every one passed. A machine that only group
+// profiles select passes once its node joined, and its group test is its only check. A change to
+// the profiles that select a machine starts no new attempt, except for such a machine that no group
+// holds any more. Profiles apply across node providers. Only platform admins manage it.
 // +k8s:openapi-gen=true
 type MachineValidationProfile struct {
 	metav1.TypeMeta   `json:",inline"`
@@ -56,10 +57,10 @@ type MachineValidationProfileSpec struct {
 	// +optional
 	Description string `json:"description,omitempty"`
 
-	// Machines are the machines the profile applies to across all node providers.
-	// Unset selects no machine, and an empty selector selects every machine.
+	// Machines are the machines the profile applies to across all node providers, and whether it
+	// validates each machine or each group.
 	// +optional
-	Machines *MachineSelection `json:"machines,omitempty"`
+	Machines *MachineValidationProfileMachines `json:"machines,omitempty"`
 
 	// OutOfBand holds the checks the controller reads from a BMC without running anything on the
 	// machine, such as firmware settings.
@@ -71,6 +72,46 @@ type MachineValidationProfileSpec struct {
 	// machine of a node provider without a validation tier does not run it.
 	// +optional
 	InBand *MachineValidationInBand `json:"inBand,omitempty"`
+}
+
+// MachineValidationProfileTarget is what a profile validates: each machine, or each group of machines.
+// +enum
+type MachineValidationProfileTarget string
+
+const (
+	// MachineValidationProfileTargetMachine runs the in-band check on each selected machine.
+	MachineValidationProfileTargetMachine MachineValidationProfileTarget = "Machine"
+	// MachineValidationProfileTargetGroup holds each selected machine that passed until its group
+	// is complete, and then releases the group together.
+	MachineValidationProfileTargetGroup MachineValidationProfileTarget = "Group"
+)
+
+// MachineValidationProfileMachines selects the machines of a profile and says what it validates.
+// +kubebuilder:validation:XValidation:rule="(has(self.target) && self.target == 'Group') == has(self.group)",message="set group exactly when target is Group"
+type MachineValidationProfileMachines struct {
+	MachineSelection `json:",inline"`
+
+	// Target is what the profile validates: each machine (Machine, the default), or each group of
+	// machines (Group), whose passed machines it holds until the group is complete.
+	// +kubebuilder:validation:Enum=Machine;Group
+	// +optional
+	Target MachineValidationProfileTarget `json:"target,omitempty"`
+
+	// Group says how machines form groups when Target is Group. Required then, refused otherwise.
+	// +optional
+	Group *MachineValidationProfileGroup `json:"group,omitempty"`
+}
+
+// MachineValidationProfileGroup says how the selected machines of one node provider form groups.
+type MachineValidationProfileGroup struct {
+	// LabelKey is the machine label whose value names the machine's group, such as a rack. A
+	// machine without a value is never held for a group.
+	LabelKey string `json:"labelKey"`
+
+	// ExpectedMachineCount is how many machines of a group have to pass before the group is
+	// complete.
+	// +kubebuilder:validation:Minimum=1
+	ExpectedMachineCount int32 `json:"expectedMachineCount"`
 }
 
 // MachineValidationInBandType is the kind of workload an in-band check runs. The check carries a

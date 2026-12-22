@@ -9,15 +9,14 @@ import (
 // +genclient
 // +genclient:nonNamespaced
 // +genclient:noStatus
-// +genclient:skipVerbs=watch,deleteCollection
+// +genclient:skipVerbs=deleteCollection
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 
 // Connector represents an integration connector of the platform (shared database,
 // Argo CD, observability). It is a cluster-scoped virtual resource: it has no CRD of
 // its own and is served straight from the connector Secret (labeled with
 // loft.sh/connector-type) in the platform namespace, through the same translating
-// client every other Secret-backed management kind uses. Watch is not served in v1: a
-// watch request fails instead of hanging, so list and poll instead.
+// client every other Secret-backed management kind uses.
 //
 // Rejection happens at write time only: create and update through this API validate
 // the request, while a read never rejects, so pre-existing Secrets with missing
@@ -237,6 +236,11 @@ type ConnectorStorageVastSpec struct {
 	// refused. Data key "vipsPerPool".
 	// +optional
 	VIPsPerPool int32 `json:"vipsPerPool,omitempty"`
+
+	// S3 is where tenants reach the cluster's S3 service. Without it, each tenant's buckets are
+	// served at https:// and the first address of the tenant's VIP pool, verified by caData.
+	// +optional
+	S3 *ConnectorStorageS3Spec `json:"s3,omitempty"`
 }
 
 // ConnectorStorageWekaSpec is the weka block of a storage connector. Every field maps to one Data
@@ -279,6 +283,25 @@ type ConnectorStorageWekaSpec struct {
 	// and falls back to the platform's pinned default.
 	// +optional
 	Client *ConnectorStorageWekaClientSpec `json:"client,omitempty"`
+
+	// S3 is where tenants reach the cluster's S3 service. Without it, storages whose profile lists
+	// s3 get no object access.
+	// +optional
+	S3 *ConnectorStorageS3Spec `json:"s3,omitempty"`
+}
+
+// ConnectorStorageS3Spec is the S3 endpoint a storage system's tenants use. Clients address buckets
+// path-style.
+type ConnectorStorageS3Spec struct {
+	// Endpoint is the URL the AI cloud exposes in front of the S3 servers, for example
+	// https://s3.example.com:9000. Data key "s3Endpoint".
+	// +optional
+	Endpoint string `json:"endpoint,omitempty"`
+
+	// CAData is the PEM bundle that verifies the S3 endpoint; the connector's caData when empty.
+	// Data key "s3CaData".
+	// +optional
+	CAData string `json:"caData,omitempty"`
 }
 
 // ConnectorStorageWekaClientSpec is the operator's say over the WEKA client of one storage system.

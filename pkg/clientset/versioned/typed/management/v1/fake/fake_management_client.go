@@ -100,6 +100,10 @@ func (c *FakeManagementV1) MachineConfigTemplates(namespace string) v1.MachineCo
 	return newFakeMachineConfigTemplates(c, namespace)
 }
 
+func (c *FakeManagementV1) MachineGroupValidations() v1.MachineGroupValidationInterface {
+	return newFakeMachineGroupValidations(c)
+}
+
 func (c *FakeManagementV1) MachineValidationProfiles() v1.MachineValidationProfileInterface {
 	return newFakeMachineValidationProfiles(c)
 }

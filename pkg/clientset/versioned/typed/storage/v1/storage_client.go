@@ -22,6 +22,7 @@ type StorageV1Interface interface {
 	ClusterRoleTemplatesGetter
 	MachinesGetter
 	MachineConfigTemplatesGetter
+	MachineGroupValidationsGetter
 	MachineValidationProfilesGetter
 	NetworkEnvironmentsGetter
 	NetworkPeersGetter
@@ -94,6 +95,10 @@ func (c *StorageV1Client) Machines() MachineInterface {
 
 func (c *StorageV1Client) MachineConfigTemplates(namespace string) MachineConfigTemplateInterface {
 	return newMachineConfigTemplates(c, namespace)
+}
+
+func (c *StorageV1Client) MachineGroupValidations() MachineGroupValidationInterface {
+	return newMachineGroupValidations(c)
 }
 
 func (c *StorageV1Client) MachineValidationProfiles() MachineValidationProfileInterface {

@@ -33,6 +33,10 @@ const (
 	// from a NetBox inventory through NodeProviderMetal3NetBox.
 	MachineSourceNetBox = "netbox"
 
+	// MachinePhaseLabel mirrors status.phase so Machines can be selected by phase. The machine
+	// sync writes it; it is best effort and may trail the status by one sync.
+	MachinePhaseLabel = "machines.vcluster.com/phase"
+
 	// MachineConditionTypeRegistered is set on sourced machines: True once the
 	// provider holds a record for the machine (metal3: the BareMetalHost
 	// exists), False with the reason while it cannot be created.
@@ -49,6 +53,12 @@ const (
 	// the worst check decides. A requested out-of-band re-check counts as
 	// Pending, which Running and Failed outrank.
 	MachineConditionTypeValidated agentstoragev1.ConditionType = "Validated"
+
+	// MachineConditionTypeGroupProfilesConflict is set, as True, when group
+	// profiles with different labelKeys selected the machine at its last
+	// passed in-band run. The message names them. Such a machine is held for
+	// no group. The next pass with profiles that agree removes it.
+	MachineConditionTypeGroupProfilesConflict agentstoragev1.ConditionType = "GroupProfilesConflict"
 
 	// MachineReservedForAnnotation reserves an idle machine for one taker, so
 	// validation and a tenant NodeClaim never take the same machine:
@@ -75,6 +85,12 @@ const (
 	// it once the new attempt is recorded in status.validation.inBand.
 	MachineRerunValidationInBandAnnotation = "machines.vcluster.com/rerun-validation-in-band"
 
+	// MachineReleaseFromGroupAnnotation, set on a machine held for its group,
+	// lets it go without a passed group test, once no group test runs. It is
+	// removed once the machine is Released, or with an event when the machine
+	// moves to another group or is held for none.
+	MachineReleaseFromGroupAnnotation = "machines.vcluster.com/release-from-group"
+
 	// MachineRerunValidationOutOfBandAnnotation asks for the machine to be
 	// checked against its machine validation profiles again, which reads its
 	// BMC without running anything on it. The platform removes it once the
@@ -92,16 +108,82 @@ const (
 	// in-band attempt TestFailed, JoinFailed or SetupFailed, or a profile was
 	// Mismatched, ReadFailed or Unsupported.
 	MachineValidatedReasonFailed = "Failed"
+	// MachineValidatedReasonGroupWaitTimedOut is set, as False, while the
+	// machine is held after its group did not start its group test within
+	// the node provider's groupWaitTimeout, as it was not complete or Blocked.
+	MachineValidatedReasonGroupWaitTimedOut = "GroupWaitTimedOut"
+	// MachineValidatedReasonGroupTestFailed is set, as False, while the machine
+	// is held after its group test ended TestFailed or SetupFailed.
+	MachineValidatedReasonGroupTestFailed = "GroupTestFailed"
+	// MachineValidatedReasonReleasedWithoutAnyCheck is set, as False, once an
+	// admin released a machine that only group profiles select, so no group
+	// test passed on it, its only check.
+	MachineValidatedReasonReleasedWithoutAnyCheck = "ReleasedWithoutAnyCheck"
+	// MachineValidatedReasonGroupTestRunning is set, as Unknown, while the
+	// group test of the machine's group runs.
+	MachineValidatedReasonGroupTestRunning = "GroupTestRunning"
 	// MachineValidatedReasonRunning is set, as Unknown, while a check runs: an
 	// in-band Certification, or the read of a profile.
 	MachineValidatedReasonRunning = "Running"
 	// MachineValidatedReasonPending is set, as Unknown, while a check waits to
-	// run: an in-band attempt Joining or Starting, or a profile that matches once
-	// the machine reboots (RebootRequired).
+	// run: an in-band attempt Joining or Starting, a profile that matches once
+	// the machine reboots (RebootRequired), or a machine that only group
+	// profiles select and that no group holds any more.
 	MachineValidatedReasonPending = "Pending"
+	// MachineValidatedReasonGroupBlocked is set, as Unknown, while the group
+	// of a machine that passed is Blocked and does not start on its own.
+	MachineValidatedReasonGroupBlocked = "GroupBlocked"
+	// MachineValidatedReasonWaitingForGroup is set, as Unknown, while a machine
+	// that passed waits for the rest of its group.
+	MachineValidatedReasonWaitingForGroup = "WaitingForGroup"
 	// MachineValidatedReasonSucceeded is set, as True, once every check that
 	// has a result passed.
 	MachineValidatedReasonSucceeded = "Succeeded"
+	// MachineValidatedReasonReleasedWithoutGroupTest is set, as True, once an
+	// admin released the machine from its group, and no failed group test had
+	// tested it. A machine that only group profiles select gets
+	// ReleasedWithoutAnyCheck instead.
+	MachineValidatedReasonReleasedWithoutGroupTest = "ReleasedWithoutGroupTest"
+	// MachineValidatedReasonReleasedAfterGroupTestFailed is set, as True, once
+	// an admin released the machine after a group test that tested it failed.
+	// A machine that only group profiles select gets ReleasedWithoutAnyCheck
+	// instead.
+	MachineValidatedReasonReleasedAfterGroupTestFailed = "ReleasedAfterGroupTestFailed"
+)
+
+// MachineGroupValidationResult is where a machine's group stands.
+// +enum
+type MachineGroupValidationResult string
+
+const (
+	// MachineGroupValidationWaiting is while the machine passed and waits for
+	// its group to be complete. It keeps the machine from tenants.
+	MachineGroupValidationWaiting MachineGroupValidationResult = "Waiting"
+	// MachineGroupValidationBlocked is while the group is misconfigured: more
+	// of its machines are selected than expected, or its group profiles
+	// expect different counts. It starts once the cause is fixed. Its
+	// groupWaitTimeout keeps running, and it becomes TimedOut when that ends.
+	MachineGroupValidationBlocked MachineGroupValidationResult = "Blocked"
+	// MachineGroupValidationTimedOut is once the group did not start its
+	// group test within the node provider's groupWaitTimeout, as it was not
+	// complete or was Blocked. Every machine of the group stays held.
+	MachineGroupValidationTimedOut MachineGroupValidationResult = "TimedOut"
+	// MachineGroupValidationRunning is while the group test runs across the
+	// held machines of the group.
+	MachineGroupValidationRunning MachineGroupValidationResult = "Running"
+	// MachineGroupValidationPassed is once the group test passed and the
+	// machines it tested were released together.
+	MachineGroupValidationPassed MachineGroupValidationResult = "Passed"
+	// MachineGroupValidationTestFailed is once the group test failed on a node
+	// of the group. Every machine it tested stays held.
+	MachineGroupValidationTestFailed MachineGroupValidationResult = "TestFailed"
+	// MachineGroupValidationSetupFailed is once the group test could not test
+	// the group. Every machine it tested stays held.
+	MachineGroupValidationSetupFailed MachineGroupValidationResult = "SetupFailed"
+	// MachineGroupValidationReleased is, on a machine only, once an admin
+	// released the machine from its group. PreviousResult says what the group
+	// showed for the machine then.
+	MachineGroupValidationReleased MachineGroupValidationResult = "Released"
 )
 
 // MachineInBandValidationResult is where a machine's in-band attempt stands.
@@ -119,7 +201,9 @@ const (
 	MachineInBandValidationStarting MachineInBandValidationResult = "Starting"
 	// MachineInBandValidationRunning is while the Certification runs on the node.
 	MachineInBandValidationRunning MachineInBandValidationResult = "Running"
-	// MachineInBandValidationPassed is once the Certification passed.
+	// MachineInBandValidationPassed is once the Certification passed, or once
+	// the node joined when only group profiles select the machine and hold it
+	// for a group. Such a pass has no profiles and no Certification.
 	MachineInBandValidationPassed MachineInBandValidationResult = "Passed"
 	// MachineInBandValidationTestFailed is when the Certification failed and
 	// recorded the node in the failed nodes of a category. The message lists the
@@ -134,8 +218,8 @@ const (
 	// Certification failed without recording the node, succeeded without testing
 	// it, was deleted, or did not finish within its timeouts and the setup
 	// timeout. It is also when until the setup deadline no machine validation
-	// profile with an in-band check selected the machine or its labels were not
-	// known. For a profile, it is also when until the setup deadline the profile
+	// profile with an in-band check selected the machine, only group profiles
+	// selected it and held it for no group, or its labels were not known. For a profile, it is also when until the setup deadline the profile
 	// was gone, its check was one this version cannot run or its ConfigMap was
 	// missing, when its ConfigMap is not understood, and when its template cannot
 	// run in one Certification with another profile's.
@@ -419,6 +503,35 @@ type MachineValidationStatus struct {
 	// picking the machine for a node type.
 	// +optional
 	OutOfBand *MachineOutOfBandValidationStatus `json:"outOfBand,omitempty"`
+
+	// Group is the group a machine that passed its in-band attempt is held for,
+	// set when a machine validation profile with target Group selects it. It
+	// gates assigning the machine to a tenant and using it for an instance
+	// until its result is Passed or Released. A machine that only group
+	// profiles select passes the gates only once its result is Passed.
+	// +optional
+	Group *MachineGroupHoldStatus `json:"group,omitempty"`
+}
+
+// MachineGroupHoldStatus is where the group a machine is held for stands, as
+// its MachineGroupValidation says.
+type MachineGroupHoldStatus struct {
+	// Name is the name of the MachineGroupValidation of the group.
+	Name string `json:"name"`
+
+	// Result is the result of the group for this machine: the result of the
+	// last run when it tested the machine, else the result of the group.
+	// +optional
+	Result MachineGroupValidationResult `json:"result,omitempty"`
+
+	// Message says what the group waits for, or how it ended.
+	// +optional
+	Message string `json:"message,omitempty"`
+
+	// PreviousResult is, once Result is Released, what the group showed for
+	// the machine when an admin released it.
+	// +optional
+	PreviousResult MachineGroupValidationResult `json:"previousResult,omitempty"`
 }
 
 // MachineOutOfBandValidationStatus is a machine's last check against its
@@ -443,7 +556,9 @@ type MachineOutOfBandValidationStatus struct {
 type MachineInBandValidationStatus struct {
 	// Result is where the attempt stands. Only Passed lets the machine be
 	// assigned to a tenant or used for an instance on a provider with a
-	// validation tier.
+	// validation tier, and only once its group, if it is held for one, passed.
+	// A pass of a machine that only group profiles select needs a group test
+	// that tested the machine and passed.
 	// +optional
 	Result MachineInBandValidationResult `json:"result,omitempty"`
 

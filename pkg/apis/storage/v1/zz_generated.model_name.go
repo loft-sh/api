@@ -581,6 +581,61 @@ func (in MachineConsoleStatus) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupHoldStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupHoldStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidation) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidation"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationBlamedMachine) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationBlamedMachine"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationCertification) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationCertification"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationConfigMap) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationConfigMap"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationHeldMachine) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationHeldMachine"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationList) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationReleasedMachine) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationReleasedMachine"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationRun) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationRun"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationSpec) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationSpec"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineGroupValidationStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineGroupValidationStatus"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in MachineHardware) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineHardware"
 }
@@ -686,8 +741,18 @@ func (in MachineValidationProfile) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineValidationProfileGroup) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineValidationProfileGroup"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in MachineValidationProfileList) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineValidationProfileList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in MachineValidationProfileMachines) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.MachineValidationProfileMachines"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -861,11 +926,6 @@ func (in NodeClaimList) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in NodeClaimNVLinkStatus) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.NodeClaimNVLinkStatus"
-}
-
-// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in NodeClaimNestedInstances) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.NodeClaimNestedInstances"
 }
@@ -1036,13 +1096,13 @@ func (in NodeProviderNICo) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in NodeProviderNICoBMCProxyStatus) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.NodeProviderNICoBMCProxyStatus"
+func (in NodeProviderNICoAPIStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.NodeProviderNICoAPIStatus"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
-func (in NodeProviderNICoNVLinkDomain) OpenAPIModelName() string {
-	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.NodeProviderNICoNVLinkDomain"
+func (in NodeProviderNICoBMCProxyStatus) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.NodeProviderNICoBMCProxyStatus"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
@@ -1793,6 +1853,11 @@ func (in StorageVolumeCapacity) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in StorageVolumeList) OpenAPIModelName() string {
 	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.StorageVolumeList"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in StorageVolumeObject) OpenAPIModelName() string {
+	return "com.github.loft-sh.api.v5.pkg.apis.storage.v1.StorageVolumeObject"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
